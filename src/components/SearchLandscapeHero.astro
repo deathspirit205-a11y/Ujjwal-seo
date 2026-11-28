@@ -32,6 +32,8 @@ const {
 <section class="hero-editorial" aria-labelledby="hero-title">
   <!-- Natural photographic background with soft light treatment -->
   <div class="hero-editorial__media" aria-hidden="true">
+    <picture>
+    <source type="image/webp" srcset="/assets/hero/calm-coast-800.webp 800w, /assets/hero/calm-coast-1600.webp 1600w" sizes="100vw" />
     <img
       src="/assets/hero/calm-coast.jpg"
       alt=""
@@ -42,6 +44,7 @@ const {
       decoding="async"
       class="hero-editorial__photo"
     />
+    </picture>
     <div class="hero-editorial__veil"></div>
   </div>
 
@@ -159,6 +162,10 @@ const {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+}
+
+.hero-editorial__media picture {
+  display: contents;
 }
 
 .hero-editorial__photo {

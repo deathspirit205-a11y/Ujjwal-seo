@@ -63,7 +63,7 @@ La catégorie principale est l'un des signaux les plus importants pour Google. S
 - Numéro de téléphone
 - Horaires d'ouverture (et horaires exceptionnels)
 - URL du site web
-- Description de l'entreprise (250 mots max, naturels, pas de stuffing)
+- Description de l'entreprise (750 caractères maximum, naturels, pas de stuffing)
 
 **4. Ajoutez des photos régulièrement**
 

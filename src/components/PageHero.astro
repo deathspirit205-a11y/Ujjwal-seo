@@ -40,10 +40,21 @@ const {
   compact = false,
   visual,
 } = Astro.props;
+
+// WebP variants (-800 / -1600) exist for every JPG in /assets/hero/
+const webpBase = /^\/assets\/hero\/.+\.jpg$/.test(bgImage) ? bgImage.replace(/\.jpg$/, '') : null;
 ---
 
 <section class:list={['page-hero', `page-hero--${overlay}`, { 'page-hero--compact': compact, 'page-hero--visual': Boolean(visual) }]}>
   <div class="page-hero__bg" aria-hidden="true">
+    <picture>
+      {webpBase && (
+        <source
+          type="image/webp"
+          srcset={`${webpBase}-800.webp 800w, ${webpBase}-1600.webp 1600w`}
+          sizes="100vw"
+        />
+      )}
     <img
       src={bgImage}
       alt={bgAlt}
@@ -55,6 +66,7 @@ const {
       class="page-hero__img"
       style={`object-position: ${focalPosition}`}
     />
+    </picture>
     <div class="page-hero__veil"></div>
   </div>
 
@@ -109,6 +121,10 @@ const {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+}
+
+.page-hero__bg picture {
+  display: contents;
 }
 
 .page-hero__img {

@@ -9,11 +9,10 @@ export default defineConfig({
 
   output: 'static',
 
-  redirects: {
-    '/seo-rennes': '/zones-intervention/seo-rennes/',
-    '/seo-bretagne': '/zones-intervention/bretagne/',
-    '/services/seo-on-page': '/services/seo-contenu/',
-    '/services/accompagnement-seo': '/services/strategie-seo/',
+  // Never inline bundled <script> modules: lets the CSP use script-src 'self'
+  // without 'unsafe-inline' or fragile per-script hashes.
+  vite: {
+    build: { assetsInlineLimit: 0 },
   },
 
   integrations: [

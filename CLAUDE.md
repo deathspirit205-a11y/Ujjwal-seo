@@ -26,6 +26,23 @@ Agents cannot call each other directly. The main session coordinates: it runs on
 **New article**
 Léa writes (as `draft: true`) → Marc reviews → Léa applies Marc's fixes → user approves before `draft` is set to false.
 
+## Required guidelines (always follow, no exceptions)
+Every blog article and every change to the site must follow these Google guides. If a request conflicts with them, say so and don't do it until the owner decides.
+
+| Guide | Applies to |
+|---|---|
+| [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) | Search fundamentals and page structure |
+| [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) | Content quality, originality and credibility |
+| [Search Essentials](https://developers.google.com/search/docs/essentials) | Technical and indexing requirements, spam policies |
+| [LocalBusiness structured data](https://developers.google.com/search/docs/appearance/structured-data/local-business) | Business information in schema (required: `name`, `address`) |
+| [GA4 recommended events](https://support.google.com/analytics/answer/9267735) | Measuring enquiries and lead generation |
+| [GA4 lead measurement](https://support.google.com/analytics/answer/12946393) | Tracking form submissions as meaningful events |
+
+- Writers and reviewers (Léa, Marc) check articles against the Helpful Content guide and the SEO Starter Guide.
+- Anyone changing schema (Hugo) checks it against the LocalBusiness guide: every `LocalBusiness`/`ProfessionalService` block needs `name` and `address`.
+- Code, indexing and tracking changes (Théo) follow Search Essentials and the GA4 guides.
+- Claire's audits flag anything that breaks these guides.
+
 ## Rules for everyone
 - No invented facts, numbers, Wikidata IDs or client results.
 - Don't change visible business facts (address, positioning, prices) without the owner's confirmation.
