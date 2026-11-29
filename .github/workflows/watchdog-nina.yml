@@ -1,0 +1,189 @@
+name: "Nina — monthly blog watchdog"
+# Nina checks that the monthly blog article pull request was really opened.
+# - Days 1–7 at 10:00 UTC, only acting on the first Monday (4 h after
+#   "Monthly blog article"): if no article PR exists for this month, Nina
+#   re-runs the workflow once. If it still fails, she opens a
+#   `watchdog-alert` issue with the error log.
+# - Every Sunday, 08:00 UTC: checks the blog workflow is still enabled and
+#   scheduled (GitHub disables schedules in public repos after 60 days with
+#   no activity), and that last month's article PR is not left unreviewed.
+
+on:
+  schedule:
+    - cron: "0 10 1-7 * *"   # article check (first Monday only, see gate)
+    - cron: "0 8 * * 0"      # weekly health check
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Which check to run"
+        type: choice
+        options: [article, health]
+        default: health
+
+permissions:
+  actions: write
+  issues: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: watchdog-nina
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+  BLOG: monthly-blog.yml
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the check
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "check=${{ github.event.inputs.check }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 8 * * 0" ]; then
+            echo "check=health" >> "$GITHUB_OUTPUT"
+          elif [ "$(date -u +%u)" = "1" ]; then
+            echo "check=article" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not the first Monday of the month, nothing to check."
+            echo "check=none" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare alert helper
+        if: steps.mode.outputs.check != 'none'
+        run: |
+          gh label create watchdog-alert --color B60205 --description "Opened by a watchdog agent" -R "$REPO" 2>/dev/null || true
+          cat > "$RUNNER_TEMP/alert.sh" <<'EOF'
+          # usage: alert.sh "<title>" <body-file>
+          # Comments on the open alert if one exists, otherwise opens a new one.
+          open=$(gh issue list -R "$REPO" --label watchdog-alert --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" -R "$REPO" --body-file "$2"
+            echo "Commented on alert #$open"
+          else
+            gh issue create -R "$REPO" --title "$1" --label watchdog-alert --body-file "$2"
+          fi
+          EOF
+          chmod +x "$RUNNER_TEMP/alert.sh"
+
+      # ------------------------------------------------------------- article
+      - name: Check this month's article PR was opened
+        if: steps.mode.outputs.check == 'article'
+        run: |
+          set -u
+          month=$(date -u +%Y-%m)
+
+          article_pr() {
+            gh pr list -R "$REPO" --state all --limit 30 --json number,headRefName \
+              --jq "[.[] | select(.headRefName | startswith(\"blog/$month-\"))][0].number // empty"
+          }
+
+          n=$(article_pr)
+          if [ -n "$n" ]; then
+            echo "✅ Article PR #$n exists for $month. Nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          last=$(gh run list -R "$REPO" --workflow "$BLOG" --limit 1 --json databaseId,status,conclusion,createdAt,url)
+          echo "Last blog run: $last"
+          status=$(echo "$last" | jq -r '.[0].status // "none"')
+          if [ "$status" = "queued" ] || [ "$status" = "in_progress" ]; then
+            echo "The blog run is still going, waiting for it."
+            gh run watch "$(echo "$last" | jq -r '.[0].databaseId')" -R "$REPO" --exit-status >/dev/null 2>&1 || true
+            n=$(article_pr)
+            if [ -n "$n" ]; then
+              echo "✅ Article PR #$n opened (run finished late)." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+
+          today=$(date -u +%Y-%m-%d)
+          if [ "$(echo "$last" | jq -r '.[0].createdAt // ""' | cut -c1-10)" = "$today" ]; then
+            first_note="The scheduled run started but failed: $(echo "$last" | jq -r '.[0].url')"
+            first_id=$(echo "$last" | jq -r '.[0].databaseId')
+          else
+            first_note="The scheduled run never started today (GitHub skipped or delayed it)."
+            first_id=""
+          fi
+
+          echo "No article PR yet. Re-running $BLOG."
+          before=$(gh run list -R "$REPO" --workflow "$BLOG" --limit 1 --json databaseId --jq '.[0].databaseId // 0')
+          gh workflow run "$BLOG" -R "$REPO"
+          retry_id=""
+          for i in $(seq 1 30); do
+            sleep 10
+            retry_id=$(gh run list -R "$REPO" --workflow "$BLOG" --limit 1 --json databaseId --jq '.[0].databaseId // 0')
+            [ "$retry_id" != "$before" ] && break
+          done
+          gh run watch "$retry_id" -R "$REPO" --exit-status >/dev/null 2>&1 || true
+
+          n=$(article_pr)
+          if [ -n "$n" ]; then
+            gh pr comment "$n" -R "$REPO" --body "📝 **Nina (watchdog):** this article was not prepared on schedule, so I re-ran the workflow. ${first_note}"
+            echo "⚠️ Recovered: article PR #$n opened on retry. $first_note" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          log_id="${retry_id:-$first_id}"
+          {
+            echo "📝 **Nina (watchdog)** — no blog article pull request was opened for **$month**, even after one retry."
+            echo
+            echo "- $first_note"
+            echo "- Retry run: https://github.com/$REPO/actions/runs/$retry_id"
+            echo
+            echo "**Most likely causes:** an expired \`ANTHROPIC_API_KEY\` secret, the site no longer building (\`npm run build\`), or a branch with the same name already existing."
+            echo
+            echo "<details><summary>Error log (last 60 lines)</summary>"
+            echo
+            echo '```'
+            gh run view "$log_id" -R "$REPO" --log-failed 2>/dev/null | tail -60 | cut -c1-300
+            echo '```'
+            echo "</details>"
+            echo
+            echo "Close this issue once fixed."
+          } > "$RUNNER_TEMP/body.md"
+          "$RUNNER_TEMP/alert.sh" "⚠️ Nina: no blog article prepared for $month" "$RUNNER_TEMP/body.md"
+          exit 1
+
+      # -------------------------------------------------------------- health
+      - name: Weekly health check
+        if: steps.mode.outputs.check == 'health'
+        run: |
+          set -u
+          problems=""
+
+          state=$(gh api "repos/$REPO/actions/workflows/$BLOG" --jq .state)
+          [ "$state" = "active" ] || problems="$problems\n- ❌ The **Monthly blog article** workflow is \`$state\`, so it will not run. Enable it under Actions."
+
+          grep -q 'cron:' ".github/workflows/$BLOG" || problems="$problems\n- ❌ \`$BLOG\` has no schedule any more, so it only runs by hand."
+
+          cutoff=$(date -u -d '-7 days' +%Y-%m-%dT%H:%M:%SZ)
+          waiting=$(gh pr list -R "$REPO" --state open --limit 30 --json number,title,headRefName,createdAt \
+            --jq "[.[] | select((.headRefName | startswith(\"blog/\")) and .createdAt < \"$cutoff\")] | map(\"- #\(.number) \(.title) (since \(.createdAt[:10]))\") | join(\"\n\")")
+          if [ -n "$waiting" ]; then
+            problems="$problems\n- ⏳ These article pull requests have waited more than 7 days for your review:\n$waiting"
+          fi
+
+          fails=$(gh run list -R "$REPO" --workflow "$BLOG" --limit 10 --json conclusion,createdAt,url \
+            --jq "[.[] | select(.conclusion == \"failure\" and .createdAt >= \"$cutoff\")] | map(\"- \(.createdAt[:10]) — \(.url)\") | join(\"\n\")")
+          if [ -n "$fails" ]; then
+            problems="$problems\n- ❌ Failed blog runs this week:\n$fails"
+          fi
+
+          echo "## Nina — weekly health check" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Blog workflow state: $state" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -z "$problems" ]; then
+            echo "✅ Everything looks healthy." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          printf "📝 **Nina (watchdog) — weekly check, $(date -u +%Y-%m-%d)**\n%b\n\nClose this issue once handled.\n" "$problems" > "$RUNNER_TEMP/body.md"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          "$RUNNER_TEMP/alert.sh" "⚠️ Nina: blog automation needs attention" "$RUNNER_TEMP/body.md"
