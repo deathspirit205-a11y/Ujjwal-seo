@@ -33,6 +33,15 @@ HISTORY = HERE / "history.md"
 SITE = "https://ujjwal-seo.com"
 
 MODEL = "claude-opus-5-5"
+
+
+def load_style():
+    """House style plus the owner's voice guide (docs/owner-voice.md wins on tone)."""
+    style = (HERE / "style.md").read_text(encoding="utf-8")
+    voice = ROOT / "docs/owner-voice.md"
+    if voice.exists():
+        style += "\n\nVOIX D'UJJWAL (prioritaire sur le ton) :\n" + voice.read_text(encoding="utf-8")
+    return style
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 AUTHOR = "Ujjwal Lage"
 
@@ -280,7 +289,7 @@ facilement et sachent exactement quoi faire après la lecture. Tu respectes stri
 
 
 def write_article(client, plan, notes, posts, pages, sample):
-    style = (HERE / "style.md").read_text(encoding="utf-8")
+    style = load_style()
     prompt = f"""GUIDE DE STYLE :
 {style}
 
@@ -312,7 +321,7 @@ sans changer le sujet ni la structure générale."""
 
 
 def edit_article(client, draft, plan, notes, valid_urls):
-    style = (HERE / "style.md").read_text(encoding="utf-8")
+    style = load_style()
     prompt = f"""GUIDE DE STYLE :
 {style}
 

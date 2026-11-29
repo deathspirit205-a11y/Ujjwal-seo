@@ -9,6 +9,15 @@ export default defineConfig({
 
   output: 'static',
 
+  // French is the default locale (no prefix); English lives under /en/.
+  // No fallback: a missing English page is a real 404, never a French copy.
+  // The visitor's language is never detected or redirected automatically.
+  i18n: {
+    defaultLocale: 'fr',
+    locales: ['fr', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
+
   // Never inline bundled <script> modules: lets the CSP use script-src 'self'
   // without 'unsafe-inline' or fragile per-script hashes.
   vite: {
@@ -23,6 +32,8 @@ export default defineConfig({
         !page.includes('/mentions-legales/') &&
         !page.includes('/politique-confidentialite/') &&
         !page.includes('/merci/') &&
+        !page.includes('/en/thank-you/') &&
+        !page.includes('/en/404') &&
         !/\/zones-intervention\/(ille-et-vilaine|mayenne|loire-atlantique|maine-et-loire|seo-[a-z-]+)\/?$/.test(page),
     }),
   ],

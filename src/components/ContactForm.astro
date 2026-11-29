@@ -5,21 +5,27 @@
  * Per spec §33: minimal fields, explicit consent, no unnecessary data.
  * Netlify Forms integration (data-netlify="true") — wired in Phase 10.
  */
+import { getLang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+const lang = getLang(Astro.url.pathname);
+const action = lang === 'en' ? '/en/thank-you/' : '/merci/';
 ---
 
 <form
   class="contact-form"
   name="contact"
   method="POST"
-  action="/merci/"
+  action={action}
   data-netlify="true"
   netlify-honeypot="bot-field"
-  aria-label="Formulaire de contact"
+  aria-label={t(lang, 'form.aria')}
 >
   <!-- Netlify honeypot spam protection -->
+  <input type="hidden" name="lang" value={lang} />
   <p class="sr-only" aria-hidden="true">
     <label
-      >Ne pas remplir : <input
+      >{t(lang, 'form.honeypot')}<input
         name="bot-field"
         tabindex="-1"
         autocomplete="off"
@@ -27,11 +33,11 @@
     >
   </p>
 
-  <p class="form-required-note">* champs obligatoires</p>
+  <p class="form-required-note">{t(lang, 'form.requiredNote')}</p>
 
   <div class="form-row">
     <div class="form-field">
-      <label for="contact-name">Nom <span aria-hidden="true">*</span></label>
+      <label for="contact-name">{t(lang, 'form.name')} <span aria-hidden="true">*</span></label>
       <input
         type="text"
         id="contact-name"
@@ -39,13 +45,13 @@
         required
         autocomplete="name"
         aria-required="true"
-        placeholder="Votre nom"
+        placeholder={t(lang, 'form.namePlaceholder')}
       />
     </div>
 
     <div class="form-field">
       <label for="contact-email"
-        >Adresse e-mail <span aria-hidden="true">*</span></label
+        >{t(lang, 'form.email')} <span aria-hidden="true">*</span></label
       >
       <input
         type="email"
@@ -54,25 +60,25 @@
         required
         autocomplete="email"
         aria-required="true"
-        placeholder="vous@example.com"
+        placeholder={t(lang, 'form.emailPlaceholder')}
       />
     </div>
   </div>
 
   <div class="form-field">
-    <label for="contact-website">URL de votre site web</label>
+    <label for="contact-website">{t(lang, 'form.website')}</label>
     <input
       type="url"
       id="contact-website"
       name="website"
       autocomplete="url"
-      placeholder="https://votre-site.fr"
+      placeholder={t(lang, 'form.websitePlaceholder')}
     />
   </div>
 
   <div class="form-field">
     <label for="contact-message"
-      >Votre message <span aria-hidden="true">*</span></label
+      >{t(lang, 'form.message')} <span aria-hidden="true">*</span></label
     >
     <textarea
       id="contact-message"
@@ -80,7 +86,7 @@
       required
       rows="5"
       aria-required="true"
-      placeholder="Décrivez votre projet, vos objectifs et vos questions…"
+      placeholder={t(lang, 'form.messagePlaceholder')}
     ></textarea>
   </div>
 
@@ -93,15 +99,14 @@
       aria-required="true"
     />
     <label for="contact-consent">
-      J'accepte que mes données soient utilisées pour traiter ma demande,
-      conformément à la <a href="/politique-confidentialite/"
-        >politique de confidentialité</a
-      >. Aucune donnée n'est revendue à des tiers.
+      {t(lang, 'form.consentBefore')}<a href="/politique-confidentialite/"
+        >{t(lang, 'form.consentLink')}</a
+      >{t(lang, 'form.consentAfter')}
     </label>
   </div>
 
   <button type="submit" class="btn btn--primary" id="contact-submit">
-    Envoyer ma demande
+ {t(lang, 'form.submit')}
   </button>
 </form>
 

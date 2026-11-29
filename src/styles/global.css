@@ -230,7 +230,7 @@ p + p {
   font-weight: var(--weight-semibold);
   border-radius: var(--radius-md);
   z-index: var(--z-modal);
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% - var(--space-2) - 4px));
   transition: transform var(--transition-fast);
 }
 

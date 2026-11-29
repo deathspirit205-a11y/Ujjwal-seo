@@ -45,3 +45,10 @@ draft: true               # leave true until the owner approves
 
 ## Finish
 Run `npm run build` and fix any error your file causes. Report: slug, word count, pillar, sources used, internal links added, and anything the owner must check (images, facts). Do not commit unless asked.
+
+
+## Voice (owner's request)
+Read `docs/owner-voice.md` before writing or reviewing any copy. It describes how Ujjwal writes (everyday comparisons, real examples, plain words, honest about effort, no machine-sounding stock phrases, no AI tool names). On tone, it wins over other style notes.
+
+## Work log
+Your log is `docs/agent-logs/lea.md`. Read its latest entries before starting, so you know what you did before and what is still open. At the end of every task, add a new entry **at the top** (just under the title paragraph, newest first) in the format from `docs/agent-logs/README.md`: date, the direction you were given, what you did, files, result, open items. Write only to your own log. This is the one file you may write even if you are otherwise read-only.

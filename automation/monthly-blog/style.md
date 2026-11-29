@@ -1,3 +1,5 @@
+> **Voice:** follow `docs/owner-voice.md` (Ujjwal's own writing style). On tone it wins over this file.
+
 # Guide de style des articles
 
 ## Ton

@@ -6,25 +6,46 @@
  * Mobile menu uses minimal vanilla JS — no library dependency.
  */
 
-const navLinks = [
-  { label: 'Accueil',               href: '/' },
-  { label: 'Services',              href: '/services/' },
-  { label: 'Approche',              href: '/approche/' },
-  { label: 'Réalisations',          href: '/realisations/' },
-  { label: 'À propos',              href: '/a-propos/' },
-  { label: 'Blog',                  href: '/blog/' },
-  { label: 'Zones',                 href: '/zones-intervention/' },
-  { label: 'Contact',               href: '/contact/' },
-];
+import { getLang, getSwitchTarget, localizeHref } from '../i18n/routes';
+import { t } from '../i18n/ui';
 
 const currentPath = Astro.url.pathname;
+const lang = getLang(currentPath);
+
+// French paths; localizeHref() swaps in the English page when one exists
+// (otherwise the link stays on the French page). Zones: French only.
+const navDefs = [
+  { key: 'header.nav.home', href: '/' },
+  { key: 'header.nav.services', href: '/services/' },
+  { key: 'header.nav.approach', href: '/approche/' },
+  { key: 'header.nav.work', href: '/realisations/' },
+  { key: 'header.nav.about', href: '/a-propos/' },
+  { key: 'header.nav.blog', href: '/blog/' },
+  { key: 'header.nav.zones', href: '/zones-intervention/', frOnly: true },
+  { key: 'header.nav.contact', href: '/contact/' },
+] as const;
+
+const homeHref = lang === 'en' ? '/en/' : '/';
+const navLinks = navDefs
+  .filter((n) => !('frOnly' in n) || lang === 'fr')
+  .map((n) => {
+    const href = localizeHref(n.href, lang);
+    const isHome = href === '/' || href === '/en/';
+    const isActive = currentPath === href || (!isHome && currentPath.startsWith(href));
+    // English page linking to a French-only page: hreflang + screen-reader note.
+    const toFrench = lang === 'en' && !href.startsWith('/en/');
+    return { label: t(lang, n.key), href, isActive, toFrench };
+  });
+
+const contactHref = localizeHref('/contact/', lang);
+const switcher = getSwitchTarget(currentPath);
 ---
 
 <header class="site-header" id="site-header">
   <div class="site-header__inner container">
 
     <!-- Logo / wordmark -->
-    <a href="/" class="site-header__logo" aria-label="Ujjwal SEO — Retour à l'accueil">
+    <a href={homeHref} class="site-header__logo" aria-label={t(lang, 'header.logoAria')}>
       <span class="logo-wordmark">
         <span class="logo-wordmark__name">Ujjwal</span>
         <span class="logo-wordmark__seo"> SEO</span>
@@ -32,18 +53,18 @@ const currentPath = Astro.url.pathname;
     </a>
 
     <!-- Desktop navigation -->
-    <nav class="site-nav" aria-label="Navigation principale" id="site-nav">
+    <nav class="site-nav" aria-label={t(lang, 'header.navAria')} id="site-nav">
       <ul class="site-nav__list">
-        {navLinks.map(({ label, href }) => {
-          const isActive = currentPath === href || (href !== '/' && currentPath.startsWith(href));
+        {navLinks.map(({ label, href, isActive, toFrench }) => {
           return (
             <li class="site-nav__item">
               <a
                 href={href}
                 class:list={['site-nav__link', { 'site-nav__link--active': isActive }]}
                 aria-current={isActive ? 'page' : undefined}
+                hreflang={toFrench ? 'fr' : undefined}
               >
-                {label}
+                {label}{toFrench && <span class="sr-only">{t(lang, 'common.inFrench')}</span>}
               </a>
             </li>
           );
@@ -53,8 +74,16 @@ const currentPath = Astro.url.pathname;
 
     <!-- CTA + hamburger row -->
     <div class="site-header__actions">
-      <a href="/contact/" class="btn btn--primary btn--sm site-header__cta">
-        Parler de votre projet
+      <a
+        href={switcher.href}
+        class="lang-switch lang-switch--header"
+        hreflang={switcher.lang}
+        lang={switcher.lang}
+        title={t(lang, 'header.switchTitle')}
+      >{t(lang, 'header.switchLabel')}</a>
+
+      <a href={contactHref} class="btn btn--primary btn--sm site-header__cta">
+        {t(lang, 'header.cta')}
       </a>
 
       <!-- Mobile hamburger button -->
@@ -64,7 +93,9 @@ const currentPath = Astro.url.pathname;
         type="button"
         aria-controls="mobile-menu"
         aria-expanded="false"
-        aria-label="Ouvrir le menu"
+        aria-label={t(lang, 'header.menuOpen')}
+        data-label-open={t(lang, 'header.menuOpen')}
+        data-label-close={t(lang, 'header.menuClose')}
       >
         <span class="hamburger__bar"></span>
         <span class="hamburger__bar"></span>
@@ -75,28 +106,36 @@ const currentPath = Astro.url.pathname;
 </header>
 
 <!-- Mobile menu drawer -->
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Menu principal">
-  <nav aria-label="Navigation mobile">
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label={t(lang, 'header.mobileDialogAria')}>
+  <nav aria-label={t(lang, 'header.mobileNavAria')}>
     <ul class="mobile-menu__list">
-      {navLinks.map(({ label, href }) => {
-        const isActive = currentPath === href || (href !== '/' && currentPath.startsWith(href));
+      {navLinks.map(({ label, href, isActive, toFrench }) => {
         return (
           <li>
             <a
               href={href}
               class:list={['mobile-menu__link', { 'mobile-menu__link--active': isActive }]}
               aria-current={isActive ? 'page' : undefined}
+              hreflang={toFrench ? 'fr' : undefined}
             >
-              {label}
+              {label}{toFrench && <span class="sr-only">{t(lang, 'common.inFrench')}</span>}
             </a>
           </li>
         );
       })}
     </ul>
 
-    <a href="/contact/" class="btn btn--primary mobile-menu__cta">
-      Parler de votre projet
+    <a href={contactHref} class="btn btn--primary mobile-menu__cta">
+      {t(lang, 'header.cta')}
     </a>
+
+    <a
+      href={switcher.href}
+      class="lang-switch lang-switch--mobile"
+      hreflang={switcher.lang}
+      lang={switcher.lang}
+      title={t(lang, 'header.switchTitle')}
+    >{t(lang, 'header.switchLabel')}</a>
   </nav>
 </div>
 
@@ -104,7 +143,7 @@ const currentPath = Astro.url.pathname;
 <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
 
 <script>
-  const btn = document.getElementById('hamburger-btn')!;
+  const btn = document.getElementById('hamburger-btn')! as HTMLButtonElement;
   const menu = document.getElementById('mobile-menu')!;
   const overlay = document.getElementById('mobile-overlay')!;
   const header = document.getElementById('site-header')!;
@@ -113,7 +152,7 @@ const currentPath = Astro.url.pathname;
     menu.classList.add('mobile-menu--open');
     overlay.classList.add('mobile-overlay--visible');
     btn.setAttribute('aria-expanded', 'true');
-    btn.setAttribute('aria-label', 'Fermer le menu');
+    btn.setAttribute('aria-label', btn.dataset.labelClose ?? '');
     btn.classList.add('hamburger--open');
     menu.removeAttribute('aria-hidden');
     document.body.style.overflow = 'hidden';
@@ -123,7 +162,7 @@ const currentPath = Astro.url.pathname;
     menu.classList.remove('mobile-menu--open');
     overlay.classList.remove('mobile-overlay--visible');
     btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Ouvrir le menu');
+    btn.setAttribute('aria-label', btn.dataset.labelOpen ?? '');
     btn.classList.remove('hamburger--open');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -239,6 +278,36 @@ const currentPath = Astro.url.pathname;
 
 .site-header__cta {
   white-space: nowrap;
+}
+
+/* ── Language switcher (plain text link, no JS) ── */
+.lang-switch {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.lang-switch:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface-warm);
+}
+
+.lang-switch--mobile {
+  display: block;
+  width: fit-content;
+  margin: var(--space-6) auto 0;
+}
+
+@media (max-width: 640px) {
+  .lang-switch--header {
+    display: none;
+  }
 }
 
 /* ── Hamburger ── */

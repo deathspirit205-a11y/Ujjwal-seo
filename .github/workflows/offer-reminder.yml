@@ -1,0 +1,49 @@
+name: "Year-end offer reminder"
+# Opens an issue on 1 January 2027 (or later) so the temporary year-end offer
+# is removed from the site. See docs/year-end-offer.md (owner: Théo).
+
+on:
+  schedule:
+    - cron: "0 8 1 1 *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+  TITLE: "Remove the year-end offer"
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open the removal issue
+        run: |
+          set -eu
+          if [ "$(date -u +%Y-%m)" \< "2027-01" ]; then
+            echo "Before January 2027: the offer is still running. Nothing to do."
+            exit 0
+          fi
+          gh label create offer --color 0E8A16 --description "Year-end offer" -R "$REPO" 2>/dev/null || true
+          open=$(gh issue list -R "$REPO" --state open --label offer --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            echo "Issue #$open is already open. Nothing to do."
+            exit 0
+          fi
+          cat > "$RUNNER_TEMP/body.md" <<'BODY'
+          The year-end offer (50% off the first service, new clients, contact by 31 December 2026) has ended. Remove it from the site (owner: Théo, see `docs/year-end-offer.md`).
+
+          - [ ] Delete `src/components/OfferBanner.astro`, `src/scripts/offer-expiry.ts` and `src/config/offer.ts`
+          - [ ] Remove the `<OfferBanner>` import and use in `src/layouts/BaseLayout.astro`, `src/pages/contact.astro` and `src/pages/en/contact.astro`
+          - [ ] Remove the `noOffer` prop from `BaseLayout.astro` and from `404.astro`, `merci.astro`, `en/404.astro`, `en/thank-you.astro`
+          - [ ] Remove the `offer.text` key (FR and EN) from `src/i18n/ui.ts`
+          - [ ] Delete `.github/workflows/offer-reminder.yml`
+          - [ ] Run `npm run build`, check no banner in `dist/` (`grep -r "offer" dist`), then deploy
+          - [ ] Update `docs/year-end-offer.md` status and add an entry to `docs/agent-logs/theo.md`
+          BODY
+          sed -i 's/^          //' "$RUNNER_TEMP/body.md"
+          gh issue create -R "$REPO" --title "$TITLE" --label offer --body-file "$RUNNER_TEMP/body.md"

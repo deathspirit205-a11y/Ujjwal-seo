@@ -39,3 +39,6 @@ Set **Owner** to the teammate who should fix it:
 - **Owner (Ujjwal)**: business decisions only the site owner can make (positioning, address, prices).
 
 End with a "Hand-off" section grouping finding numbers by owner, so each teammate can be given their list directly. Write in English unless asked otherwise; quote French page text verbatim.
+
+## Work log
+Your log is `docs/agent-logs/claire.md`. Read its latest entries before starting, so you know what you did before and what is still open. At the end of every task, add a new entry **at the top** (just under the title paragraph, newest first) in the format from `docs/agent-logs/README.md`: date, the direction you were given, what you did, files, result, open items. Write only to your own log. This is the one file you may write even if you are otherwise read-only.

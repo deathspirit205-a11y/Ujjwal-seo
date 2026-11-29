@@ -1,0 +1,177 @@
+---
+/**
+ * en/thank-you.astro — English contact form thank-you page
+ * URL: /en/thank-you/   (French pair: /merci/, switcher only, no hreflang)
+ * Shown after an English Netlify Forms submission (ContactForm action on /en/ pages).
+ * noIndex: true, excluded from the sitemap (astro.config.mjs filter).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { buildTitle } from '../../utils/seo';
+import { localizeHref } from '../../i18n/routes';
+
+const bookHref = localizeHref('/reserver-un-appel/', 'en');
+const bookLabel = bookHref.startsWith('/en/') ? 'Book a free call' : 'Book a free call (in French)';
+---
+
+<BaseLayout
+  title={buildTitle('Message Sent — Thank You!')}
+  description="Your message has been received. Ujjwal Lage reads every message himself and will reply within 24 working hours, from Monday to Friday, by email."
+  canonicalPath="/en/thank-you/"
+  noIndex={true}
+  noOffer={true}
+>
+  <Header />
+  <main id="main-content">
+    <section class="merci-section section">
+      <div class="container">
+        <div class="merci-card">
+
+          <div class="merci-card__icon" aria-hidden="true">✓</div>
+
+          <h1>Message received!</h1>
+
+          <p class="merci-card__lead">
+            Thank you for getting in touch. I read every message personally
+            and will reply <strong>within 24 working hours</strong> (Monday to Friday).
+          </p>
+
+          <div class="merci-card__steps">
+            <div class="merci-step">
+              <span class="merci-step__num">1</span>
+              <p>Your message is in my inbox.</p>
+            </div>
+            <div class="merci-step">
+              <span class="merci-step__num">2</span>
+              <p>I read it and prepare a reply that fits your situation.</p>
+            </div>
+            <div class="merci-step">
+              <span class="merci-step__num">3</span>
+              <p>You will receive my reply by email within 24 working hours.</p>
+            </div>
+          </div>
+
+          <div class="merci-card__cta">
+            <p>In the meantime, you can also book a free 30-minute discovery call:</p>
+            <a href={bookHref} class="btn btn--primary">
+              {bookLabel}
+            </a>
+            <a href="/en/" class="btn btn--outline">
+              Back to the home page
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .merci-section {
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-20);
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .merci-card {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .merci-card__icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    background: var(--color-accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .merci-card h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    color: var(--color-text);
+    line-height: 1.2;
+  }
+
+  .merci-card__lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    max-width: 480px;
+  }
+
+  .merci-card__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 100%;
+    text-align: left;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+
+  .merci-step {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .merci-step__num {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    background: var(--color-accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .merci-step p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-top: 0.2rem;
+  }
+
+  .merci-card__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  .merci-card__cta p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .merci-card__cta .btn {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    justify-content: center;
+  }
+</style>

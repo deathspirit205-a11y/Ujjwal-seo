@@ -4,15 +4,30 @@
  * Light editorial band of concrete, verifiable offer commitments (no invented performance stats).
  * Numbers use data-count for a count-up animation handled in BaseLayout.
  */
-const items = [
-  { value: 30, suffix: 'min', label: "d'appel découverte offert", note: 'Premier diagnostic sans engagement' },
-  { value: 24, suffix: 'h', label: 'pour une réponse personnelle', note: 'Jours ouvrés, en direct' },
-  { value: 1, suffix: '', label: 'seul interlocuteur dédié', note: "De l'audit technique au suivi" },
-  { value: 14, suffix: 'j', label: 'max. pour un audit complet', note: "Plan d'action priorisé livré" },
+export interface CommitmentItem {
+  value: number;
+  suffix: string;
+  label: string;
+  note: string;
+}
+
+export interface Props {
+  /** Override items (English page); default French */
+  items?: CommitmentItem[];
+  ariaLabel?: string;
+}
+
+const defaultItems: CommitmentItem[] = [
+  { value: 30, suffix: 'min', label: "d'appel découverte offert", note: 'Un premier avis, sans engagement' },
+  { value: 24, suffix: 'h', label: 'pour une réponse personnelle', note: "En jours ouvrés, et c'est moi qui réponds" },
+  { value: 1, suffix: '', label: 'seul interlocuteur', note: "De l'audit technique au suivi" },
+  { value: 14, suffix: 'j', label: 'ouvrés max. pour un audit complet', note: "Entre 7 et 14 jours ouvrés, avec un plan d'action par ordre de priorité" },
 ];
+
+const { items = defaultItems, ariaLabel = 'Mes engagements' } = Astro.props;
 ---
 
-<section class="commit-band" aria-label="Engagements de travail">
+<section class="commit-band" aria-label={ariaLabel}>
   <div class="container">
     <ul class="commit-band__grid" role="list">
       {items.map((item, i) => (

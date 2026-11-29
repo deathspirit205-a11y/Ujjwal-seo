@@ -19,3 +19,6 @@
 /blog/core-web-vitals-2025/ /blog/core-web-vitals-2026/ 301
 /blog/core-update-google-site-touche   /blog/core-update-google-site-impacte/   301!
 /blog/core-update-google-site-touche/  /blog/core-update-google-site-impacte/   301!
+
+# English 404 for unknown /en/ URLs (not forced: real pages win). Keep this the LAST rule.
+/en/*  /en/404/index.html  404

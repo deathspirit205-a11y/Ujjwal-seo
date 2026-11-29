@@ -18,15 +18,59 @@ export interface Props {
   subheading?: string;
   primaryCTA?: { label: string; href: string };
   secondaryCTA?: { label: string; href: string };
+  /** H1 text before the accent span (default: French) */
+  headingLead?: string;
+  /** H1 accent text (default: French) */
+  headingAccent?: string;
+  /** Optional overrides for the remaining visible text (English page); defaults are French */
+  copy?: Partial<HeroCopy>;
 }
+
+export interface HeroCopy {
+  avatarAlt: string;
+  consultantTag: string;
+  consultantMeta: string;
+  panelAria: string;
+  panelTag: string;
+  panelCaption: string;
+  seoBadge: string;
+  seoGoal: string;
+  seoItems: string[];
+  geoBadge: string;
+  geoGoal: string;
+  geoItems: string[];
+  methodLabel: string;
+  methodHref: string;
+}
+
+const defaultCopy: HeroCopy = {
+  avatarAlt: 'Ujjwal Lage, consultant SEO et GEO indépendant',
+  consultantTag: 'Votre seul interlocuteur',
+  consultantMeta: 'Basé à Rennes, en Bretagne · Réponse sous 24 h ouvrées',
+  panelAria: 'Architecture de visibilité SEO et GEO',
+  panelTag: 'Deux approches qui se complètent',
+  panelCaption: 'SEO classique + recherche IA (GEO)',
+  seoBadge: '01 · SEO Google & Maps',
+  seoGoal: 'Être trouvé',
+  seoItems: ['Un site rapide et bien indexé', 'Des pages qui répondent aux recherches', 'Visible sur Google Maps'],
+  geoBadge: '02 · GEO & assistants IA',
+  geoGoal: 'Être compris et cité',
+  geoItems: ['Votre activité décrite clairement', 'Des réponses faciles à reprendre', 'Des infos cohérentes sur le web'],
+  methodLabel: 'Voir ma méthode',
+  methodHref: '/approche/',
+};
 
 const {
   eyebrow = 'Consultant SEO & GEO indépendant — Bretagne, Grand Ouest & France',
   heading = 'Consultant SEO & GEO — Développez votre visibilité sur Google et les moteurs de recherche IA.',
-  subheading = "J'accompagne les PME, ETI et acteurs locaux pour attirer un trafic qualifié, structurer durablement leur présence sur Google et rendre leur expertise clairement identifiable par les moteurs génératifs (ChatGPT, Perplexity, Google AI).",
+  subheading = "J'aide les TPE, PME et indépendants à trouver plus de clients sur Google, sur Google Maps et dans les réponses des assistants IA.",
   primaryCTA = { label: 'Discuter de votre projet', href: '/contact/' },
   secondaryCTA = { label: 'Découvrir mes services', href: '/services/' },
+  headingLead = 'Consultant SEO & GEO — ',
+  headingAccent = "Soyez trouvé sur Google et cité par l'IA.",
+  copy = {},
 } = Astro.props;
+const c: HeroCopy = { ...defaultCopy, ...copy };
 ---
 
 <section class="hero-editorial" aria-labelledby="hero-title">
@@ -57,7 +101,7 @@ const {
       </div>
 
       <h1 id="hero-title" class="hero-editorial__title">
-        Consultant SEO &amp; GEO — <span class="hero-editorial__title-accent">Soyez trouvé sur Google et cité par l'IA.</span>
+        {headingLead}<span class="hero-editorial__title-accent">{headingAccent}</span>
       </h1>
 
       <p class="hero-editorial__lead">
@@ -80,7 +124,7 @@ const {
       <div class="hero-consultant">
         <img
           src="/assets/ujjwal-lage-portrait.jpg"
-          alt="Ujjwal Lage, consultant SEO et GEO indépendant"
+          alt={c.avatarAlt}
           width="52"
           height="52"
           class="hero-consultant__avatar"
@@ -89,55 +133,51 @@ const {
         />
         <div class="hero-consultant__info">
           <p class="hero-consultant__name">
-            <strong>Ujjwal Lage</strong> · Votre seul interlocuteur
+            <strong>Ujjwal Lage</strong> · {c.consultantTag}
           </p>
           <p class="hero-consultant__meta">
             <span class="hero-consultant__status-dot" aria-hidden="true"></span>
-            Basé à Rennes, en Bretagne · Réponse sous 24 h ouvrées
+            {c.consultantMeta}
           </p>
         </div>
       </div>
     </div>
 
     <!-- Right Column: Editorial Search & GEO Architecture Panel -->
-    <aside class="hero-editorial__panel" aria-label="Architecture de visibilité SEO et GEO">
+    <aside class="hero-editorial__panel" aria-label={c.panelAria}>
       <div class="editorial-card">
         <div class="editorial-card__header">
-          <span class="editorial-card__tag">Approche complémentaire</span>
-          <span class="editorial-card__caption">SEO Classique + Search IA (GEO)</span>
+          <span class="editorial-card__tag">{c.panelTag}</span>
+          <span class="editorial-card__caption">{c.panelCaption}</span>
         </div>
 
         <!-- Dual channel visual diagram -->
         <div class="editorial-channels">
           <div class="channel-box">
             <div class="channel-box__head">
-              <span class="channel-box__badge channel-box__badge--seo">01 · SEO Google &amp; Maps</span>
-              <span class="channel-box__goal">Être trouvé</span>
+              <span class="channel-box__badge channel-box__badge--seo">{c.seoBadge}</span>
+              <span class="channel-box__goal">{c.seoGoal}</span>
             </div>
             <ul class="channel-box__list">
-              <li>Un site rapide et bien indexé</li>
-              <li>Des pages qui répondent aux recherches</li>
-              <li>Visible sur Google Maps</li>
+              {c.seoItems.map((item) => <li>{item}</li>)}
             </ul>
           </div>
 
           <div class="channel-box channel-box--geo">
             <div class="channel-box__head">
-              <span class="channel-box__badge channel-box__badge--geo">02 · GEO &amp; Moteurs IA</span>
-              <span class="channel-box__goal">Être compris &amp; cité</span>
+              <span class="channel-box__badge channel-box__badge--geo">{c.geoBadge}</span>
+              <span class="channel-box__goal">{c.geoGoal}</span>
             </div>
             <ul class="channel-box__list">
-              <li>Votre activité décrite clairement</li>
-              <li>Des réponses faciles à reprendre</li>
-              <li>Des infos cohérentes sur le web</li>
+              {c.geoItems.map((item) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
 
         <!-- Bottom synthesis bar -->
         <div class="editorial-card__footer">
-          <a href="/approche/" class="editorial-card__link">
-            Voir ma méthode &rarr;
+          <a href={c.methodHref} class="editorial-card__link">
+            {c.methodLabel} &rarr;
           </a>
         </div>
       </div>

@@ -1,0 +1,83 @@
+---
+/**
+ * OfferBanner.astro — year-end offer 2026 (temporary, see docs/year-end-offer.md).
+ * variant "bar": thin bar at the top of every page. variant "note": one line near the contact form.
+ * Renders nothing after the end date (build gate); a small external script also hides it at runtime.
+ */
+import { getLang } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { OFFER_END, isOfferActive } from "../config/offer";
+
+export interface Props {
+  variant?: "bar" | "note";
+}
+const { variant = "bar" } = Astro.props;
+const lang = getLang(Astro.url.pathname);
+const href = lang === "en" ? "/en/contact/" : "/contact/";
+const show = isOfferActive();
+---
+
+{
+  show && variant === "bar" && (
+    <div class="offer-bar" data-offer-end={OFFER_END}>
+      <p class="offer-bar__text">
+        <a href={href}>{t(lang, "offer.text")}</a>
+      </p>
+    </div>
+  )
+}
+{
+  show && variant === "note" && (
+    <p class="offer-note" data-offer-end={OFFER_END}>
+      {t(lang, "offer.text")}
+    </p>
+  )
+}
+
+<script>
+  import "../scripts/offer-expiry";
+</script>
+
+<style>
+  .offer-bar {
+    background: var(--color-surface-dark);
+    color: var(--color-text-inverse);
+    padding: var(--space-2) var(--space-4);
+    text-align: center;
+  }
+  .offer-bar[hidden] {
+    display: none;
+  }
+  .offer-bar__text {
+    margin: 0;
+    max-width: var(--max-width-content);
+    margin-inline: auto;
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+  .offer-bar a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: var(--weight-medium, 500);
+  }
+  .offer-bar a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .offer-bar a:focus-visible {
+    outline: 2px solid var(--color-text-inverse);
+    outline-offset: 3px;
+  }
+  .offer-note {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-accent-light);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+  }
+  .offer-note[hidden] {
+    display: none;
+  }
+</style>

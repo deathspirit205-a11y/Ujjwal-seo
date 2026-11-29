@@ -3,6 +3,8 @@
  * BlogCard.astro
  * Article preview card — /blog/ index and homepage blog section.
  */
+import { getLang } from '../i18n/routes';
+
 export interface Props {
   title: string;
   slug: string;
@@ -26,7 +28,8 @@ const {
   categories = [],
 } = Astro.props;
 
-const formattedDate = new Intl.DateTimeFormat('fr-FR', {
+const dateLocale = getLang(Astro.url.pathname) === 'en' ? 'en-GB' : 'fr-FR';
+const formattedDate = new Intl.DateTimeFormat(dateLocale, {
   day: 'numeric',
   month: 'long',
   year: 'numeric',

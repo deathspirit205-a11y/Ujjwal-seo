@@ -8,13 +8,15 @@ import { SITE_URL } from '../utils/seo';
 
 export interface Props {
   items: Array<{ label: string; href: string }>;
+  /** Default French: "Fil d'Ariane" */
+  ariaLabel?: string;
 }
 
-const { items } = Astro.props;
+const { items, ariaLabel = "Fil d'Ariane" } = Astro.props;
 ---
 
 <div class="breadcrumbs-wrapper container">
-  <nav aria-label="Fil d'Ariane" class="breadcrumbs">
+  <nav aria-label={ariaLabel} class="breadcrumbs">
     <ol class="breadcrumbs__list" itemscope itemtype="https://schema.org/BreadcrumbList">
       {items.map((item, i) => {
         const isLast = i === items.length - 1;

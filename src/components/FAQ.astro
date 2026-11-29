@@ -8,6 +8,8 @@
  * Also emits FAQPage JSON-LD structured data so Google can display
  * FAQ rich results (collapsible Q&A) directly in SERPs.
  */
+import { getLang } from '../i18n/routes';
+
 export interface Props {
   items: Array<{ id: string; question: string; answer: string }>;
   heading?: string;
@@ -17,11 +19,15 @@ export interface Props {
 
 const { items, heading = 'Questions fréquentes', showHeading = true } = Astro.props;
 
+// inLanguage follows the page language (en-GB on /en/, fr-FR otherwise).
+const isEnglish = getLang(Astro.url.pathname) === 'en';
+
 // Build FAQPage schema from items
 // https://developers.google.com/search/docs/appearance/structured-data/faqpage
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  inLanguage: isEnglish ? 'en-GB' : 'fr-FR',
   mainEntity: items.map((item) => ({
     '@type': 'Question',
     name: item.question,

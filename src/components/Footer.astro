@@ -3,28 +3,40 @@
  * Footer.astro
  * Site-wide footer: Consultant SEO & GEO branding, core services, zones, navigation, legal.
  */
+import { getLang, localizeHref } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
 const currentYear = new Date().getFullYear();
 
+const lang = getLang(Astro.url.pathname);
+const L = (frPath: string) => localizeHref(frPath, lang);
+
+// French paths: localizeHref() uses the English page when it exists.
 const serviceLinks = [
-  { label: 'Vue d\'ensemble des services', href: '/services/' },
-  { label: 'Audit SEO complet', href: '/services/audit-seo/' },
-  { label: 'SEO technique', href: '/services/seo-technique/' },
-  { label: 'SEO contenu & sémantique', href: '/services/seo-contenu/' },
-  { label: 'SEO Local & Google Maps', href: '/services/seo-local/' },
-  { label: 'Stratégie SEO', href: '/services/strategie-seo/' },
-  { label: 'GEO (Search IA & LLM)', href: '/services/geo/' },
+  { label: t(lang, 'footer.svc.overview'), href: L('/services/') },
+  { label: t(lang, 'footer.svc.audit'), href: L('/services/audit-seo/') },
+  { label: t(lang, 'footer.svc.technical'), href: L('/services/seo-technique/') },
+  { label: t(lang, 'footer.svc.content'), href: L('/services/seo-contenu/') },
+  { label: t(lang, 'footer.svc.local'), href: L('/services/seo-local/') },
+  { label: t(lang, 'footer.svc.strategy'), href: L('/services/strategie-seo/') },
+  { label: t(lang, 'footer.svc.geo'), href: L('/services/geo/') },
 ];
 
 const navigationLinks = [
-  { label: 'Accueil', href: '/' },
-  { label: 'Approche & méthode (8 étapes)', href: '/approche/' },
-  { label: 'Réalisations & livrables', href: '/realisations/' },
-  { label: 'À propos d\'Ujjwal Lage', href: '/a-propos/' },
-  { label: 'Blog & analyses SEO/GEO', href: '/blog/' },
-  { label: 'Réserver un appel (30 min)', href: '/reserver-un-appel/' },
-  { label: 'Contact & devis', href: '/contact/' },
+  { label: t(lang, 'footer.nav.home'), href: lang === 'en' ? '/en/' : '/' },
+  { label: t(lang, 'footer.nav.approach'), href: L('/approche/') },
+  { label: t(lang, 'footer.nav.work'), href: L('/realisations/') },
+  { label: t(lang, 'footer.nav.about'), href: L('/a-propos/') },
+  { label: t(lang, 'footer.nav.blog'), href: L('/blog/') },
+  { label: t(lang, 'footer.nav.book'), href: L('/reserver-un-appel/') },
+  { label: t(lang, 'footer.nav.contact'), href: L('/contact/') },
 ];
 
+// English pages: mark links that still go to a French page.
+const frMark = (href: string) =>
+  lang === 'en' && !href.startsWith('/en/') ? t(lang, 'common.inFrench') : '';
+
+// Zones column: French site only (no regional pages in English).
 const zoneLinks = [
   { label: 'Toutes les zones d\'intervention', href: '/zones-intervention/' },
   { label: 'Consultant SEO Rennes', href: '/zones-intervention/seo-rennes/' },
@@ -46,90 +58,92 @@ const zoneLinks = [
 
       <!-- Brand column -->
       <div class="site-footer__brand">
-        <a href="/" class="footer-logo" aria-label="Ujjwal SEO — Consultant SEO & GEO">
+        <a href={lang === 'en' ? '/en/' : '/'} class="footer-logo" aria-label={t(lang, 'footer.logoAria')}>
           <span class="footer-logo__name">Ujjwal</span>
           <span class="footer-logo__seo"> SEO</span>
         </a>
-        <div class="footer-badge">Consultant SEO & GEO</div>
+        <div class="footer-badge">{t(lang, 'footer.badge')}</div>
         <p class="site-footer__tagline">
-          Accompagnement indépendant en visibilité organique et compréhension d'entités pour les entreprises : moteurs de recherche traditionnels et nouveaux espaces de réponse assistés par l'IA.
+          {t(lang, 'footer.tagline')}
         </p>
         <div class="site-footer__cta">
-          <a href="/contact/" class="btn btn--primary btn--sm">
-            Parler de votre projet
+          <a href={L('/contact/')} class="btn btn--primary btn--sm">
+            {t(lang, 'footer.cta')}
           </a>
         </div>
 
         <!-- Social media links -->
-        <div class="footer-social" aria-label="Réseaux sociaux et contact direct">
+        <div class="footer-social" aria-label={t(lang, 'footer.socialAria')}>
           <a
             href="https://www.linkedin.com/in/ujjwal2050"
             class="footer-social__link"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Profil LinkedIn d'Ujjwal Lage"
+            aria-label={t(lang, 'footer.linkedin')}
           ><svg class="footer-social__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
           <a
             href="https://www.instagram.com/seo_ujjwalfr/"
             class="footer-social__link"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram Ujjwal SEO"
+            aria-label={t(lang, 'footer.instagram')}
           ><svg class="footer-social__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
           <a
             href="https://www.facebook.com/profile.php?id=61589067783854"
             class="footer-social__link"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Page Facebook Ujjwal SEO"
+            aria-label={t(lang, 'footer.facebook')}
           ><svg class="footer-social__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
           <a
             href="https://maps.app.goo.gl/YmAa7rHR44WfHFu86"
             class="footer-social__link"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Fiche Google d'Ujjwal SEO (avis Google, ouvre Google Maps)"
-            title="Avis Google / Google Maps"
+            aria-label={t(lang, 'footer.google')}
+            title={t(lang, 'footer.googleTitle')}
           ><svg class="footer-social__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
           <a
             href="https://wa.me/33757579666"
             class="footer-social__link footer-social__link--wa"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Échanger directement sur WhatsApp"
+            aria-label={t(lang, 'footer.whatsapp')}
           ><svg class="footer-social__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 20.3z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
         </div>
       </div>
 
       <!-- Navigation columns -->
-      <nav aria-label="Navigation pied de page" class="site-footer__nav">
+      <nav aria-label={t(lang, 'footer.navAria')} class="site-footer__nav">
 
         <div class="footer-nav-col">
-          <h3 class="footer-nav-col__title">Expertises & services</h3>
+          <h3 class="footer-nav-col__title">{t(lang, 'footer.col.services')}</h3>
           <ul>
             {serviceLinks.map(({ label, href }) => (
-              <li><a href={href} class="footer-nav-col__link">{label}</a></li>
+              <li><a href={href} class="footer-nav-col__link" hreflang={frMark(href) ? 'fr' : undefined}>{label}{frMark(href)}</a></li>
             ))}
           </ul>
         </div>
 
         <div class="footer-nav-col">
-          <h3 class="footer-nav-col__title">Navigation</h3>
+          <h3 class="footer-nav-col__title">{t(lang, 'footer.col.navigation')}</h3>
           <ul>
             {navigationLinks.map(({ label, href }) => (
-              <li><a href={href} class="footer-nav-col__link">{label}</a></li>
+              <li><a href={href} class="footer-nav-col__link" hreflang={frMark(href) ? 'fr' : undefined}>{label}{frMark(href)}</a></li>
             ))}
           </ul>
         </div>
 
-        <div class="footer-nav-col">
-          <h3 class="footer-nav-col__title">Rayonnement & zones</h3>
-          <ul>
-            {zoneLinks.map(({ label, href }) => (
-              <li><a href={href} class="footer-nav-col__link">{label}</a></li>
-            ))}
-          </ul>
-        </div>
+        {lang === 'fr' && (
+          <div class="footer-nav-col">
+            <h3 class="footer-nav-col__title">{t(lang, 'footer.col.zones')}</h3>
+            <ul>
+              {zoneLinks.map(({ label, href }) => (
+                <li><a href={href} class="footer-nav-col__link">{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
 
       </nav>
     </div>
@@ -137,11 +151,11 @@ const zoneLinks = [
     <!-- Footer bottom bar -->
     <div class="site-footer__bottom">
       <p class="site-footer__copyright">
-        &copy; {currentYear} Ujjwal SEO &bull; Consultant SEO & GEO indépendant &bull; Tous droits réservés.
+        &copy; {currentYear} Ujjwal SEO &bull; {t(lang, 'footer.copyrightRole')} &bull; {t(lang, 'footer.copyrightRights')}
       </p>
-      <nav aria-label="Liens légaux" class="site-footer__legal">
-        <a href="/mentions-legales/" class="site-footer__legal-link">Mentions légales</a>
-        <a href="/politique-confidentialite/" class="site-footer__legal-link">Politique de confidentialité</a>
+      <nav aria-label={t(lang, 'footer.legalAria')} class="site-footer__legal">
+        <a href="/mentions-legales/" class="site-footer__legal-link">{t(lang, 'footer.legal.notice')}</a>
+        <a href="/politique-confidentialite/" class="site-footer__legal-link">{t(lang, 'footer.legal.privacy')}</a>
       </nav>
     </div>
 

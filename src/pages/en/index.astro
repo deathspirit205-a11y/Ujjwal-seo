@@ -1,0 +1,1046 @@
+---
+/**
+ * en/index.astro — English home page
+ * URL: /en/   (French pair: /, see src/i18n/routes.ts)
+ * Localised from src/pages/index.astro (not a word-for-word translation).
+ * Audience: expats living in France and clients outside France.
+ * Positioning: freelance SEO & GEO consultant based in Rennes, France, working remotely with clients anywhere.
+ *
+ * Same structure as the French home page, except:
+ *  - 08. The regional "zones" block (cities, départements) is replaced by a short
+ *        "where and how I work" block (owner decision: no regional pages in English).
+ *  - 09. Blog: articles are in French for now, so no French cards here, just a link.
+ * Links point to the English page when it exists (localizeHref), otherwise to the
+ * French page with "(in French)" in the anchor text.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SearchLandscapeHero from '../../components/SearchLandscapeHero.astro';
+import CommitmentBand from '../../components/CommitmentBand.astro';
+import SerpVsAi from '../../components/SerpVsAi.astro';
+import EntityDiagram from '../../components/EntityDiagram.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import MethodTimeline from '../../components/MethodTimeline.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { buildTitle, SITE_URL } from '../../utils/seo';
+import { localizeHref } from '../../i18n/routes';
+
+const L = (frPath: string) => localizeHref(frPath, 'en');
+/** Adds "(in French)" to an anchor when the link still goes to a French page. */
+const inFr = (frPath: string, label: string) =>
+  L(frPath).startsWith('/en/') ? label : `${label} (in French)`;
+
+// 5-step overview (full 8-step method on /approche/, French for now)
+const processSteps = [
+  {
+    title: 'Understand and audit',
+    when: 'Weeks 1–2',
+    description: 'We talk about your business, and I audit your website and your competitors.',
+  },
+  {
+    title: 'Set the priorities',
+    when: 'Weeks 2–3',
+    description: 'I find out what your clients are searching for and set the priorities.',
+  },
+  {
+    title: 'Fix and improve the pages',
+    when: 'Weeks 3–6',
+    description: 'I fix the technical problems and improve your key pages.',
+  },
+  {
+    title: 'Link the pages, earn trust',
+    when: 'Months 2–6',
+    description: 'I link your pages together, add useful content and build trust.',
+  },
+  {
+    title: 'Track and adjust',
+    when: 'Every month',
+    description: 'I follow the results every month and adjust.',
+  },
+];
+
+const differentiators = [
+  {
+    badge: 'No false promises',
+    title: 'No “guaranteed number one in 15 days”',
+    text: 'Nobody controls Google, and SEO takes time. I commit to serious work and progress you can measure.',
+  },
+  {
+    badge: 'One point of contact',
+    title: 'No subcontracting',
+    text: 'I do the audit, the strategy and the work myself. When you have a question, I’m the one who answers.',
+  },
+  {
+    badge: 'A clear plan',
+    title: 'No 80-page report that nobody reads',
+    text: 'A simple action plan: what to fix first, and why.',
+  },
+  {
+    badge: 'A clean reputation',
+    title: 'No bought links',
+    text: 'Bought links can seem to work for a while, but they often end up harming your website. I build your reputation step by step, within Google’s rules.',
+  },
+];
+
+// English text for the six service cards (same order, links and facts as src/data/services.ts).
+// English service pages arrive in week 2: until then the cards link to the French pages.
+const servicesEn = [
+  {
+    slug: '/services/audit-seo/',
+    title: 'Full SEO audit',
+    category: 'Diagnosis & strategy',
+    description: 'I go through your website: indexing, structure, content, and what your competitors are doing.',
+    businessBenefit: 'Know what is holding back your visibility, and spend your budget first where it counts.',
+  },
+  {
+    slug: '/services/seo-technique/',
+    title: 'Technical SEO',
+    category: 'SEO fundamentals',
+    description: 'The foundations of your website, like those of a house: crawling and indexing by Google, speed (Core Web Vitals) and Schema.org structured data.',
+    businessBenefit: 'Google and AI crawlers can explore, understand and load your pages with nothing in the way.',
+  },
+  {
+    slug: '/services/seo-contenu/',
+    title: 'Content & semantic SEO',
+    category: 'SEO fundamentals',
+    description: 'What your clients search for, the outline of your pages, clear text and links between your pages (internal linking).',
+    businessBenefit: 'Attract people who are looking for exactly what you offer, and win them over with useful pages.',
+  },
+  {
+    slug: '/services/seo-local/',
+    title: 'Local SEO',
+    category: 'Local presence',
+    description: 'Your visibility on Google Maps (the “local pack”), your Google Business Profile and pages for the area you serve.',
+    businessBenefit: 'Be visible when someone near you searches for your service.',
+  },
+  {
+    slug: '/services/strategie-seo/',
+    title: 'SEO strategy & ongoing support',
+    category: 'Diagnosis & strategy',
+    description: 'A follow-up every month, a roadmap every quarter and regular work, so your visits from Google keep growing over time.',
+    businessBenefit: 'An SEO consultant at your side who turns the plan into concrete actions every month. You know what has been done each month.',
+  },
+  {
+    slug: '/services/geo/',
+    title: 'GEO — visibility in AI-assisted search',
+    category: 'GEO & AI assistants',
+    description: 'I make your content and the information about your business clear for AI assistants, so they understand you and cite you.',
+    businessBenefit: 'Your business is recognised as a reliable source when future clients put their questions to an AI assistant.',
+  },
+];
+
+// English version of faqGeneral (src/data/faq.ts), same answers and figures.
+const faqEn = [
+  {
+    id: 'seo-cost',
+    question: 'How much does SEO support cost?',
+    answer:
+      'The price depends on what needs doing, the competition in your sector and your goals. Monthly support can range from a few hundred to several thousand euros. The first conversation is free: we look at your situation together, before you commit to anything.',
+  },
+  {
+    id: 'time-to-results',
+    question: 'How long does it take to see results?',
+    answer:
+      'SEO takes time: it is medium- to long-term work. The first improvements can appear within 3 to 6 months. Solid, lasting results usually take 6 to 12 months of regular work. It all depends on the current state of your website and on the competition.',
+  },
+  {
+    id: 'seo-small-business',
+    question: 'Is SEO suitable for small businesses?',
+    answer:
+      'Yes. Local SEO works very well for small businesses, tradespeople and shops. By focusing on your area and your trade, you can hold your own against bigger companies, without a big advertising budget.',
+  },
+  {
+    id: 'local-vs-classic-seo',
+    question: 'What is the difference between local SEO and classic SEO?',
+    answer:
+      'Local SEO helps you appear when someone looks for a service near them (“plumber Rennes”, “restaurant city centre”). It covers your Google Business Profile, the same information everywhere online, and content written for your town.',
+  },
+  {
+    id: 'why-seo-audit',
+    question: 'Why have an SEO audit?',
+    answer:
+      'An audit shows what is holding back your visibility: technical errors, pages that are not indexed properly, content that does not fit what people search for, too few internal links. Without a diagnosis, you are working blind. The audit is the starting point for all the work.',
+  },
+  {
+    id: 'platforms',
+    question: 'Which platforms do you work on?',
+    answer:
+      'I work on Astro, WordPress, Shopify and Wix. Whether your site is a brochure site, an online shop or a custom build, I adapt the work to your platform.',
+  },
+];
+
+// Schema for the English home page.
+// The full description of the entity (description, areaServed, knowsAbout) lives
+// on the French home page under the same @id. Here the ProfessionalService node
+// repeats only the facts that are identical in both languages (name, url, address,
+// founder, hasMap, sameAs), so no conflicting values are published under one @id.
+// areaServed is identical to the French home page (owner: worldwide, 2026-11-29).
+const professionalServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#organization`,
+  name: 'Ujjwal SEO',
+  url: SITE_URL,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Rennes',
+    addressRegion: 'Bretagne',
+    addressCountry: 'FR',
+  },
+  founder: { '@id': `${SITE_URL}/a-propos/#person` },
+  hasMap: 'https://maps.app.goo.gl/YmAa7rHR44WfHFu86',
+  sameAs: [
+    'https://maps.app.goo.gl/YmAa7rHR44WfHFu86',
+    'https://www.instagram.com/seo_ujjwalfr/',
+    'https://www.facebook.com/profile.php?id=61589067783854',
+  ],
+  // Same areaServed as the French home page (same @id, so no contradiction).
+  areaServed: [
+    { '@type': 'Country', name: 'France' },
+    { '@type': 'AdministrativeArea', name: 'Bretagne' },
+    { '@type': 'AdministrativeArea', name: 'Pays de la Loire' },
+    { '@type': 'AdministrativeArea', name: 'Ille-et-Vilaine' },
+    { '@type': 'City', name: 'Rennes' },
+    { '@type': 'City', name: 'Vitré' },
+    { '@type': 'City', name: 'Laval' },
+    { '@type': 'City', name: 'Fougères' },
+    { '@type': 'City', name: 'Janzé' },
+    { '@type': 'City', name: 'Châteaubriant' },
+    { '@type': 'City', name: 'Redon' },
+    { '@type': 'Place', name: 'Worldwide' },
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: 'Ujjwal SEO',
+  url: SITE_URL,
+  inLanguage: ['fr-FR', 'en-GB'],
+  publisher: {
+    '@id': `${SITE_URL}/#organization`,
+  },
+};
+
+const pageTitle = buildTitle('Freelance SEO & GEO Consultant, Rennes, France');
+const pageDescription =
+  'Freelance SEO & GEO consultant in Rennes, France. Different business, different strategy: I help you grow through Google and AI-assisted search, worldwide.';
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}/en/#webpage`,
+  url: `${SITE_URL}/en/`,
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: 'en-GB',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': `${SITE_URL}/#organization` },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/en/"
+  schema={[webPageSchema, professionalServiceSchema, websiteSchema]}
+>
+  <Header />
+
+  <main id="main-content">
+
+    <!-- 01. HERO -->
+    <SearchLandscapeHero
+      eyebrow="Freelance SEO & GEO consultant · Rennes, France"
+      headingLead="SEO & GEO consultant — "
+      headingAccent="Grow your business with the right strategy."
+      subheading="Different business, different strategy. I help small and medium-sized businesses and independent professionals find more clients on Google, on Google Maps and in the answers given by AI assistants."
+      primaryCTA={{ label: 'Discuss your project', href: L('/contact/') }}
+      secondaryCTA={{ label: inFr('/services/', 'Explore the services'), href: L('/services/') }}
+      copy={{
+        avatarAlt: 'Ujjwal Lage, freelance SEO and GEO consultant',
+        consultantTag: 'Your one point of contact',
+        consultantMeta: 'Based in Rennes, France · Reply within 24 working hours',
+        panelAria: 'How SEO and GEO work together for your visibility',
+        panelTag: 'Two complementary approaches',
+        panelCaption: 'Classic SEO + AI search (GEO)',
+        seoBadge: '01 · SEO: Google & Maps',
+        seoGoal: 'Get found',
+        seoItems: ['A fast, well-indexed website', 'Pages that answer what people search for', 'Visible on Google Maps'],
+        geoBadge: '02 · GEO & AI assistants',
+        geoGoal: 'Get understood & cited',
+        geoItems: ['Your business described clearly', 'Answers that are easy to quote', 'Consistent information across the web'],
+        methodLabel: inFr('/approche/', 'See my method'),
+        methodHref: L('/approche/'),
+      }}
+    />
+
+    <CommitmentBand
+      ariaLabel="My working commitments"
+      items={[
+        { value: 30, suffix: 'min', label: 'free discovery call', note: 'A first opinion, no commitment' },
+        { value: 24, suffix: 'h', label: 'for a personal reply', note: 'On working days, and I’m the one who replies' },
+        { value: 1, suffix: '', label: 'single point of contact', note: 'From the technical audit to the follow-up' },
+        { value: 14, suffix: 'days', label: 'max. (working days) for a full audit', note: 'Between 7 and 14 working days, with an action plan in order of priority' },
+      ]}
+    />
+
+    <!-- 02. VALUE PROPOSITION: SEO + GEO -->
+    <section class="duo-section section section--surface" aria-labelledby="duo-heading">
+      <div class="container">
+        <div class="section-header--centered reveal">
+          <p class="eyebrow">SEO and GEO: what’s the difference?</p>
+          <h2 id="duo-heading">Being <span class="mark">ranked</span> used to be enough. Today, you also need to be <span class="mark">understood and cited</span>.</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            Your clients search on Google, and they also ask AI assistants their questions. Think of a library: SEO means being on the right shelf, so people can find you. GEO means being the book the librarian recommends when someone asks for advice.
+          </p>
+        </div>
+
+        <SerpVsAi
+          query="freelance SEO consultant"
+          copy={{
+            tablistAria: 'Compare classic search with an AI answer',
+            tabSeo: 'Classic search · SEO',
+            tabGeo: 'AI answer · GEO',
+            youUrl: 'your-website.com › services',
+            youTitle: 'Your business — a clear, useful title',
+            youDesc: 'A description that answers what the person is looking for and makes them want to click…',
+            targetBadge: 'Target position',
+            competitorUrl: 'competitor-a.com',
+            directoryUrl: 'local-directory.com',
+            aiHead: 'Generated answer',
+            aiTextBefore: 'Several providers stand out for this need.',
+            aiYou: 'Your business',
+            aiTextAfter: 'is cited because it explains clearly what it does and where it works, with information that is easy to check…',
+            sources: ['1 · your-website.com', '2 · third-party-source.com', '3 · directory.com'],
+            seoHeadingBefore: 'Being ',
+            seoHeadingMark: 'ranked',
+            seoText: 'Google compares pages and ranks them. To do well, you need a website its robots can read easily, pages that really answer the question asked, and a good reputation, which you earn over time.',
+            seoItems: ['Crawling, indexing, speed', 'Content that answers real searches', 'Reputation and local presence'],
+            geoHeadingBefore: 'Being ',
+            geoHeadingMark: 'cited',
+            geoText: 'An AI assistant doesn’t show ten links: it writes an answer and picks its sources. It mostly keeps websites that say clearly who they are and what they do well.',
+            geoItems: ['Clear structured data (your information organised for machines)', 'The same correct information everywhere on the web', 'Direct answers that are easy to quote'],
+          }}
+        />
+
+        <div class="duo-summary reveal">
+          <div class="duo-summary__inner">
+            <div class="duo-summary__icon" aria-hidden="true">SEO + GEO</div>
+            <p class="duo-summary__text">
+              <strong>GEO doesn’t replace SEO: it builds on it.</strong> AI assistants mostly pick up websites that are clear, fast and well structured. I also use AI for something else: automating marketing tasks for your business.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. HOW YOUR BUSINESS IS UNDERSTOOD -->
+    <EntityDiagram
+      copy={{
+        eyebrow: 'How people find you',
+        title: 'From your business to the client who contacts you',
+        sub: 'It works a bit like word of mouth: if one step gets what you do wrong, the client ends up with a muddled message.',
+        steps: [
+          { name: 'Business', role: 'What you do', tag: 'Your real offer' },
+          { name: 'Website', role: 'The technical base', tag: 'Fast and easy to read' },
+          { name: 'Content', role: 'Your text', tag: 'Answers questions' },
+          { name: 'Key entities', role: 'Structured information', tag: 'Structured data' },
+          { name: 'Search engines (SEO)', role: 'Google and Bing', tag: 'Search results' },
+          { name: 'AI assistants (GEO)', role: 'AI-assisted search', tag: 'Answers written by AI' },
+          { name: 'Your clients', role: 'The client contacts you', tag: 'Interested clients' },
+        ],
+      }}
+    />
+
+    <!-- 04. THE 6 SERVICES -->
+    <section class="home-services section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">SEO &amp; GEO services</p>
+          <h2 id="services-heading">Six services to grow your business</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            Every business is held back by something different. Here is how I can help.
+          </p>
+        </div>
+
+        <div class="grid-auto">
+          {servicesEn.map((service, i) => (
+            <ServiceCard
+              title={service.title}
+              slug={L(service.slug)}
+              description={service.description}
+              category={service.category}
+              businessBenefit={service.businessBenefit}
+              benefitLabel="Business benefit:"
+              actionLabel={inFr(service.slug, `Read more: ${service.title}`)}
+              index={i + 1}
+            />
+          ))}
+        </div>
+
+        <div class="home-services__footer">
+          <p class="home-services__hint">
+            I work with WordPress and Wix, as well as Astro and Shopify.
+          </p>
+          <a href={L('/services/')} class="btn btn--secondary">
+            {inFr('/services/', 'See the services in detail')} &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. WHY WORK WITH UJJWAL SEO -->
+    <section class="why-section section section--surface" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="why__grid">
+          <div class="why__content">
+            <p class="eyebrow reveal">Why choose a freelance consultant</p>
+            <h2 id="why-heading" class="reveal">One point of contact, a clear method</h2>
+            <p class="why__lead reveal">
+              What I commit to, for every client:
+            </p>
+
+            <ul class="why__list" role="list">
+              {differentiators.map((d, i) => (
+                <li class={`why__item reveal reveal-delay-${Math.min(i, 3)}`}>
+                  <span class="why__badge">{d.badge}</span>
+                  <h3 class="why__title">{d.title}</h3>
+                  <p class="why__text">{d.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <figure class="why__portrait reveal reveal-delay-2">
+            <div class="why__portrait-img-wrap">
+              <img
+                src="/assets/ujjwal-lage-portrait.jpg"
+                alt="Ujjwal Lage, freelance SEO & GEO consultant based in Rennes, France"
+                width="682"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="why__caption">
+              <span class="why__name">Ujjwal Lage</span>
+              <span class="why__role">Freelance SEO &amp; GEO consultant · Rennes, France</span>
+              <p class="why__quote">
+                “I came to SEO through business, not code: for me, an SEO page has to bring you clients first.”
+              </p>
+              <div class="why__actions">
+                <a href={L('/a-propos/')} class="btn btn--secondary btn--sm">{inFr('/a-propos/', 'About my background')} &rarr;</a>
+                <a href={L('/reserver-un-appel/')} class="why__link">{inFr('/reserver-un-appel/', 'Book a 30-minute call')}</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. HOW A PROJECT WORKS -->
+    <MethodTimeline
+      steps={processSteps}
+      eyebrow="Method"
+      heading="How an SEO & GEO project works"
+      subheading="You always know what is being done, and why."
+      note="These timings are a guide: they depend on the size of your website and on your priorities."
+    />
+
+    <div class="container method-cta-bar">
+      <p>
+        <a href={L('/approche/')}>{inFr('/approche/', 'See the full 8-step method')} &rarr;</a>
+      </p>
+    </div>
+
+    <!-- 07. PROOF & REAL WORK -->
+    <section class="proof-section section section--surface" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="proof-box">
+          <div class="proof-box__content">
+            <p class="eyebrow">Real work, not promises</p>
+            <h2 id="proof-heading">No made-up figures: see the real work</h2>
+            <p class="proof-box__desc">
+              You can see a real client project, <strong>Soleya Reiki</strong>, how this website is built, and a sample audit deliverable.
+            </p>
+            <div class="proof-box__actions">
+              <a href={L('/realisations/')} class="btn btn--primary">
+                {inFr('/realisations/', 'See my work')} &rarr;
+              </a>
+              <a href="/llms.txt" target="_blank" rel="noopener" class="btn btn--secondary">
+                View the /llms.txt file
+              </a>
+            </div>
+          </div>
+
+          <div class="proof-box__highlights">
+            <div class="proof-stat">
+              <span class="proof-stat__tag">Fast website</span>
+              <strong>Pre-rendered static HTML</strong>
+              <p>The pages are ready in advance, so they load quickly.</p>
+            </div>
+            <div class="proof-stat">
+              <span class="proof-stat__tag">Structured data</span>
+              <strong>Schema.org in JSON-LD</strong>
+              <p>Who I am and what I do, written for Google.</p>
+            </div>
+            <div class="proof-stat">
+              <span class="proof-stat__tag">GEO</span>
+              <strong><code>/llms.txt</code> file in place</strong>
+              <p>A file that helps AI assistants find their way around the site.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. WHERE AND HOW I WORK (replaces the French regional block) -->
+    <section class="home-zones section" aria-labelledby="where-heading">
+      <div class="container">
+        <div class="home-zones__wrapper">
+          <div class="home-zones__header">
+            <p class="eyebrow">Where I work</p>
+            <h2 id="where-heading">A freelance consultant in Rennes, working with clients anywhere</h2>
+            <p class="lead" style="margin-top: var(--space-4)">
+              I’m based in <strong>Rennes, France</strong>. I work remotely with clients in France and abroad, in English or French.
+            </p>
+          </div>
+
+          <div class="home-zones__grid">
+            <div class="zone-pill-card">
+              <span class="zone-pill-card__tag">Base</span>
+              <h3 class="zone-pill-card__title">Rennes, France</h3>
+              <p class="zone-pill-card__desc">In-person meetings possible near Rennes.</p>
+            </div>
+
+            <div class="zone-pill-card">
+              <span class="zone-pill-card__tag">Languages</span>
+              <h3 class="zone-pill-card__title">English and French</h3>
+              <p class="zone-pill-card__desc">Calls, WhatsApp and emails are answered in English.</p>
+            </div>
+
+            <div class="zone-pill-card zone-pill-card--highlight">
+              <span class="zone-pill-card__tag">Remote support</span>
+              <h3 class="zone-pill-card__title">Wherever you are (video calls)</h3>
+              <p class="zone-pill-card__desc">Regular video calls, in France or abroad.</p>
+              <div class="zone-pill-card__links">
+                <a href={L('/contact/')}>Ask for a diagnosis &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. BLOG (French only for now) -->
+    <section class="home-blog section section--surface" aria-labelledby="blog-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="home-blog__header-row">
+            <div>
+              <p class="eyebrow">The blog</p>
+              <h2 id="blog-heading">Latest SEO &amp; GEO articles</h2>
+            </div>
+            <a href={L('/blog/')} class="btn btn--secondary home-blog__all-link">
+              {inFr('/blog/', 'All articles')} &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="home-blog__empty">
+          <p>
+            My articles and guides are currently published in French: <a href={L('/blog/')} hreflang="fr">read them on the blog (in French)</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <FAQ items={faqEn} heading="Frequently asked questions about SEO & GEO" />
+
+    <!-- 11. FINAL CTA -->
+    <CTA
+      heading="Let’s talk about your website, simply."
+      body="In 30 minutes, we look together at your website, your competitors and what is possible on Google and with AI assistants. I give you an honest opinion, with no commitment."
+      primaryCTA={{ label: 'Discuss your project', href: L('/contact/') }}
+      secondaryCTA={{ label: inFr('/reserver-un-appel/', 'Book a 30-minute call'), href: L('/reserver-un-appel/') }}
+      variant="navy"
+    />
+
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+/* ══ DUO SUMMARY ══ */
+.duo-summary {
+  margin-top: var(--space-8);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-atlantic);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.duo-summary__inner {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.duo-summary__icon {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.duo-summary__text {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+/* ══ SERVICES FOOTER ══ */
+.home-services__footer {
+  margin-top: var(--space-12);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.home-services__hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ══ WHY WORK WITH UJJWAL SEO (Light Editorial Section) ══ */
+.why__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .why__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.why__content h2 {
+  max-width: 38rem;
+  margin-bottom: var(--space-4);
+}
+
+.why__lead {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-8);
+  max-width: 64ch;
+}
+
+.why__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .why__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.why__item {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-xs);
+}
+
+.why__badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-atlantic);
+  background: var(--color-surface);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.why__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin: 0;
+}
+
+.why__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+
+.why__portrait {
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.why__portrait-img-wrap {
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.why__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.why__caption {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.why__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+}
+
+.why__role {
+  font-size: var(--text-xs);
+  color: var(--color-atlantic);
+  font-weight: var(--weight-semibold);
+}
+
+.why__quote {
+  margin: var(--space-3) 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-relaxed);
+}
+
+.why__actions {
+  margin-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.why__link {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ══ METHOD CTA BAR ══ */
+.method-cta-bar {
+  margin-top: calc(-1 * var(--space-8));
+  margin-bottom: var(--space-12);
+  text-align: center;
+}
+
+.method-cta-bar p {
+  display: inline-block;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0 auto;
+}
+
+.method-cta-bar a {
+  font-weight: var(--weight-semibold);
+  color: var(--color-atlantic);
+  margin-left: var(--space-2);
+}
+
+/* ══ PROOF SECTION ══ */
+.proof-box {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-10);
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 920px) {
+  .proof-box {
+    grid-template-columns: 1fr;
+    padding: var(--space-6);
+  }
+}
+
+.proof-box__content h2 {
+  margin-bottom: var(--space-4);
+}
+
+.proof-box__desc {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-6);
+}
+
+.proof-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.proof-box__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.proof-stat {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-left: 3px solid var(--color-atlantic);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+}
+
+.proof-stat__tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-atlantic);
+  margin-bottom: 2px;
+}
+
+.proof-stat strong {
+  display: block;
+  font-size: var(--text-base);
+  color: var(--color-navy);
+  margin-bottom: 2px;
+}
+
+.proof-stat p {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+
+/* ══ HOME ZONES PREVIEW & 7 PRIORITY CITIES ══ */
+.home-zones__wrapper {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-12) var(--space-8);
+}
+
+@media (max-width: 640px) {
+  .home-zones__wrapper {
+    padding: var(--space-8) var(--space-5);
+  }
+}
+
+.home-zones__header {
+  text-align: center;
+  max-width: 46rem;
+  margin: 0 auto var(--space-10) auto;
+}
+
+.cities-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.city-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.city-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-atlantic);
+  box-shadow: var(--shadow-sm);
+}
+
+.city-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.city-card__name {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin: 0;
+}
+
+.city-card__dept {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-atlantic);
+}
+
+.city-card__desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin: 0;
+  flex: 1;
+}
+
+.city-card__cta {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-atlantic);
+  margin-top: var(--space-1);
+}
+
+.home-zones__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+@media (max-width: 860px) {
+  .home-zones__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.zone-pill-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+}
+
+.zone-pill-card--highlight {
+  background: var(--color-bg);
+  border-color: var(--color-atlantic);
+}
+
+.zone-pill-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-atlantic);
+  margin-bottom: var(--space-2);
+}
+
+.zone-pill-card__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-2);
+}
+
+.zone-pill-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.zone-pill-card__links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.zone-pill-card__links a {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.zone-pill-card__links a:hover {
+  color: var(--color-atlantic);
+}
+
+/* ══ BLOG SECTION ══ */
+.home-blog__header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.home-blog__empty {
+  padding: var(--space-8);
+  text-align: center;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+</style>

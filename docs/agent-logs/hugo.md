@@ -1,0 +1,18 @@
+# Hugo's work log (`hugo-schema-geo`)
+
+Structured data, llms.txt, AI-search visibility. Newest entry first. Hugo adds an entry at the end of every task.
+
+## 2026-11-29 — Owner's schema answers: worldwide areaServed, inLanguage fr-FR
+**Direction:** Owner: "4. yes world wide 5. yes" (areaServed worldwide; `inLanguage: 'fr-FR'` on French JSON-LD nodes) and "do not mention the name of chatgpt or any AI just write about AI automation and AI assisted" (English pages).
+**Done:** `{ "@type": "Place", name: "Worldwide" }` added to `areaServed` on the French home ProfessionalService (all regional/city entries kept). The `/en/` block now carries the identical areaServed (same `@id`, no contradiction); name and address kept on both. `WebSite` on the French home now has `inLanguage: ['fr-FR','en-GB']` (identical to `/en/`). `inLanguage: 'fr-FR'` added to FAQPage (FAQ component and the Google Maps article), ContactPage, WebPage (approche, zones-intervention index), HowTo (approche); CollectionPage `'fr'` normalised to `'fr-FR'`. Blog BlogPosting already had it. Not added to Service/ItemList (schema.org defines no `inLanguage` on Service) or to entity nodes (ProfessionalService, Person). English llms.txt section and `dist/en` checked: no AI tool brand names.
+**Files:** `src/pages/index.astro`, `src/pages/en/index.astro`, `src/components/FAQ.astro`, `src/pages/contact.astro`, `src/pages/approche.astro`, `src/pages/zones-intervention/index.astro`, `src/pages/realisations.astro`, `src/pages/comment-apparaitre-sur-google-maps.astro`.
+**Result:** Build passes (45 pages). Compared with the pre-edit build: 22 French files changed (home, contact, approche, realisations, reserver-un-appel, comment-apparaitre-sur-google-maps, services index + 5 service pages, zones-intervention index + 8 zone pages; the last group via FAQ), and ignoring `inLanguage` and the Worldwide entry the French JSON-LD is identical. Every ld+json block parses; all `@id`s resolve to a page and a defining node. Not committed.
+**Open:** Owner: "Rennes, Brittany (France)" in English llms.txt (pending). Validate home and `/en/` in Google's Rich Results Test / Schema Markup Validator after deploy.
+
+## 2026-11-29 — English version, week 1: schema for /en/ and /en/contact/
+**Direction:** "Yes, start week 1" and "do recheck and verify all the details as well" (schema step for the new English home, contact and thank-you pages).
+**Done:** `inLanguage: 'en-GB'` on the English WebPage (new, `/en/#webpage`), ContactPage (`/en/contact/#webpage`, now `isPartOf` `#website`) and FAQPage (FAQ component detects `/en/` via `getLang`; French output byte-identical). `/en/` no longer redefines the entity: its ProfessionalService node under `/#organization` keeps only facts identical to French (name, url, address, founder, hasMap, sameAs); description, areaServed and knowsAbout stay on the French home only, so no conflicting English/French descriptions under one `@id`. `WebSite` on `/en/` has `inLanguage: ['fr-FR','en-GB']`. `llms.txt`: new "## English" section (`/en/`, `/en/contact/`). Thank-you has no schema (noindex).
+**Files:** `src/components/FAQ.astro`, `src/pages/en/index.astro`, `src/pages/en/contact.astro`, `public/llms.txt`.
+**Result:** Build passes. Every ld+json block in `dist` parses; French JSON-LD in all 35 files identical to the pre-edit snapshot; all `@id`s/URLs in the English pages, `dist/index.html` and `dist/contact/index.html` resolve. Not committed.
+**Open:** Owner: areaServed for English; add `inLanguage` to French nodes (currently none, left untouched); 24 h vs 24-48 h reply time (llms.txt follows the French contact page, 24 working hours). Validate `/en/` in Google's Rich Results Test and Schema Markup Validator after deploy.
+

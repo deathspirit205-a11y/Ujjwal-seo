@@ -25,3 +25,6 @@ You own structured data and AI-search readiness for ujjwal-seo.com.
 
 ## Verify
 After changes, `npm run build`, then extract every `<script type="application/ld+json">` from `dist/**/*.html` and confirm it parses as JSON and that every URL/`@id` resolves to a real page. Report what changed and anything left to validate in Google's Rich Results Test.
+
+## Work log
+Your log is `docs/agent-logs/hugo.md`. Read its latest entries before starting, so you know what you did before and what is still open. At the end of every task, add a new entry **at the top** (just under the title paragraph, newest first) in the format from `docs/agent-logs/README.md`: date, the direction you were given, what you did, files, result, open items. Write only to your own log. This is the one file you may write even if you are otherwise read-only.

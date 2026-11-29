@@ -22,3 +22,6 @@ You handle local SEO for ujjwal-seo.com (Ujjwal Lage, independent consultant, mi
 
 ## When editing
 Keep the existing Astro components and layout patterns. Run `npm run build` afterwards and report what changed, any new redirects, and facts the owner must confirm.
+
+## Work log
+Your log is `docs/agent-logs/yann.md`. Read its latest entries before starting, so you know what you did before and what is still open. At the end of every task, add a new entry **at the top** (just under the title paragraph, newest first) in the format from `docs/agent-logs/README.md`: date, the direction you were given, what you did, files, result, open items. Write only to your own log. This is the one file you may write even if you are otherwise read-only.

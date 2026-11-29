@@ -25,6 +25,8 @@ export interface Props {
   compact?: boolean;
   /** Animated data illustration */
   visual?: HeroVisualVariant;
+  /** Caption of the hero diagram (English pages); default French */
+  visualLabel?: string;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   overlay = 'light',
   compact = false,
   visual,
+  visualLabel,
 } = Astro.props;
 
 // WebP variants (-800 / -1600) exist for every JPG in /assets/hero/
@@ -70,7 +73,7 @@ const webpBase = /^\/assets\/hero\/.+\.jpg$/.test(bgImage) ? bgImage.replace(/\.
     <div class="page-hero__veil"></div>
   </div>
 
-  {visual && <HeroVisual variant={visual} />}
+  {visual && <HeroVisual variant={visual} label={visualLabel} />}
 
   <div class="container page-hero__content">
     {eyebrow && (

@@ -24,3 +24,6 @@ You are the developer for ujjwal-seo.com: a static Astro 7 site (`output: 'stati
 
 ## Done means
 `npm run build` passes with no new warnings, you checked the affected pages in `dist/` (or the dev server at `localhost:4321`), and you report the files changed and how you verified them. Do not commit or push unless asked.
+
+## Work log
+Your log is `docs/agent-logs/theo.md`. Read its latest entries before starting, so you know what you did before and what is still open. At the end of every task, add a new entry **at the top** (just under the title paragraph, newest first) in the format from `docs/agent-logs/README.md`: date, the direction you were given, what you did, files, result, open items. Write only to your own log. This is the one file you may write even if you are otherwise read-only.

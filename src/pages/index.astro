@@ -42,27 +42,27 @@ const latestPosts = allPosts
 // 5-step high-level overview on homepage (links to full 8-step lifecycle on /approche/)
 const processSteps = [
   {
-    title: 'Comprendre & auditer',
+    title: 'Comprendre et auditer',
     when: 'Semaines 1–2',
     description: 'On échange sur votre activité, j\'audite votre site et vos concurrents.',
   },
   {
-    title: 'Structurer les intentions',
+    title: 'Fixer les priorités',
     when: 'Semaines 2–3',
     description: 'Je repère ce que cherchent vos clients et je fixe les priorités.',
   },
   {
-    title: 'Optimiser le socle & les pages',
+    title: 'Réparer et améliorer les pages',
     when: 'Semaines 3–6',
     description: 'Je corrige les problèmes techniques et j\'améliore vos pages clés.',
   },
   {
-    title: 'Mailler & développer l\'autorité',
+    title: 'Relier les pages, gagner la confiance',
     when: 'Mois 2–6',
     description: 'Je relie vos pages, j\'ajoute du contenu utile et je renforce la confiance.',
   },
   {
-    title: 'Suivre & améliorer en continu',
+    title: 'Suivre et ajuster',
     when: 'Chaque mois',
     description: 'Je suis les résultats chaque mois et j\'ajuste.',
   },
@@ -71,24 +71,24 @@ const processSteps = [
 // Why work with Ujjwal SEO — transparent principles & explicit refusals
 const differentiators = [
   {
-    badge: 'Zéro promesse irréaliste',
-    title: 'Pas de « 1re place garantie en 15 jours »',
-    text: 'Personne ne contrôle Google. Je m\'engage sur un travail sérieux et des progrès mesurables.',
+    badge: 'Pas de fausses promesses',
+    title: 'Pas de « 1re place garantie en 15 jours »',
+    text: "Personne ne contrôle Google, et le SEO prend du temps. Je m'engage sur un travail sérieux et des progrès que vous pouvez mesurer.",
   },
   {
     badge: 'Interlocuteur unique',
-    title: 'Aucune sous-traitance ni délégation junior',
-    text: 'Je fais moi-même l\'audit, la stratégie et le travail, et je vous réponds directement.',
+    title: 'Pas de sous-traitance',
+    text: "Je fais moi-même l'audit, la stratégie et le travail. Quand vous avez une question, c'est moi qui réponds.",
   },
   {
-    badge: 'Livrables exploitables',
-    title: 'Fini les rapports PDF de 80 pages illisibles',
-    text: 'Un plan d\'action clair : quoi corriger en premier, et pourquoi.',
+    badge: 'Un plan clair',
+    title: 'Pas de rapport de 80 pages que personne ne lit',
+    text: "Un plan d'action simple : quoi corriger en premier, et pourquoi.",
   },
   {
-    badge: 'Autorité durable',
-    title: 'Refus des réseaux de liens artificiels',
-    text: 'Les liens achetés finissent par pénaliser votre site. Je construis une réputation durable, dans les règles de Google.',
+    badge: 'Une réputation propre',
+    title: 'Pas de liens achetés',
+    text: "Les liens achetés peuvent sembler marcher un temps, mais ils finissent souvent par faire du tort à votre site. Je construis votre réputation pas à pas, dans les règles de Google.",
   },
 ];
 
@@ -135,6 +135,7 @@ const professionalServiceSchema = {
     { '@type': 'City', name: 'Janzé' },
     { '@type': 'City', name: 'Châteaubriant' },
     { '@type': 'City', name: 'Redon' },
+    { '@type': 'Place', name: 'Worldwide' },
   ],
   knowsAbout: [
     'SEO',
@@ -159,6 +160,7 @@ const websiteSchema = {
   '@id': `${SITE_URL}/#website`,
   name: 'Ujjwal SEO',
   url: SITE_URL,
+  inLanguage: ['fr-FR', 'en-GB'],
   publisher: {
     '@id': `${SITE_URL}/#organization`,
   },
@@ -181,9 +183,9 @@ const websiteSchema = {
     <SearchLandscapeHero
       eyebrow="Consultant SEO & GEO indépendant · Rennes, Bretagne"
       heading="Consultant SEO & GEO — Soyez trouvé sur Google et cité par l'IA."
-      subheading="J'aide les TPE, PME et indépendants à attirer plus de clients grâce à Google, Google Maps et les assistants IA comme ChatGPT."
+      subheading="J'aide les TPE, PME et indépendants à trouver plus de clients sur Google, sur Google Maps et dans les réponses des assistants IA."
       primaryCTA={{ label: 'Parler de votre projet', href: '/contact/' }}
-      secondaryCTA={{ label: 'Explorer les services', href: '/services/' }}
+      secondaryCTA={{ label: 'Voir les services', href: '/services/' }}
     />
 
     <!-- Concrete commitments band -->
@@ -195,10 +197,10 @@ const websiteSchema = {
     <section class="duo-section section section--surface" aria-labelledby="duo-heading">
       <div class="container">
         <div class="section-header--centered reveal">
-          <p class="eyebrow">Pourquoi associer SEO et GEO aujourd'hui</p>
-          <h2 id="duo-heading">Hier, il suffisait d'être <span class="mark">classé</span>. Aujourd'hui, il faut aussi être <span class="mark">compris et cité</span>.</h2>
+          <p class="eyebrow">SEO et GEO : quelle différence ?</p>
+          <h2 id="duo-heading">Avant, il suffisait d'être bien <span class="mark">classé</span>. Aujourd'hui, il faut aussi être <span class="mark">compris et cité</span>.</h2>
           <p class="lead" style="margin-top: var(--space-4)">
-            Vos clients cherchent sur Google et auprès des assistants IA. Voici la différence :
+            Vos clients cherchent sur Google, et ils posent aussi leurs questions à des assistants IA. Pensez à une bibliothèque : le SEO, c'est être bien rangé sur la bonne étagère pour qu'on vous trouve. Le GEO, c'est être le livre que le bibliothécaire conseille quand on lui demande son avis.
           </p>
         </div>
 
@@ -208,7 +210,7 @@ const websiteSchema = {
           <div class="duo-summary__inner">
             <div class="duo-summary__icon" aria-hidden="true">SEO + GEO</div>
             <p class="duo-summary__text">
-              <strong>Le GEO ne remplace pas le SEO : il s'appuie dessus.</strong> Les IA reprennent surtout les sites clairs, rapides et bien structurés.
+              <strong>Le GEO ne remplace pas le SEO : il s'appuie dessus.</strong> Les assistants IA reprennent surtout des sites clairs, rapides et bien structurés. J'utilise aussi l'IA pour autre chose : automatiser des tâches marketing de votre entreprise.
             </p>
           </div>
         </div>
@@ -226,7 +228,7 @@ const websiteSchema = {
     <section class="home-services section" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-header--centered">
-          <p class="eyebrow">Expertises SEO &amp; GEO</p>
+          <p class="eyebrow">Services SEO &amp; GEO</p>
           <h2 id="services-heading">Six services pour développer votre activité</h2>
           <p class="lead" style="margin-top: var(--space-4)">
             Chaque entreprise a un blocage différent. Voici comment je peux vous aider.
@@ -267,7 +269,7 @@ const websiteSchema = {
             <p class="eyebrow reveal">Pourquoi choisir un consultant indépendant</p>
             <h2 id="why-heading" class="reveal">Un seul interlocuteur, une méthode claire</h2>
             <p class="why__lead reveal">
-              Mes 4 engagements pour chaque mission :
+              Ce que je m'engage à faire, pour chaque client :
             </p>
 
             <ul class="why__list" role="list">
@@ -296,11 +298,11 @@ const websiteSchema = {
               <span class="why__name">Ujjwal Lage</span>
               <span class="why__role">Consultant SEO &amp; GEO indépendant · Rennes, Bretagne</span>
               <p class="why__quote">
-                « Je viens du commerce : pour moi, une page SEO doit avant tout vous apporter des clients. »
+                « Je viens du commerce : pour moi, une page SEO doit avant tout vous apporter des clients. »
               </p>
               <div class="why__actions">
                 <a href="/a-propos/" class="btn btn--secondary btn--sm">Découvrir mon parcours &rarr;</a>
-                <a href="/reserver-un-appel/" class="why__link">Réserver 30 min d'échange</a>
+                <a href="/reserver-un-appel/" class="why__link">Réserver un appel de 30 min</a>
               </div>
             </figcaption>
           </figure>
@@ -330,10 +332,10 @@ const websiteSchema = {
       <div class="container">
         <div class="proof-box">
           <div class="proof-box__content">
-            <p class="eyebrow">Preuves par l'exemple &amp; transparence</p>
-            <h2 id="proof-heading">Pas de chiffres inventés : voyez le travail réel</h2>
+            <p class="eyebrow">Du concret, pas des promesses</p>
+            <h2 id="proof-heading">Pas de chiffres inventés : regardez le vrai travail</h2>
             <p class="proof-box__desc">
-              Découvrez un projet client réel, <strong>Soleya Reiki</strong>, ainsi que le fonctionnement de ce site et un exemple de livrable d'audit.
+              Vous pouvez voir un vrai projet client, <strong>Soleya Reiki</strong>, la façon dont ce site est construit et un exemple de livrable d'audit.
             </p>
             <div class="proof-box__actions">
               <a href="/realisations/" class="btn btn--primary">
@@ -349,17 +351,17 @@ const websiteSchema = {
             <div class="proof-stat">
               <span class="proof-stat__tag">Architecture Astro</span>
               <strong>HTML statique pré-rendu</strong>
-              <p>Des pages rapides, sans code inutile.</p>
+              <p>Les pages sont prêtes à l'avance, donc elles s'affichent vite.</p>
             </div>
             <div class="proof-stat">
-              <span class="proof-stat__tag">Graphe d'entités</span>
-              <strong>Schema.org JSON-LD complet</strong>
-              <p>Des informations claires pour Google.</p>
+              <span class="proof-stat__tag">Données structurées</span>
+              <strong>Schema.org en JSON-LD</strong>
+              <p>Qui je suis et ce que je fais, écrit pour Google.</p>
             </div>
             <div class="proof-stat">
-              <span class="proof-stat__tag">Standard GEO</span>
-              <strong>Protocole <code>/llms.txt</code> actif</strong>
-              <p>Un fichier qui guide les IA sur le site.</p>
+              <span class="proof-stat__tag">GEO</span>
+              <strong>Fichier <code>/llms.txt</code> en place</strong>
+              <p>Un fichier qui aide les assistants IA à s'y retrouver sur le site.</p>
             </div>
           </div>
         </div>
@@ -373,10 +375,10 @@ const websiteSchema = {
       <div class="container">
         <div class="home-zones__wrapper">
           <div class="home-zones__header">
-            <p class="eyebrow">Ancrage territorial &amp; intervention nationale</p>
+            <p class="eyebrow">Où je travaille</p>
             <h2 id="zones-heading">Consultant SEO en Bretagne, Pays de la Loire et partout en France</h2>
             <p class="lead" style="margin-top: var(--space-4)">
-              Basé à <strong>Rennes, en Bretagne</strong>. Sur place dans l'Ouest, à distance partout en France.
+              Je suis basé à <strong>Rennes, en Bretagne</strong>. Je viens sur place dans l'Ouest et je travaille à distance partout en France.
             </p>
           </div>
 
@@ -399,7 +401,7 @@ const websiteSchema = {
               <h3 class="zone-pill-card__title">Bretagne &amp; Ille-et-Vilaine (35)</h3>
               <p class="zone-pill-card__desc">PME, artisans et commerces de toute la Bretagne.</p>
               <div class="zone-pill-card__links">
-                <a href="/zones-intervention/bretagne/">Hub Bretagne &rarr;</a>
+                <a href="/zones-intervention/bretagne/">Toute la Bretagne &rarr;</a>
                 <a href="/zones-intervention/ille-et-vilaine/">Ille-et-Vilaine (35) &rarr;</a>
               </div>
             </div>
@@ -437,8 +439,8 @@ const websiteSchema = {
         <div class="section-header">
           <div class="home-blog__header-row">
             <div>
-              <p class="eyebrow">Publications &amp; Guides Pratiques</p>
-              <h2 id="blog-heading">Dernières analyses SEO &amp; GEO</h2>
+              <p class="eyebrow">Le blog</p>
+              <h2 id="blog-heading">Derniers articles SEO &amp; GEO</h2>
             </div>
             <a href="/blog/" class="btn btn--secondary home-blog__all-link">
               Tous les articles &rarr;
@@ -466,7 +468,7 @@ const websiteSchema = {
         ) : (
           <div class="home-blog__empty">
             <p>
-              Les articles d'analyse sont consultables dans l'espace <a href="/blog/">Blog</a>.
+              Les articles sont à lire sur le <a href="/blog/">blog</a>.
             </p>
           </div>
         )}
@@ -482,8 +484,8 @@ const websiteSchema = {
          11. CTA FINAL
     ══════════════════════════════════════ -->
     <CTA
-      heading="Construisons une visibilité durable et rentable pour votre entreprise."
-      body="Échangeons pendant 30 minutes sur votre site actuel, vos concurrents et les opportunités de positionnement sur Google et les moteurs IA. Premier avis honnête, sans engagement."
+      heading="Parlons de votre site, simplement."
+      body="En 30 minutes, on regarde ensemble votre site, vos concurrents et les pistes possibles sur Google et auprès des assistants IA. Je vous donne un avis honnête, sans engagement."
       primaryCTA={{ label: 'Parler de votre projet', href: '/contact/' }}
       secondaryCTA={{ label: 'Réserver un appel de 30 min', href: '/reserver-un-appel/' }}
       variant="navy"

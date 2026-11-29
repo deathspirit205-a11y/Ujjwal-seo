@@ -52,8 +52,8 @@ export const services: Service[] = [
     title: 'Audit SEO complet',
     slug: '/services/audit-seo/',
     category: 'Diagnostic & Stratégie',
-    shortDescription: 'Examen méthodique de l\'indexation, de l\'architecture, des contenus et de la concurrence de votre site.',
-    businessBenefit: 'Identifier avec certitude ce qui freine votre visibilité et investir uniquement sur les actions à fort impact.',
+    shortDescription: 'Je passe votre site en revue : indexation, structure, contenus, et ce que font vos concurrents.',
+    businessBenefit: "Savoir ce qui freine votre visibilité, et mettre votre budget d'abord là où ça compte.",
     deliverables: ['Diagnostic technique & sémantique', 'Benchmark concurrentiel', 'Plan d\'action priorisé (P1/P2/P3)'],
     detail: {
       meaning: 'L\'audit SEO est l\'examen clinique complet de votre site web et de son environnement concurrentiel. Plutôt qu\'une liste brute d\'erreurs exportée d\'un logiciel automatisé, il s\'agit d\'un diagnostic croisé (technique, éditorial, popularité et visibilité IA) traduit en décisions commerciales.',
@@ -98,7 +98,7 @@ export const services: Service[] = [
       faqs: [
         {
           question: 'En combien de temps un audit SEO complet est-il livré ?',
-          answer: 'Il faut compter entre 10 et 14 jours ouvrés à partir de l\'accès à votre Google Search Console, suivis d\'une séance de restitution détaillée.',
+          answer: 'Il faut compter entre 7 et 14 jours ouvrés à partir de l\'accès à votre Google Search Console, suivis d\'une séance de restitution détaillée.',
         },
         {
           question: 'Pouvez-vous appliquer vous-même les correctifs après l\'audit ?',
@@ -121,8 +121,8 @@ export const services: Service[] = [
     title: 'SEO technique',
     slug: '/services/seo-technique/',
     category: 'SEO Fondamental',
-    shortDescription: 'Optimisation du crawl, de l\'indexation, de la vitesse (Core Web Vitals) et des données structurées Schema.org.',
-    businessBenefit: 'Garantir que Google et les robots IA explorent, comprennent et chargent vos pages sans aucun frein.',
+    shortDescription: 'Les fondations de votre site, comme pour une maison : exploration et indexation par Google, vitesse (Core Web Vitals) et données structurées Schema.org.',
+    businessBenefit: 'Que Google et les robots des IA puissent explorer, comprendre et charger vos pages sans obstacle.',
     deliverables: ['Assainissement crawl & indexation', 'Core Web Vitals (LCP, INP, CLS)', 'Graphe JSON-LD Schema.org'],
     detail: {
       meaning: 'Le SEO technique regroupe l\'ensemble des optimisations structurelles et serveur qui permettent aux moteurs de recherche (Googlebot, Bingbot) et aux robots d\'IA (OAI-SearchBot, PerplexityBot) d\'explorer, de rendre et d\'indexer vos pages efficacement.',
@@ -189,8 +189,8 @@ export const services: Service[] = [
     title: 'SEO contenu & sémantique',
     slug: '/services/seo-contenu/',
     category: 'SEO Fondamental',
-    shortDescription: 'Architecture éditoriale, étude d\'intentions de recherche, rédaction structurée et maillage interne thématique.',
-    businessBenefit: 'Attirer des visiteurs qui cherchent précisément vos solutions et les convaincre grâce à des contenus de référence.',
+    shortDescription: 'Ce que cherchent vos clients, le plan de vos pages, des textes clairs et des liens entre vos pages (maillage interne).',
+    businessBenefit: 'Attirer des personnes qui cherchent exactement ce que vous proposez, et les convaincre avec des pages utiles.',
     deliverables: ['Cartographie d\'intentions & mots-clés', 'Cocons sémantiques & maillage', 'Optimisation on-page & briefs'],
     detail: {
       meaning: 'Le SEO éditorial et sémantique consiste à aligner l\'architecture et le contenu de votre site sur la manière réelle dont vos futurs clients formulent leurs besoins — des requêtes transactionnelles directes aux questions complexes posées aux moteurs IA.',
@@ -257,8 +257,8 @@ export const services: Service[] = [
     title: 'SEO local & territoire',
     slug: '/services/seo-local/',
     category: 'Ancrage Local',
-    shortDescription: 'Visibilité sur Google Maps (Pack Local), fiche Google Business Profile et pages d\'ancrage territorial en Bretagne et Grand Ouest.',
-    businessBenefit: 'Être visible au moment précis où un prospect de votre bassin géographique cherche votre prestation.',
+    shortDescription: 'Votre visibilité sur Google Maps (le « Pack Local »), votre fiche Google Business Profile et des pages pour votre zone, en Bretagne et dans le Grand Ouest.',
+    businessBenefit: 'Être visible au moment où quelqu\'un près de chez vous cherche votre service.',
     deliverables: ['Optimisation Google Business Profile', 'Cohérence NAP & citations locales', 'Pages locales à valeur ajoutée'],
     detail: {
       meaning: 'Le SEO local regroupe les techniques permettant à une entreprise d\'apparaître simultanément dans le Pack Local Google Maps (les 3 établissements affichés avec la carte), dans les résultats organiques géolocalisés et dans les recommandations locales des moteurs IA.',
@@ -325,8 +325,8 @@ export const services: Service[] = [
     title: 'Stratégie & accompagnement SEO',
     slug: '/services/strategie-seo/',
     category: 'Diagnostic & Stratégie',
-    shortDescription: 'Pilotage mensuel, feuille de route trimestrielle et exécution continue pour inscrire votre croissance organique dans la durée.',
-    businessBenefit: 'Disposer d\'un bras droit SEO dédié qui transforme la stratégie en résultats concrets mois après mois, sans effet tunnel.',
+    shortDescription: 'Un suivi chaque mois, une feuille de route chaque trimestre et un travail régulier, pour faire progresser vos visites depuis Google dans la durée.',
+    businessBenefit: 'Avoir un consultant SEO à vos côtés, qui transforme le plan en actions concrètes chaque mois. Vous savez ce qui est fait chaque mois.',
     deliverables: ['Feuille de route trimestrielle', 'Mise en œuvre & suivi mensuel', 'Reporting orienté conversions'],
     detail: {
       meaning: 'La stratégie et l\'accompagnement SEO consistent à piloter votre visibilité organique dans la durée. Une fois le diagnostic posé, j\'accompagne votre entreprise mois après mois pour déployer les optimisations techniques, produire les contenus stratégiques, développer l\'autorité du domaine et ajuster le tir selon les résultats réels.',
@@ -389,8 +389,8 @@ export const services: Service[] = [
     title: 'GEO — visibilité moteurs IA',
     slug: '/services/geo/',
     category: 'GEO & Moteurs IA',
-    shortDescription: 'Optimisation de vos contenus et de votre graphe d\'entités pour être compris et cité par ChatGPT, Perplexity et Google AI.',
-    businessBenefit: 'Faire reconnaître votre entreprise comme une source fiable lorsque vos futurs clients interrogent une intelligence artificielle.',
+    shortDescription: 'Je rends vos contenus et les informations sur votre entreprise clairs pour les assistants IA, pour qu\'ils vous comprennent et vous citent.',
+    businessBenefit: 'Que votre entreprise soit reconnue comme une source fiable quand vos futurs clients posent leurs questions à un assistant IA.',
     deliverables: ['Audit de présence & citations IA', 'Graphe d\'entités Schema.org & llms.txt', 'Structuration éditoriale pour RAG'],
     detail: {
       meaning: 'Le GEO (Generative Engine Optimization) consiste à structurer les informations, les preuves d\'expertise et les données techniques de votre site pour que les moteurs de réponse génératifs (ChatGPT Search, Perplexity, Google AI Overviews, Claude, Gemini) comprennent exactement qui vous êtes, ce que vous proposez et puissent vous citer comme référence.',

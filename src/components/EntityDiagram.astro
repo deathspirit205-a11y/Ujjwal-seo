@@ -6,16 +6,46 @@
  * Entreprise → Site Web → Contenu → Entités → Moteurs & Index → Systèmes d'IA → Utilisateurs
  * Clean SVG + CSS geometry, responsive horizontal/vertical flow.
  */
+export interface EntityStepCopy { name: string; role: string; tag: string }
+export interface EntityDiagramCopy {
+  eyebrow: string;
+  title: string;
+  sub: string;
+  /** Exactly 7 steps, in order */
+  steps: EntityStepCopy[];
+}
+export interface Props {
+  /** Optional overrides for the visible text (English page); defaults are French */
+  copy?: Partial<EntityDiagramCopy>;
+}
+
+const defaultCopy: EntityDiagramCopy = {
+  eyebrow: 'Comment on vous trouve',
+  title: 'De votre activité au client qui vous contacte',
+  sub: "C'est un peu comme le bouche-à-oreille : si une étape comprend mal ce que vous faites, le message arrive déformé chez le client.",
+  steps: [
+    { name: 'Entreprise', role: 'Votre activité', tag: 'Votre offre réelle' },
+    { name: 'Site web', role: 'La base technique', tag: 'Rapide et lisible' },
+    { name: 'Contenu', role: 'Vos textes', tag: 'Qui répondent aux questions' },
+    { name: 'Entités clés', role: 'Infos structurées', tag: 'Données structurées' },
+    { name: 'Moteurs (SEO)', role: 'Google et Bing', tag: 'Résultats de recherche' },
+    { name: 'Assistants IA (GEO)', role: "Recherche assistée par l'IA", tag: "Réponses rédigées par l'IA" },
+    { name: 'Vos clients', role: 'Le client vous contacte', tag: 'Des clients intéressés' },
+  ],
+};
+
+const { copy = {} } = Astro.props;
+const c: EntityDiagramCopy = { ...defaultCopy, ...copy };
 ---
 
 <div class="entity-diagram-wrap" aria-labelledby="entity-diagram-heading">
   <div class="entity-diagram-header">
-    <span class="eyebrow">Comment on vous trouve</span>
+    <span class="eyebrow">{c.eyebrow}</span>
     <h3 id="entity-diagram-heading" class="entity-diagram-title">
-      De l'activité réelle à la recommandation finale
+      {c.title}
     </h3>
     <p class="entity-diagram-sub">
-      De votre entreprise jusqu'au client : chaque étape doit bien comprendre ce que vous faites.
+      {c.sub}
     </p>
   </div>
 
@@ -33,9 +63,9 @@
         </div>
       </div>
       <div class="entity-step__body">
-        <h4 class="entity-step__name">Entreprise</h4>
-        <p class="entity-step__role">Votre activité</p>
-        <span class="entity-step__tag">Votre offre réelle</span>
+        <h4 class="entity-step__name">{c.steps[0].name}</h4>
+        <p class="entity-step__role">{c.steps[0].role}</p>
+        <span class="entity-step__tag">{c.steps[0].tag}</span>
       </div>
       <div class="entity-step__connector" aria-hidden="true">
         <span class="connector-line"></span>
@@ -55,9 +85,9 @@
         </div>
       </div>
       <div class="entity-step__body">
-        <h4 class="entity-step__name">Site web</h4>
-        <p class="entity-step__role">La base technique</p>
-        <span class="entity-step__tag">Rapide et lisible</span>
+        <h4 class="entity-step__name">{c.steps[1].name}</h4>
+        <p class="entity-step__role">{c.steps[1].role}</p>
+        <span class="entity-step__tag">{c.steps[1].tag}</span>
       </div>
       <div class="entity-step__connector" aria-hidden="true">
         <span class="connector-line"></span>
@@ -77,9 +107,9 @@
         </div>
       </div>
       <div class="entity-step__body">
-        <h4 class="entity-step__name">Contenu</h4>
-        <p class="entity-step__role">Vos textes</p>
-        <span class="entity-step__tag">Répondent aux questions</span>
+        <h4 class="entity-step__name">{c.steps[2].name}</h4>
+        <p class="entity-step__role">{c.steps[2].role}</p>
+        <span class="entity-step__tag">{c.steps[2].tag}</span>
       </div>
       <div class="entity-step__connector" aria-hidden="true">
         <span class="connector-line"></span>
@@ -101,9 +131,9 @@
         </div>
       </div>
       <div class="entity-step__body">
-        <h4 class="entity-step__name">Entités clés</h4>
-        <p class="entity-step__role">Infos structurées</p>
-        <span class="entity-step__tag entity-step__tag--accent">Données structurées</span>
+        <h4 class="entity-step__name">{c.steps[3].name}</h4>
+        <p class="entity-step__role">{c.steps[3].role}</p>
+        <span class="entity-step__tag entity-step__tag--accent">{c.steps[3].tag}</span>
       </div>
       <div class="entity-step__connector" aria-hidden="true">
         <span class="connector-line"></span>
@@ -123,9 +153,9 @@
         </div>
       </div>
       <div class="entity-step__body">
-        <h4 class="entity-step__name">Moteurs (SEO)</h4>
-        <p class="entity-step__role">Google et Bing</p>
-        <span class="entity-step__tag">Résultats de recherche</span>
+        <h4 class="entity-step__name">{c.steps[4].name}</h4>
+        <p class="entity-step__role">{c.steps[4].role}</p>
+        <span class="entity-step__tag">{c.steps[4].tag}</span>
       </div>
       <div class="entity-step__connector" aria-hidden="true">
         <span class="connector-line"></span>
@@ -144,9 +174,9 @@
         </div>
       </div>
       <div class="entity-step__body">
-        <h4 class="entity-step__name">IA &amp; Synthèses (GEO)</h4>
-        <p class="entity-step__role">Assistants IA</p>
-        <span class="entity-step__tag entity-step__tag--geo">Perplexity / AI Overviews</span>
+        <h4 class="entity-step__name">{c.steps[5].name}</h4>
+        <p class="entity-step__role">{c.steps[5].role}</p>
+        <span class="entity-step__tag entity-step__tag--geo">{c.steps[5].tag}</span>
       </div>
       <div class="entity-step__connector" aria-hidden="true">
         <span class="connector-line"></span>
@@ -166,9 +196,9 @@
         </div>
       </div>
       <div class="entity-step__body">
-        <h4 class="entity-step__name">Utilisateurs</h4>
-        <p class="entity-step__role">Le client vous contacte</p>
-        <span class="entity-step__tag">Clients qualifiés</span>
+        <h4 class="entity-step__name">{c.steps[6].name}</h4>
+        <p class="entity-step__role">{c.steps[6].role}</p>
+        <span class="entity-step__tag">{c.steps[6].tag}</span>
       </div>
     </div>
   </div>

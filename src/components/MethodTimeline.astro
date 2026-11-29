@@ -14,15 +14,25 @@ export interface Props {
   steps: Step[];
   heading: string;
   subheading?: string;
+  /** Default French: "Méthode" */
+  eyebrow?: string;
+  /** Default French note under the timeline */
+  note?: string;
 }
 
-const { steps, heading, subheading } = Astro.props;
+const {
+  steps,
+  heading,
+  subheading,
+  eyebrow = 'Méthode',
+  note = "Ces durées sont indicatives : elles dépendent de la taille de votre site et de vos priorités.",
+} = Astro.props;
 ---
 
 <section class="timeline section section--warm" aria-labelledby="timeline-heading">
   <div class="container">
     <div class="section-header--centered reveal">
-      <p class="eyebrow">Méthode</p>
+      <p class="eyebrow">{eyebrow}</p>
       <h2 id="timeline-heading">{heading}</h2>
       {subheading && <p class="lead" style="margin-top: var(--space-4)">{subheading}</p>}
     </div>
@@ -38,7 +48,7 @@ const { steps, heading, subheading } = Astro.props;
       ))}
     </ol>
 
-    <p class="timeline__note">Durées indicatives : elles s'ajustent à la taille du site et à vos priorités.</p>
+    <p class="timeline__note">{note}</p>
   </div>
 </section>
 
