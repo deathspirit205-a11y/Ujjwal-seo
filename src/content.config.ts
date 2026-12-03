@@ -24,6 +24,17 @@ const blog = defineCollection({
     relatedArticles: z.array(z.string()).default([]),
     relatedServices: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // Short vertical video (the weekly reel) shown at the top of the article.
+    // Added by automation/social-videos/ from published reels; files live in public/videos/.
+    video: z
+      .object({
+        src: z.string(),
+        poster: z.string(),
+        duration: z.number().positive(), // seconds
+        uploadDate: z.coerce.date(),
+        transcript: z.array(z.string()).default([]),
+      })
+      .optional(),
   }),
 });
 

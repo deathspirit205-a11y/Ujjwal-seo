@@ -17,6 +17,14 @@ export interface Props {
   author?: string;
   featuredImage?: string;
   featuredImageAlt?: string;
+  video?: {
+    name?: string;
+    src: string;
+    poster: string;
+    duration: number;
+    uploadDate: Date;
+    transcript: string[];
+  };
 }
 
 const {
@@ -28,7 +36,10 @@ const {
   author = DEFAULT_AUTHOR,
   featuredImage,
   featuredImageAlt = '',
+  video,
 } = Astro.props;
+
+const abs = (u: string) => (u.startsWith('http') ? u : `${SITE_URL}${u}`);
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -46,6 +57,19 @@ const articleSchema = {
       '@type': 'ImageObject',
       url: featuredImage.startsWith('http') ? featuredImage : `${SITE_URL}${featuredImage}`,
       description: featuredImageAlt,
+    },
+  }),
+  ...(video && {
+    video: {
+      '@type': 'VideoObject',
+      name: `L'essentiel en vidéo : ${video.name ?? title}`,
+      description,
+      inLanguage: 'fr-FR',
+      thumbnailUrl: abs(video.poster),
+      contentUrl: abs(video.src),
+      uploadDate: video.uploadDate.toISOString(),
+      duration: `PT${Math.round(video.duration)}S`,
+      ...(video.transcript.length > 0 && { transcript: video.transcript.join('\n') }),
     },
   }),
   mainEntityOfPage: {

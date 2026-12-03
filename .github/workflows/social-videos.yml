@@ -1,0 +1,75 @@
+name: Weekly reel videos into articles
+# Adds each published weekly reel to the blog article it came from, as a pull request.
+# Nothing changes on the site until the pull request is merged.
+
+on:
+  schedule:
+    - cron: "0 8 * * 5"   # Fridays 08:00 UTC (reels are prepared on Wednesdays)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: social-videos
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip if a video pull request is still open
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh pr list --state open --json headRefName -q '.[].headRefName' | grep -q '^videos/'; then
+            echo "A video pull request is already open; merge or close it first."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Add published reels to their articles
+        if: steps.gate.outputs.run == 'true'
+        id: add
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python automation/social-videos/add_videos.py --report "$RUNNER_TEMP/pr.md"
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true' && steps.add.outputs.added != '0'
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Check the site still builds
+        if: steps.gate.outputs.run == 'true' && steps.add.outputs.added != '0'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Open a pull request
+        if: steps.gate.outputs.run == 'true' && steps.add.outputs.added != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="videos/$(date -u +%Y-%m-%d)"
+          git config user.name "blog-agent"
+          git config user.email "blog-agent@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add src/content/blog public/videos
+          git commit -m "Ajoute les vidéos de la semaine aux articles"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Vidéos de la semaine dans les articles" \
+            --body-file "$RUNNER_TEMP/pr.md"

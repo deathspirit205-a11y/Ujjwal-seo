@@ -81,6 +81,7 @@ const breadcrumbs = [
   author={post.data.author}
   featuredImage={post.data.featuredImage}
   featuredImageAlt={post.data.featuredImageAlt}
+  video={post.data.video && { ...post.data.video, name: post.data.title }}
 >
   <Header />
   <main id="main-content">
@@ -136,6 +137,33 @@ const breadcrumbs = [
             </figure>
           )}
         </header>
+
+        {post.data.video && (
+          <section class="article-video" aria-labelledby="article-video-title">
+            <video
+              class="article-video__player"
+              controls
+              playsinline
+              preload="none"
+              poster={post.data.video.poster}
+              width="270"
+              height="480"
+              aria-describedby="article-video-text"
+            >
+              <source src={post.data.video.src} type="video/mp4" />
+            </video>
+            <div class="article-video__text">
+              <h2 id="article-video-title" class="article-video__title">
+                L'essentiel en {Math.round(post.data.video.duration)} secondes
+              </h2>
+              {post.data.video.transcript.length > 0 && (
+                <ol id="article-video-text" class="article-video__transcript">
+                  {post.data.video.transcript.map((line: string) => <li>{line}</li>)}
+                </ol>
+              )}
+            </div>
+          </section>
+        )}
 
         <div class="article-body prose">
           <Content />
@@ -322,6 +350,51 @@ const breadcrumbs = [
     display: block;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+  }
+
+  /* Short video (weekly reel) */
+  .article-video {
+    display: flex;
+    gap: var(--space-6);
+    align-items: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    margin-bottom: var(--space-8);
+  }
+
+  .article-video__player {
+    width: 200px;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-subtle);
+    flex-shrink: 0;
+  }
+
+  .article-video__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+  }
+
+  .article-video__transcript {
+    padding-left: var(--space-5);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .article-video__transcript li {
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 600px) {
+    .article-video {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   /* Prose styles for article body */
