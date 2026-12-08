@@ -9,6 +9,7 @@ author: "Ujjwal Lage"
 categories: ["GEO", "Stratégie SEO"]
 tags: ["GEO", "SEO", "Generative Engine Optimization", "Intelligence Artificielle", "Search IA", "Schema.org", "Entités"]
 relatedServices: ["geo", "seo-technique", "seo-contenu", "strategie-seo"]
+relatedArticles: ["ai-overviews-impact-petite-entreprise"]
 ---
 
 L'émergence des intelligences artificielles génératives et leur intégration massive dans les moteurs de recherche (Google AI Overviews, Perplexity, Bing Copilot) suscite de nombreuses interrogations chez les chefs d'entreprise et directeurs marketing : **le SEO traditionnel est-il mort ? Doit-on tout miser sur le GEO (Generative Engine Optimization) ?**

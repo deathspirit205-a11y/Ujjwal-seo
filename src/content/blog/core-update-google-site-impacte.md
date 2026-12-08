@@ -8,7 +8,7 @@ pubDate: 2026-11-22
 author: "Ujjwal Lage"
 categories: ["Audit SEO"]
 tags: ["core update", "mise à jour Google", "Google Search Console", "baisse de trafic", "algorithme Google", "petite entreprise"]
-relatedArticles: ["audit-seo-guide-complet", "seo-vs-geo", "recherche-mots-cles-seo-guide-complet"]
+relatedArticles: ["ai-overviews-impact-petite-entreprise", "audit-seo-guide-complet", "seo-vs-geo"]
 relatedServices: ["audit-seo", "strategie-seo"]
 ---
 
