@@ -2,6 +2,13 @@
 
 Fact-checks and reviews content. Newest entry first. Marc adds an entry at the end of every task.
 
+## 2026-12-08 — Review of monthly article PR #5 (AI Overviews)
+**Direction:** "Yes, Marc reviews": read-only review of `ai-overviews-impact-petite-entreprise.md` (PR #5, worktree in scratchpad) before the owner merges.
+**Done:** Fetched Google's two 1 Dec 2026 Search Central posts, Search Status Dashboard, GPO and Keywords Everywhere pages; checked internal links, word count, title lengths, image, typography, AI names.
+**Files:** none edited (log only).
+**Result:** Merge after fixes. Verified: 1 Dec Search Console clicks/CTR, 20 % buckets, social platforms, same-ranking-systems, running-shoes example, Nov core update end 24 Nov, Dec core update pre-announced, spam update start 8 Dec, GPO 26 % to 80 %, Semrush 79/80. Problems: spam update wrongly tied to "Actions manuelles"; ~2 215 words (limit 1 800); "Generative AI" menu path and "depuis juin" unverified; spam-update duration/scope unverified (SEL 403); GPO weak source and September timing missing; no nbsp.
+**Open:** Léa to apply fixes; owner to confirm GBP checklist is acceptable as non-Google-sourced advice.
+
 ## 2026-11-29 — Final pre-commit review (voice rewrite FR/EN, footer, offer)
 **Direction:** "now recheck again everything before commiting": read-only review of Léa's French home rewrite, Emma's EN home/contact/thank-you, footer taglines, build and dist greps.
 **Done:** Read voice guide and logs, diffed all touched FR sources, built, grepped dist, read EN visible text, checked offer typography.
