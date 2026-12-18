@@ -10,6 +10,16 @@ categories: ["GEO"]
 tags: ["AI Overviews", "résumés IA Google", "GEO", "Google Search Console", "Google Business Profile", "trafic site internet", "petite entreprise"]
 relatedArticles: ["seo-vs-geo", "core-update-google-site-impacte", "guide-seo-local-bretagne"]
 relatedServices: ["geo", "seo-contenu"]
+video:
+  src: "/videos/ai-overviews-impact-petite-entreprise.mp4"
+  poster: "/videos/ai-overviews-impact-petite-entreprise.jpg"
+  duration: 14.5
+  uploadDate: 2026-12-13
+  transcript:
+    - "Un résumé IA répond avant votre site."
+    - "Étape 1 : mesurez vos clics IA dans la Search Console."
+    - "Votre avantage : montrez votre expérience de terrain, pas du copié-collé."
+    - "Vérifiez aussi votre fiche Google"
 ---
 
 Vous tapez une question sur Google et, avant même les liens, un petit texte vous donne déjà la réponse. C’est un résumé écrit par l’intelligence artificielle de Google. On l’appelle « AI Overview », et on parle des AI Overviews de Google au pluriel. Pour l’internaute, c’est pratique. Pour vous, qui avez une entreprise, une question se pose : les gens cliquent-ils encore jusqu’à votre site ?
