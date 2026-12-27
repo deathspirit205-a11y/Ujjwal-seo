@@ -1,0 +1,676 @@
+---
+/**
+ * en/approach.astro — English method page
+ * URL: /en/approach/   (French pair: /approche/, see src/i18n/routes.ts)
+ * Localised from src/pages/approche.astro: same A.R.C. framework, 8 steps, timeline and tools.
+ * Places: "Rennes, France" only (owner decision 22).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EntityDiagram from '../../components/EntityDiagram.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { buildTitle, SITE_URL } from '../../utils/seo';
+import { enLink } from '../../i18n/links';
+
+const path = '/en/approach/';
+const url = `${SITE_URL}${path}`;
+const title = buildTitle('How I Work: An 8-Step SEO & GEO Method');
+const description =
+  'How an SEO & GEO project works, step by step: a first call, an audit, a clear action plan, the work itself, then monthly tracking. See what you get each time.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Approach & method', href: path },
+];
+
+const contact = enLink('/contact/', 'Discuss your project');
+const services = enLink('/services/', 'Explore the 6 services');
+const bookCall = enLink('/reserver-un-appel/', 'Book a 30-minute call');
+const technical = enLink('/services/seo-technique/', 'technical SEO');
+const content = enLink('/services/seo-contenu/', 'content SEO');
+const local = enLink('/services/seo-local/', 'local SEO');
+const geo = enLink('/services/geo/', 'GEO');
+const work = enLink('/realisations/', 'example of how a deliverable is laid out');
+
+const eightSteps = [
+  {
+    step: '01',
+    when: 'Day 1 · 30-minute call',
+    title: 'Discovery call: your business and your goals',
+    summary:
+      'Before I open any technical tool, we talk about how your business makes money, which services or products bring you the most profit, and where your clients really are.',
+    actions: [
+      'Finding the services or products that matter most for your profits',
+      'Agreeing on where you want to be found (Rennes, all of France or abroad) and who your clients are (businesses or individuals)',
+      'Checking what is already in place: Google Search Console, your CMS (the tool that runs your website) and your Google Business Profile',
+    ],
+    deliverable: 'A written summary of what we discussed, with goals we can measure.',
+    relatedLink: enLink('/reserver-un-appel/', 'Book your 30-minute discovery call'),
+  },
+  {
+    step: '02',
+    when: 'Weeks 1–3',
+    title: 'Website audit & competitor analysis',
+    summary:
+      'I go through your whole website, the competitors who rank best on Google and the websites cited in AI answers.',
+    actions: [
+      'A full technical crawl, exploring your site the way a search engine does: error codes, indexing (whether Google has saved your pages), canonical tags (which version of a page counts), number of clicks to reach a page, Core Web Vitals',
+      'Your real history in Google Search Console, if you can give me access: searches, click-through rate and pages that bring in almost nobody',
+      'A comparison with your direct competitors: how their pages are organised, how thorough their content is and how much authority they have (how much other websites trust them and link to them)',
+    ],
+    deliverable: 'A diagnosis of the technical side, the content and the competition, with evidence for each point.',
+    relatedLink: enLink('/services/audit-seo/', 'See the SEO audit service'),
+  },
+  {
+    step: '03',
+    when: 'Week 3',
+    title: 'Keyword research & search intent',
+    summary:
+      'I’m not after visitors for the sake of numbers. I look for the exact searches your future clients type, depending on how close they are to buying.',
+    actions: [
+      'Separating the searches of people ready to buy (quote, price, provider), local searches and searches for information',
+      'Grouping keywords by topic, with one clear intent per page, so your own pages don’t compete with each other',
+      'Listing the full questions your clients might ask an AI assistant, just as they would ask you on the phone',
+    ],
+    deliverable: 'A table matching keywords, search intent and pages: which existing pages to improve, and which ones to create.',
+    relatedLink: enLink('/services/seo-contenu/', 'See the content SEO service'),
+  },
+  {
+    step: '04',
+    when: 'Week 4',
+    title: 'An action plan with clear priorities',
+    summary:
+      'I turn the diagnosis into a clear roadmap. Each action is ranked by the impact we expect and the effort it takes.',
+    actions: [
+      'Three priority levels: P1 (quick wins and serious blockers), P2 (site structure and pages about your services), P3 (authority and articles)',
+      'An estimate of the technical workload, whether your developer does it or it is done directly in your CMS',
+      'A month-by-month schedule for the content and the technical work, so everyone knows what comes next',
+    ],
+    deliverable: 'A prioritised roadmap, and a video call to go through it together.',
+    relatedLink: enLink('/services/strategie-seo/', 'See the SEO strategy service'),
+  },
+  {
+    step: '05',
+    when: 'Weeks 5–8',
+    title: 'Technical fixes & better pages',
+    summary:
+      'I remove the technical obstacles, rewrite the pages that sell your services, and install your Schema.org structured data (the code that describes your business to search engines).',
+    actions: [
+      'Fixing indexing errors, setting up 301 redirects, improving loading speed, response to clicks and taps, and visual stability (LCP, INP, CLS), and cleaning up the XML sitemap',
+      'Clear headings (H1 to H3), fuller text and straight answers to the questions your clients really ask',
+      'Installing and checking the JSON-LD structured data (ProfessionalService, LocalBusiness, Service, FAQPage, Person)',
+    ],
+    deliverable: 'Your key pages improved, the structured data checked, and a quality check once everything is live.',
+    relatedLink: enLink('/services/seo-technique/', 'See the technical SEO service'),
+  },
+  {
+    step: '06',
+    when: 'Months 3–5',
+    title: 'Internal links & authority',
+    summary:
+      'I link your pages together so that visitors and search engines move easily from one to the next. I also strengthen the signs that you can be trusted, in your area and in your field.',
+    actions: [
+      'Linking in-depth articles, service pages and location pages by topic, with link text that says where each link goes',
+      'Making sure no page is left without a link pointing to it, and that every page is fewer than 3 clicks away',
+      'Matching your Google Business Profile with your name, address and phone number in local directories, and working on genuine mentions of your business on other websites',
+    ],
+    deliverable: 'Pages linked in a logical way and consistent local information. As an optional extra, an llms.txt file.',
+    relatedLink: enLink('/services/seo-local/', 'See the local SEO service'),
+  },
+  {
+    step: '07',
+    when: 'Every month',
+    title: 'Tracking results on Google & AI assistants',
+    summary:
+      'I measure what really changes. No figures that only look good: just the ones that show whether you are more visible and getting more enquiries.',
+    actions: [
+      'Impressions, clicks and positions for each group of pages in Google Search Console',
+      'Calls, requests for directions and forms that come from Google’s unpaid results and the local pack (the businesses shown with the map)',
+      'Questions I regularly ask AI assistants and Google (AI Overviews) to see whether your business is cited. The answers vary, so I look at the trend',
+    ],
+    deliverable: 'A monthly dashboard that is easy to read, with my comments on what has changed.',
+    relatedLink: enLink('/services/geo/', 'See the GEO service'),
+  },
+  {
+    step: '08',
+    when: 'Ongoing',
+    title: 'Improving, month after month',
+    summary:
+      'SEO is never finished. I use what the data has taught us to find new opportunities for your business.',
+    actions: [
+      'Spotting searches where you are close, between 5th and 15th position, and working to move those pages up',
+      'Updating your key pages when your market or Google’s algorithms change',
+      'Gradually extending the work to new services or new towns',
+    ],
+    deliverable: 'An up-to-date list of the next priorities, based on your own data.',
+    relatedLink: enLink('/realisations/', 'See my work and a sample deliverable'),
+  },
+];
+
+const faqApproach = [
+  {
+    id: 'approach-time',
+    question: 'How long does it take to see real results?',
+    answer:
+      'There is no magic switch, in SEO or in GEO. Technical fixes, internal links and rewritten pages usually bring the first improvements in 3 to 6 months. For solid results, especially on very competitive searches, allow 6 to 12 months.',
+  },
+  {
+    id: 'approach-coding',
+    question: 'Do I need to know how to code to follow this 8-step method?',
+    answer:
+      'No. Each recommendation comes with a clear explanation and blocks that are ready to copy and paste. If you have a technical team or a web agency, I give them precise tasks. If you run your website yourself (Astro, WordPress, Shopify, Wix), I can make the changes directly or guide you step by step.',
+  },
+  {
+    id: 'approach-remote',
+    question: 'How do we work together, near Rennes or remotely?',
+    answer:
+      'I’m based in Rennes, France, and in-person meetings are possible near Rennes. Everywhere else, in France or abroad, we work by video call, with screen sharing and shared workspaces. I’m just as responsive at a distance.',
+  },
+  {
+    id: 'approach-guarantee',
+    question: 'Why do you never promise first place on Google?',
+    answer:
+      'Because nobody can. Google says so itself in its official documentation: no provider can guarantee a number one ranking. What I do commit to is following good SEO practice strictly, never using techniques that could get your website penalised, and telling you openly what I do.',
+  },
+];
+
+// Same Person @id as on /a-propos/ and /en/about/: one person, one entity.
+const person = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/a-propos/#person`,
+  name: 'Ujjwal Lage',
+  url: `${SITE_URL}/a-propos/`,
+};
+
+const approachSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    provider: { '@id': `${SITE_URL}/#organization` },
+    mainEntity: { '@id': `${url}#howto` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    '@id': `${url}#howto`,
+    inLanguage: 'en-GB',
+    name: 'The 8 steps of an SEO & GEO project',
+    description:
+      'Here is the order I work in, what I do at each step and what you receive.',
+    author: person,
+    step: eightSteps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: `${s.step}. ${s.title}`,
+      text: `${s.summary} What you receive: ${s.deliverable}`,
+      url: `${url}#step-${s.step}`,
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={path} schema={approachSchema}>
+  <Header />
+
+  <main id="main-content">
+    <PageHero
+      eyebrow="8-step method & A.R.C. framework"
+      title="How I work: a clear SEO & GEO method in 8 steps"
+      description="There are no secret recipes for being found on Google or through AI assistants. Here is exactly how I prepare, carry out and measure each project, from our first call to the monthly tracking."
+      primaryCTA={contact}
+      secondaryCTA={services}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- THE A.R.C. FRAMEWORK -->
+    <section class="section section--surface" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="section-header--centered reveal">
+          <p class="eyebrow">What guides my work</p>
+          <h2 id="philosophy-heading">The <span class="mark">A.R.C.</span> framework: three foundations that go together</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            To rank well on Google and have a chance of being cited by AI assistants, a website has to move forward on three points: <strong>Accessibility</strong>, <strong>Relevance</strong> and <strong>Citations</strong>. Think of a shop: people need to be able to get in, find what they are looking for, and have heard good things about it.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card reveal">
+            <span class="pillar-card__num">A · Technical accessibility</span>
+            <h3 class="pillar-card__title">Easy to explore and index</h3>
+            <p class="pillar-card__desc">
+              If a search engine’s robot runs into HTTP errors, slow pages or a confusing structure, it may miss what you offer. So I put the foundations in order first, with <a href={technical.href} hreflang={technical.hreflang}>{technical.label}</a> and Core Web Vitals.
+            </p>
+          </div>
+
+          <div class="pillar-card reveal reveal-delay-1">
+            <span class="pillar-card__num">R · Relevance &amp; entities</span>
+            <h3 class="pillar-card__title">A real answer to what people want</h3>
+            <p class="pillar-card__desc">
+              Each page answers one precise need and says clearly who you are, what you do and where you work. That is the job of <a href={content.href} hreflang={content.hreflang}>{content.label}</a>. Schema.org structured data then repeats this information in a format search engines can read easily.
+            </p>
+          </div>
+
+          <div class="pillar-card reveal reveal-delay-2">
+            <span class="pillar-card__num">C · Citations &amp; authority</span>
+            <h3 class="pillar-card__title">Becoming the name people recommend</h3>
+            <p class="pillar-card__desc">
+              On Google Maps (<a href={local.href} hreflang={local.hreflang}>{local.label}</a>) and in answers written by AI (<a href={geo.href} hreflang={geo.hreflang}>{geo.label}</a>), real reviews and the same information everywhere online help you to be recognised. Nobody can guarantee a citation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE 8 STEPS -->
+    <section class="section" aria-labelledby="eight-steps-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">A project from start to finish</p>
+          <h2 id="eight-steps-heading">The 8 steps of an SEO &amp; GEO project</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            Nothing happens behind closed doors. Here is the order I work in, what I do at each step and what you receive.
+          </p>
+        </div>
+
+        <nav class="steps-jump" aria-label="Jump to one of the 8 steps">
+          {eightSteps.map((s) => (
+            <a href={`#step-${s.step}`} class="steps-jump__pill">
+              <span>{s.step}.</span> {s.title}
+            </a>
+          ))}
+        </nav>
+
+        <div class="steps-stack">
+          {eightSteps.map((s) => (
+            <article id={`step-${s.step}`} class="step-card">
+              <div class="step-card__aside">
+                <span class="step-card__num">Step {s.step}</span>
+                <span class="step-card__when">{s.when}</span>
+              </div>
+
+              <div class="step-card__body">
+                <h3 class="step-card__title">{s.title}</h3>
+                <p class="step-card__summary">{s.summary}</p>
+
+                <div class="step-card__details">
+                  <div class="step-card__actions">
+                    <span class="step-card__label">What I do</span>
+                    <ul>
+                      {s.actions.map((act) => (
+                        <li>{act}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="step-card__deliverable">
+                    <span class="step-card__label">What you receive</span>
+                    <p>{s.deliverable}</p>
+                    <a href={s.relatedLink.href} hreflang={s.relatedLink.hreflang} class="step-card__link">
+                      {s.relatedLink.label} &rarr;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW PEOPLE FIND YOU -->
+    <EntityDiagram
+      copy={{
+        eyebrow: 'How people find you',
+        title: 'From your business to the client who contacts you',
+        sub: 'It works a bit like word of mouth: if one step misunderstands what you do, the client ends up with a muddled message.',
+        steps: [
+          { name: 'Business', role: 'What you do', tag: 'Your real offer' },
+          { name: 'Website', role: 'The technical base', tag: 'Fast and easy to read' },
+          { name: 'Content', role: 'Your text', tag: 'Answers questions' },
+          { name: 'Key entities', role: 'Structured information', tag: 'Structured data' },
+          { name: 'Search engines (SEO)', role: 'Google and Bing', tag: 'Search results' },
+          { name: 'AI assistants (GEO)', role: 'AI-assisted search', tag: 'Answers written by AI' },
+          { name: 'Your clients', role: 'The client contacts you', tag: 'Interested clients' },
+        ],
+      }}
+    />
+
+    <!-- TOOLS & OFFICIAL REFERENCES -->
+    <section class="section section--surface" aria-labelledby="tools-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">Tools &amp; standards</p>
+          <h2 id="tools-heading">Recognised tools and official guidelines</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            Each recommendation is based on the search engines’ official documentation and on data you can check, never on guesswork.
+          </p>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-item">
+            <h3 class="tool-item__title">Google Search Console &amp; Search Central</h3>
+            <p class="tool-item__desc">
+              I work with data that comes straight from Google (impressions, clicks, indexing report) in <a href="https://search.google.com/search-console/about" target="_blank" rel="noopener noreferrer">Google Search Console</a>, and I follow the <a href="https://developers.google.com/search/docs" target="_blank" rel="noopener noreferrer">Google Search Central guidelines</a>.
+            </p>
+          </div>
+          <div class="tool-item">
+            <h3 class="tool-item__title">Technical crawl &amp; Core Web Vitals</h3>
+            <p class="tool-item__desc">
+              I check the whole structure of the site with Screaming Frog SEO Spider, and measure real performance against the <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">Core Web Vitals thresholds (web.dev)</a>: LCP, INP and CLS.
+            </p>
+          </div>
+          <div class="tool-item">
+            <h3 class="tool-item__title">Schema.org &amp; Wikidata entities</h3>
+            <p class="tool-item__desc">
+              I describe your business in JSON-LD with the <a href="https://schema.org/" target="_blank" rel="noopener noreferrer">Schema.org</a> vocabulary, so that your company, your services and the areas you serve are linked together, and linked to Wikidata (a public database of people, places and organisations) when an entry exists.
+            </p>
+          </div>
+          <div class="tool-item">
+            <h3 class="tool-item__title">Tracking in AI assistants’ answers</h3>
+            <p class="tool-item__desc">
+              I check whether your business is cited by AI assistants and in Google’s AI Overviews (the AI-written summaries Google shows in some search results). As an optional extra, I can also install an <code>llms.txt</code> file. It isn’t an official standard and Google Search doesn’t use it, but other tools may read it. Here is an <a href={work.href} hreflang={work.hreflang}>{work.label}</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqApproach} heading="Frequently asked questions about how I work" />
+
+    <CTA
+      heading="Ready for step 1? It’s a simple call, with no obligation."
+      body="Let’s take 30 minutes to talk about your business, your current website and where you could grow on Google and in AI assistants."
+      primaryCTA={contact}
+      secondaryCTA={bookCall}
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+/* ══ PILLARS GRID ══ */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 860px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pillar-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar-card__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-atlantic);
+  margin-bottom: var(--space-3);
+  display: inline-block;
+}
+
+.pillar-card__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-3);
+  line-height: var(--leading-snug);
+}
+
+.pillar-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+/* ══ 8 STEPS JUMP NAV & STACK ══ */
+.steps-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin: var(--space-8) 0 var(--space-10);
+}
+
+.steps-jump__pill {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-navy);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 0.4rem 0.85rem;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.steps-jump__pill span {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-bold);
+  color: var(--color-atlantic);
+  margin-right: 3px;
+}
+
+.steps-jump__pill:hover {
+  border-color: var(--color-atlantic);
+  background: var(--color-surface);
+}
+
+.steps-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.step-card {
+  scroll-margin-top: 6.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--space-8);
+  box-shadow: var(--shadow-xs);
+}
+
+@media (max-width: 820px) {
+  .step-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+}
+
+.step-card__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border-right: 1px solid var(--color-border-light);
+  padding-right: var(--space-4);
+}
+
+@media (max-width: 820px) {
+  .step-card__aside {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-light);
+    padding-right: 0;
+    padding-bottom: var(--space-3);
+  }
+}
+
+.step-card__num {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  color: var(--color-navy);
+}
+
+.step-card__when {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-atlantic);
+  background: var(--color-surface);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  align-self: flex-start;
+}
+
+.step-card__title {
+  font-size: var(--text-xl);
+  color: var(--color-navy);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.step-card__summary {
+  font-size: var(--text-base);
+  color: var(--color-text);
+  line-height: var(--leading-relaxed);
+  margin: 0 0 var(--space-6) 0;
+}
+
+.step-card__details {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .step-card__details {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step-card__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-atlantic);
+  margin-bottom: var(--space-2);
+}
+
+.step-card__actions ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.step-card__actions li {
+  position: relative;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+}
+
+.step-card__actions li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-atlantic);
+  font-weight: var(--weight-bold);
+}
+
+.step-card__deliverable {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-left: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.step-card__deliverable p {
+  font-size: var(--text-sm);
+  color: var(--color-navy);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+
+.step-card__link {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-atlantic);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: var(--space-1);
+}
+
+/* ══ TOOLS GRID ══ */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 768px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.tool-item__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-2);
+}
+
+.tool-item__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+</style>
