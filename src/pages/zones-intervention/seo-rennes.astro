@@ -2,7 +2,7 @@
 /**
  * zones-intervention/seo-rennes.astro — Local landing page for Rennes
  * URL: /zones-intervention/seo-rennes/
- * H1: Consultant SEO & GEO à Rennes
+ * H1: Consultant SEO & GEO freelance à Rennes
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
@@ -13,7 +13,7 @@ import FAQ from '../../components/FAQ.astro';
 import PageHero from '../../components/PageHero.astro';
 import { buildTitle, SITE_URL } from '../../utils/seo';
 
-// Chiffres : Insee, dossiers complets parus le 27/08/2026 (consultés en décembre 2026).
+// Chiffres : Insee, dossiers complets parus le 27/08/2026 (consultés en décembre 2026).
 const INSEE = 'https://www.insee.fr/fr/statistiques/2011101?geo=';
 
 const breadcrumbs = [
@@ -26,7 +26,7 @@ const faqRennes = [
   {
     id: 'rennes-zone',
     question: 'Travaillez-vous uniquement avec des entreprises de Rennes ?',
-    answer: 'Non. J’accompagne des entreprises à Rennes et dans sa métropole, ailleurs en Bretagne et partout en France. Pour les réunions importantes, je peux me déplacer à Rennes, et le reste se fait en visioconférence.',
+    answer: 'Non. J’accompagne aussi des entreprises ailleurs en Bretagne et partout en France. Je peux venir sur place dans l’Ouest, et je travaille à distance partout en France.',
   },
   {
     id: 'rennes-adresse',
@@ -36,17 +36,7 @@ const faqRennes = [
   {
     id: 'rennes-delais',
     question: 'Combien de temps faut-il pour voir des résultats ?',
-    answer: 'Les corrections techniques et la réécriture de pages existantes portent souvent leurs premiers fruits en 3 à 6 mois. Sur les recherches très disputées, comptez plutôt 6 à 12 mois. Pour la fiche Google, cela va de quelques semaines à quelques mois selon votre point de départ. Personne ne peut garantir une position.',
-  },
-  {
-    id: 'rennes-consultant-vs-agence',
-    question: 'Un consultant indépendant ou une agence rennaise ?',
-    answer: 'Avec moi, vous parlez à la personne qui regarde votre site, écrit les recommandations et suit les résultats. Une agence peut mieux convenir si vous cherchez aussi de la publicité, du graphisme ou une équipe de plusieurs personnes. Dans les deux cas, demandez qui fera le travail.',
-  },
-  {
-    id: 'rennes-budget',
-    question: 'Combien coûte un accompagnement ?',
-    answer: 'Cela dépend de votre site, de votre métier et de ce qu’il y a à corriger. L’appel découverte de 30 minutes est gratuit et sans engagement. Si je peux vous aider, je vous envoie ensuite sous 48 heures ouvrées une proposition chiffrée.',
+    answer: 'Les corrections techniques et la réécriture de pages existantes portent souvent leurs premiers fruits en 3 à 6 mois. Des résultats solides demandent en général 6 à 12 mois, surtout sur les recherches très disputées. Pour la fiche Google, cela va de quelques semaines à quelques mois selon votre point de départ. Personne ne peut garantir une position.',
   },
   {
     id: 'rennes-geo',
@@ -61,8 +51,8 @@ const localBusinessSchema = {
   '@id': `${SITE_URL}/zones-intervention/seo-rennes/#service`,
   serviceType: 'Consultant SEO & GEO',
   provider: { '@id': `${SITE_URL}/#organization` },
-  name: 'Ujjwal SEO — Consultant SEO & GEO à Rennes',
-  description: 'Accompagnement SEO et GEO pour les TPE et PME de Rennes et de sa métropole : Google Maps, audit, contenu et SEO technique.',
+  name: 'Ujjwal SEO — Consultant SEO & GEO freelance à Rennes',
+  description: 'Accompagnement SEO et GEO en freelance pour les TPE et PME de Rennes et de sa métropole : Google Maps, audit, contenu et SEO technique.',
   url: `${SITE_URL}/zones-intervention/seo-rennes/`,
   areaServed: [
     { '@type': 'City', name: 'Rennes', sameAs: 'https://www.wikidata.org/wiki/Q647' },
@@ -73,8 +63,8 @@ const localBusinessSchema = {
 ---
 
 <BaseLayout
-  title={buildTitle('Consultant SEO & GEO à Rennes')}
-  description="SEO pour les TPE et PME de Rennes : Google Maps, distance, communes voisines, premières vérifications et méthode d’un consultant indépendant."
+  title={buildTitle('Consultant SEO & GEO freelance à Rennes')}
+  description="Freelance SEO & GEO à Rennes : je travaille moi-même sur votre site et votre fiche Google Maps, pour que les clients d’ici vous trouvent et vous contactent."
   canonicalPath="/zones-intervention/seo-rennes/"
   schema={[localBusinessSchema]}
 >
@@ -83,14 +73,38 @@ const localBusinessSchema = {
   <main id="main-content">
     <PageHero
       eyebrow="Rennes et sa métropole"
-      title="Consultant SEO & GEO à Rennes"
-      description="Vos clients vous cherchent sur Google, mais tombent d’abord sur d’autres ? Je vous aide à comprendre pourquoi et à corriger ce qui compte, dans l’ordre."
+      title="Consultant SEO & GEO freelance à Rennes"
+      description="Vos clients vous cherchent sur Google, mais tombent d’abord sur d’autres ? Je suis freelance SEO et je vous aide à comprendre pourquoi, puis à corriger ce qui compte, dans l’ordre."
       primaryCTA={{ label: 'Parler de votre projet', href: '/contact/' }}
       secondaryCTA={{ label: 'Découvrir l’audit SEO', href: '/services/audit-seo/' }}
       compact={true}
     />
 
     <Breadcrumbs items={breadcrumbs} />
+
+    <!-- ══ RÉPONSE DIRECTE ══ -->
+    <section class="section" aria-labelledby="rennes-freelance-heading">
+      <div class="container">
+        <div class="prose-content" style="margin-inline: auto">
+          <p class="eyebrow">En bref</p>
+          <h2 id="rennes-freelance-heading" style="margin-top: 0">Ce que fait un freelance SEO pour votre entreprise</h2>
+          <p>
+            Mon travail consiste à faire apparaître votre entreprise quand quelqu’un cherche ce que vous proposez, puis à l’aider à vous contacter. C’est comme pour une boutique : il faut une enseigne lisible, une porte qui s’ouvre et une réponse claire au comptoir.
+          </p>
+          <ul>
+            <li><strong>Votre site :</strong> je cherche ce qui empêche Google de le lire et ce qui décourage un visiteur de vous appeler.</li>
+            <li><strong>Vos pages :</strong> je les reprends avec les mots de vos clients. S’ils disent « référencement naturel » et pas « SEO », la page doit le dire aussi.</li>
+            <li><strong>Votre fiche Google :</strong> la catégorie, les services, les horaires, et la zone desservie si vous vous déplacez.</li>
+          </ul>
+          <p>
+            <strong>Qui fait le travail ?</strong> Moi. Je suis indépendant : j’étudie votre site, je rédige les recommandations et je suis les résultats. <strong>Où se voit-on ?</strong> Je peux me déplacer à Rennes pour les réunions importantes. Le reste se fait en visioconférence.
+          </p>
+          <p>
+            <strong>Vous comparez ?</strong> Voyez <a href="#budget">ce qui fait le prix</a> et <a href="#freelance-ou-agence">comment choisir entre un freelance et une agence</a>.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- ══ CHIFFRES LOCAUX ══ -->
     <section class="section section--surface" aria-labelledby="rennes-context-heading">
@@ -145,7 +159,7 @@ const localBusinessSchema = {
             Vous vous déplacez chez vos clients ? Vous pouvez déclarer une <a href="https://support.google.com/business/answer/9157481?hl=fr">zone desservie</a>. Elle indique où vous intervenez, sans vous garantir d’y être bien classé.
           </p>
           <p>
-            Sous la carte, les résultats classiques offrent une autre porte. Une page qui décrit vraiment votre travail à Rennes (le service, des exemples de chantiers ou de missions, les questions qu’on vous pose) peut s’y placer, même si votre adresse est ailleurs. Par contre, copier la même page pour chaque commune en changeant seulement le nom va à l’encontre des <a href="https://developers.google.com/search/docs/essentials/spam-policies?hl=fr">règles de Google contre le spam</a>.
+            Sous la carte, les résultats classiques (dits « naturels ») offrent une autre porte. Une page qui décrit vraiment votre travail à Rennes (le service, des exemples de chantiers ou de missions, les questions qu’on vous pose) peut s’y placer, même si votre adresse est ailleurs. Par contre, copier la même page pour chaque commune en changeant seulement le nom va à l’encontre des <a href="https://developers.google.com/search/docs/essentials/spam-policies?hl=fr">règles de Google contre le spam</a>.
           </p>
           <p>
             Pour régler votre fiche pas à pas, suivez mon <a href="/comment-apparaitre-sur-google-maps/">guide pour apparaître sur Google Maps</a>.
@@ -229,6 +243,51 @@ const localBusinessSchema = {
             <p>Le GEO, c’est le travail pour que les assistants IA comprennent bien votre activité. Les bases sont dans mon <a href="/blog/guide-geo-petite-entreprise/">guide GEO pour les petites entreprises</a>.</p>
             <a href="/services/geo/">Voir le GEO &rarr;</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BUDGET ══ -->
+    <section class="section section--surface" id="budget" aria-labelledby="rennes-budget-heading">
+      <div class="container">
+        <div class="prose-content" style="margin-inline: auto">
+          <p class="eyebrow">Budget</p>
+          <h2 id="rennes-budget-heading" style="margin-top: 0">Combien coûte un accompagnement SEO à Rennes ?</h2>
+          <p>
+            Je n’affiche pas de tarif unique, parce que le travail change beaucoup d’une entreprise à l’autre. Ajuster la fiche et quelques pages d’un électricien n’a rien à voir avec la reprise d’une boutique en ligne de plusieurs centaines de produits.
+          </p>
+          <p>Quatre choses font surtout la différence :</p>
+          <ul>
+            <li>l’état de départ de votre site et de votre fiche Google ;</li>
+            <li>la taille de votre site et le nombre de pages à écrire ou à reprendre ;</li>
+            <li>la concurrence dans votre métier et votre secteur ;</li>
+            <li>la personne qui applique les corrections : moi, ou celle qui gère déjà votre site.</li>
+          </ul>
+          <p>
+            Vous connaissez déjà votre limite de budget ? Dites-la pendant l’appel. Nous verrons ce qu’il vaut la peine de faire en premier, et ce qui peut attendre.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FREELANCE OU AGENCE ══ -->
+    <section class="section" id="freelance-ou-agence" aria-labelledby="rennes-choice-heading">
+      <div class="container">
+        <div class="prose-content" style="margin-inline: auto">
+          <p class="eyebrow">Choisir</p>
+          <h2 id="rennes-choice-heading" style="margin-top: 0">Freelance SEO ou agence : que choisir ?</h2>
+          <p>
+            Pensez à des travaux chez vous : vous pouvez appeler directement un artisan, ou une entreprise qui coordonne plusieurs métiers. Les deux peuvent bien travailler. Tout dépend de ce que vous avez à faire.
+          </p>
+          <p>
+            Une agence convient mieux si vous voulez aussi de la publicité ou du graphisme, ou si plusieurs personnes doivent avancer en même temps. Je travaille seul : pour un très gros chantier à livrer vite, une équipe ira plus vite que moi. En revanche, vous n’avez qu’un interlocuteur, et c’est celui qui connaît votre dossier.
+          </p>
+          <p>Avant de signer, avec moi comme avec une agence, posez ces questions :</p>
+          <ul>
+            <li>Qui fera le travail, et à qui parlerai-je ?</li>
+            <li>Qu’est-ce que je recevrai le premier mois ?</li>
+            <li>Si nous arrêtons, qu’est-ce que je garde : les textes, les accès, la fiche Google ?</li>
+          </ul>
         </div>
       </div>
     </section>
