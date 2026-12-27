@@ -39,6 +39,7 @@ export const ROUTES: RoutePair[] = [
   { fr: '/services/strategie-seo/', en: '/en/services/seo-strategy/' },
   { fr: '/services/geo/', en: '/en/services/geo/' },
   { fr: '/reserver-un-appel/', en: '/en/book-a-call/' },
+  { fr: '/a-propos/', en: '/en/about/' },
   // EMMA: add new pairs here, e.g. { fr: '/approche/', en: '/en/approach/' },
 ];
 

@@ -1,0 +1,469 @@
+---
+/**
+ * en/about.astro — English About page
+ * URL: /en/about/   (French pair: /a-propos/, see src/i18n/routes.ts)
+ * Localised from src/pages/a-propos.astro: same background, principles and tools.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { buildTitle, SITE_URL } from '../../utils/seo';
+import { enLink } from '../../i18n/links';
+
+const path = '/en/about/';
+const url = `${SITE_URL}${path}`;
+const title = buildTitle('About Ujjwal Lage, SEO & GEO Consultant');
+const description =
+  'Ujjwal Lage came to SEO through business, not code. Read about the background, working principles and tools of this freelance consultant in Rennes, France.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'About', href: path },
+];
+
+// One person, one entity: same @id as on /a-propos/, where the full description
+// (jobTitle, knowsAbout) lives. Only values identical in both languages are
+// repeated here, so nothing conflicts under that @id.
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${url}#webpage`,
+  url,
+  name: title,
+  description,
+  inLanguage: 'en-GB',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/a-propos/#person`,
+    name: 'Ujjwal Lage',
+    url: `${SITE_URL}/a-propos/`,
+    image: `${SITE_URL}/assets/ujjwal-lage-portrait.jpg`,
+    worksFor: { '@id': `${SITE_URL}/#organization` },
+    sameAs: ['https://www.linkedin.com/in/ujjwal2050'],
+  },
+};
+
+const contact = enLink('/contact/', 'Discuss your project');
+const approach = enLink('/approche/', 'See how I work');
+const work = enLink('/realisations/', 'read more about my work');
+
+const workingPrinciples = [
+  {
+    num: '01',
+    title: 'Your business first, the technical side second',
+    description:
+      'Before anything else, I need to understand what you sell, what you earn on it and who you want to reach. The code and the technical work come after that. They are there to help your business make money.',
+  },
+  {
+    num: '02',
+    title: 'Clear explanations, nothing hidden',
+    description:
+      'I explain every recommendation in plain words. You stay in control of your website, and you know why each step is worth doing.',
+  },
+  {
+    num: '03',
+    title: 'Solid foundations, no tricks',
+    description:
+      'A website is like a house: it needs good foundations. I don’t use shortcuts to fool search engines. I build your reputation step by step, following the guidelines search engines publish.',
+  },
+  {
+    num: '04',
+    title: 'Keeping up with AI-assisted search',
+    description:
+      'Search is changing quickly. I follow how AI assistants answer questions, and how search engines work out who a business is and what it does. I adapt the way I work as this changes.',
+  },
+];
+
+const tools = [
+  { name: 'Google Search Console', role: 'Real data: how your pages perform, what people search for and how Google crawls your website' },
+  { name: 'Screaming Frog SEO Spider', role: 'In-depth technical audit: HTTP codes, tags and site structure' },
+  { name: 'Ahrefs & keyword research tools', role: 'Competitor research, estimated search volumes and estimates of each website’s authority' },
+  { name: 'Schema.org & W3C validators', role: 'Preparing structured data (the code that describes your business to search engines) and checking it with the Schema.org validator. The W3C validator checks the page’s HTML.' },
+  { name: 'PageSpeed Insights & Lighthouse', role: 'Improving website performance and Core Web Vitals (loading, response to clicks and visual stability)' },
+  { name: 'Tests in AI assistants', role: 'Looking at which information AI assistants pick up and which pages they cite' },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={path} schema={[profileSchema]}>
+  <Header />
+
+  <main id="main-content">
+    <PageHero
+      eyebrow="About me"
+      title="Ujjwal Lage, freelance SEO & GEO consultant"
+      description="I start with your business: what it needs, and what your website should do for it. Then come a clear strategy and the technical work to support it."
+      primaryCTA={contact}
+      secondaryCTA={approach}
+      photo={{ src: '/assets/ujjwal-lage-portrait.jpg', alt: 'Portrait of Ujjwal Lage, freelance SEO & GEO consultant', width: 682, height: 1024 }}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- MY STORY -->
+    <section class="section section--surface" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-text">
+            <div class="prose-header">
+              <p class="eyebrow">My background</p>
+              <h2 id="story-heading">From business and management to search engineering</h2>
+            </div>
+
+            <p class="lead" style="margin-top: var(--space-4)">
+              I came to SEO through business, not code. It shapes the way I work: <span class="mark">a website is only worth something if it helps you reach your business goals.</span>
+            </p>
+
+            <ol class="trajectory" role="list">
+              <li class="trajectory__step reveal">
+                <span class="trajectory__dot" aria-hidden="true"></span>
+                <span class="trajectory__tag">The basics</span>
+                <h3 class="trajectory__title">Business &amp; management</h3>
+                <p>Understanding a margin, a client and how a business makes money, before talking about keywords.</p>
+              </li>
+              <li class="trajectory__step reveal reveal-delay-1">
+                <span class="trajectory__dot" aria-hidden="true"></span>
+                <span class="trajectory__tag">In the field</span>
+                <h3 class="trajectory__title">International environments</h3>
+                <p>Being well organised, service-minded and quick to adapt to very different sectors.</p>
+              </li>
+              <li class="trajectory__step reveal reveal-delay-2">
+                <span class="trajectory__dot" aria-hidden="true"></span>
+                <span class="trajectory__tag">The craft</span>
+                <h3 class="trajectory__title">Search engineering</h3>
+                <p>Site structure, Core Web Vitals, the meaning of content and structured data: learned and practised on real websites.</p>
+              </li>
+              <li class="trajectory__step trajectory__step--now reveal reveal-delay-3">
+                <span class="trajectory__dot" aria-hidden="true"></span>
+                <span class="trajectory__tag">Today</span>
+                <h3 class="trajectory__title">SEO + GEO</h3>
+                <p>I keep up with changes in AI-assisted search, so I can explain to my clients what they mean for their website.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="story-sidebar">
+            <div class="story-card">
+              <h3 class="story-card__title">Professional profile</h3>
+              <ul class="story-card__list">
+                <li><strong>Status:</strong> Freelance consultant</li>
+                <li><strong>Specialities:</strong> Technical SEO, content SEO, local SEO, GEO (visibility in AI assistants)</li>
+                <li><strong>Platforms:</strong> Astro, WordPress, Shopify, Wix</li>
+                <li><strong>Location:</strong> Based in Rennes, France, and working remotely</li>
+                <li><strong>Typical clients:</strong> Small and medium-sized businesses, shops, tradespeople, independent professionals and growing companies</li>
+              </ul>
+            </div>
+
+            <div class="story-card">
+              <h3 class="story-card__title">My work</h3>
+              <p class="story-card__text">
+                For Soleya Reiki, a Reiki practitioner in France, I took care of the keyword research, the website design, the writing, the SEO and the Google Business Profile.
+                You can <a href="https://soleya-reiki.com" hreflang="fr" target="_blank" rel="noopener">visit the Soleya Reiki website (in French)</a> or <a href={work.href} hreflang={work.hreflang}>{work.label}</a>.
+              </p>
+            </div>
+
+            <div class="story-quote">
+              <blockquote>
+                “Being visible on Google doesn’t mean tricking an algorithm. It means becoming the most obvious, most reliable and easiest-to-understand answer, for your client and for search engines.”
+              </blockquote>
+              <cite>Ujjwal Lage</cite>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKING PRINCIPLES -->
+    <section class="section" aria-labelledby="principles-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">Ethics & method</p>
+          <h2 id="principles-heading">Four principles I follow with every client</h2>
+        </div>
+
+        <div class="principles-grid">
+          {workingPrinciples.map((p) => (
+            <div class="principle-card">
+              <span class="principle-card__num">{p.num}</span>
+              <h3 class="principle-card__title">{p.title}</h3>
+              <p class="principle-card__desc">{p.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section section--surface" aria-labelledby="tools-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">Tools</p>
+          <h2 id="tools-heading">The tools I work with</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            No tool does magic. I rely on tools that are widely used in SEO, and on data that comes directly from search engines.
+          </p>
+        </div>
+
+        <div class="tools-list-grid">
+          {tools.map((tool) => (
+            <div class="tool-card">
+              <h3 class="tool-card__name">{tool.name}</h3>
+              <p class="tool-card__role">{tool.role}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTA
+      heading="Would you like to talk about your project?"
+      body="I answer your questions myself, and we look at where your website stands in a first 30-minute call. It’s free, with no obligation."
+      primaryCTA={contact}
+      secondaryCTA={approach}
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.story-text p {
+  font-size: var(--text-base);
+  color: var(--color-text);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-5);
+}
+
+/* Career trajectory (visual timeline) */
+.trajectory {
+  position: relative;
+  list-style: none;
+  padding: 0 0 0 var(--space-8);
+  margin: var(--space-10) 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.trajectory::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-border), var(--color-atlantic) 60%, var(--color-highlight));
+}
+
+.trajectory__step {
+  position: relative;
+}
+
+.trajectory__dot {
+  position: absolute;
+  left: calc(-1 * var(--space-8));
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid var(--color-atlantic);
+}
+
+.trajectory__step--now .trajectory__dot {
+  border-color: var(--color-highlight);
+  box-shadow: 0 0 0 5px var(--color-highlight-soft);
+}
+
+.trajectory__tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.trajectory__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  color: var(--color-navy);
+  margin: 2px 0 var(--space-1);
+}
+
+.story-text .trajectory__step p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.story-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.story-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.story-card__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-border-light);
+}
+
+.story-card__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-normal);
+}
+
+.story-card__text {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+
+.story-card__text a {
+  color: var(--color-atlantic);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.story-quote {
+  background: var(--color-navy);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.story-quote blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.story-quote cite {
+  font-style: normal;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: #BFDDD0;
+  display: block;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 768px) {
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.principle-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+}
+
+.principle-card__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-atlantic);
+  margin-bottom: var(--space-3);
+}
+
+.principle-card__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-2);
+}
+
+.principle-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+.tools-list-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 900px) {
+  .tools-list-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5);
+}
+
+.tool-card__name {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-2);
+}
+
+.tool-card__role {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+</style>
