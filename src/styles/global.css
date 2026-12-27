@@ -16,44 +16,44 @@
 
 :root {
   /* ── Color: Background / Surface (Phase 3 Light & Natural Palette) ── */
-  --color-bg:           #F7F8F5;  /* warm natural stone / alabaster main background */
-  --color-surface:      #FFFFFF;  /* pure white cards & elevated surfaces */
-  --color-surface-warm: #EDF3F4;  /* soft coastal mist secondary background */
-  --color-surface-subtle:#EDF3F4; /* subtle component background */
-  --color-bg-subtle:    #EDF3F4;  /* alias for subtle component background */
+  --color-bg:           #F6F1E9;  /* sand, from the wall in the owner's portrait */
+  --color-surface:      #FCFAF6;  /* cards */
+  --color-surface-warm: #ECE3D5;  /* darker sand band */
+  --color-surface-subtle:#ECE3D5;
+  --color-bg-subtle:    #ECE3D5;
   --color-surface-dark: #17324D;  /* primary deep Atlantic navy */
 
   /* ── Color: Text ── */
   --color-text:         #263746;  /* deep slate-navy primary text */
   --color-text-muted:   #4A6070;  /* balanced muted coastal slate */
-  --color-text-subtle:  #6E8494;  /* accessible captions & metadata */
+  --color-text-subtle:  #566B78;  /* captions & metadata */
   --color-text-inverse: #FFFFFF;  /* white on dark backgrounds */
 
   /* ── Color: Accent (Atlantic Blue & Soft Accent) ── */
-  --color-accent:       #397B9B;  /* Atlantic blue */
+  --color-accent:       #2F6B62;  /* deep green */
   --color-accent-hover: #17324D;  /* primary navy on hover */
-  --color-accent-light: #EDF3F4;  /* soft blue-grey tint */
-  --color-accent-soft:  #B8D1D6;  /* soft coastal accent */
-  --color-accent-dim:   rgba(57, 123, 155, 0.12);
+  --color-accent-light: #DDEBE3;
+  --color-accent-soft:  #BFDDD0;  /* soft green, from the polo */
+  --color-accent-dim:   rgba(47, 107, 98, 0.12);
 
   /* ── Color: Warm highlight — restrained editorial accent ── */
   --color-highlight:       #17324D;
-  --color-highlight-hover: #397B9B;
-  --color-highlight-soft:  #E3EEF1;
+  --color-highlight-hover: #2F6B62;
+  --color-highlight-soft:  #DDEBE3;
   --color-highlight-ink:   #FFFFFF;
 
   /* ── Color: Navy / Atlantic ── */
   --color-navy:          #17324D;  /* primary navy */
   --color-navy-light:    #264766;  /* lighter navy */
-  --color-atlantic:      #397B9B;  /* Atlantic blue */
-  --color-atlantic-muted:#B8D1D6;  /* soft accent */
+  --color-atlantic:      #2F6B62;  /* same as accent */
+  --color-atlantic-muted:#BFDDD0;
   --color-overlay-dark:  rgba(23, 50, 77, 0.82);
   --color-overlay-darker:rgba(23, 50, 77, 0.92);
-  --color-overlay-light: rgba(247, 248, 245, 0.86);
+  --color-overlay-light: rgba(246, 241, 233, 0.86);
 
   /* ── Color: Borders ── */
-  --color-border:       #D5E2E6;  /* soft natural border derived from #B8D1D6 */
-  --color-border-light: #E6EFF1;  /* hairline border */
+  --color-border:       #D3C7B4;
+  --color-border-light: #E3DACB;
 
   /* ── Typography: Font Families ── */
   --font-serif: 'Playfair Display', Georgia, serif;   /* editorial / brand */
@@ -314,10 +314,8 @@ p + p {
 
 .eyebrow {
   display: inline-block;
-  font-size: var(--text-xs);
+  font-size: var(--text-base);
   font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
   color: var(--color-accent);
   margin-bottom: var(--space-3);
 }
@@ -359,16 +357,16 @@ p + p {
 .h1, h1 {
   font-family: var(--font-serif);
   font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
-  color: var(--color-text);
+  color: var(--color-navy);
 }
 
 .h2, h2 {
   font-family: var(--font-serif);
   font-size: clamp(var(--text-2xl), 3.5vw, var(--text-4xl));
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
 }
@@ -522,7 +520,7 @@ p + p {
 .btn-secondary,
 .btn--outline,
 .btn-outline {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border-color: var(--color-accent-soft);
   color: var(--color-navy);
 }
@@ -680,8 +678,6 @@ p + p {
   padding: 0.25rem 0.625rem;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   background-color: var(--color-accent-light);
   color: var(--color-accent);
   border-radius: var(--radius-full);
@@ -712,31 +708,6 @@ p + p {
 
 
 /* ─────────────────────────────────────────
-   SCROLL REVEAL ANIMATION
-───────────────────────────────────────── */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-
-
-/* ─────────────────────────────────────────
    VITALITY LAYER — accent CTA, highlights, navy band, scroll reveal
 ───────────────────────────────────────── */
 
@@ -762,10 +733,7 @@ p + p {
 
 /* Deep Atlantic Navy band to contrast gently with light sections */
 .section--navy {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(57, 123, 155, 0.28), transparent 48%),
-    radial-gradient(circle at 10% 90%, rgba(184, 209, 214, 0.14), transparent 42%),
-    var(--color-navy);
+  background: var(--color-navy);
   color: var(--color-text-inverse);
 }
 
@@ -782,20 +750,30 @@ p + p {
   color: rgba(255, 255, 255, 0.82);
 }
 
-/* Scroll reveal (progressive enhancement: content is visible without JS) */
-@media (prefers-reduced-motion: no-preference) {
-  .js-reveal .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 600ms ease, transform 600ms ease;
-  }
+/* Buttons on navy: the main one is light, the other one outlined */
+.section--navy .btn--primary {
+  background-color: var(--color-surface);
+  border-color: var(--color-surface);
+  color: var(--color-navy);
+}
+.section--navy .btn--secondary {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+.section--navy .btn--primary:hover,
+.section--navy .btn--secondary:hover {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-soft);
+  color: var(--color-navy);
+}
 
-  .js-reveal .reveal.is-visible {
-    opacity: 1;
-    transform: none;
+/* Long button labels wrap on phones */
+@media (max-width: 480px) {
+  .btn {
+    max-width: 100%;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
   }
-
-  .js-reveal .reveal-delay-1 { transition-delay: 100ms; }
-  .js-reveal .reveal-delay-2 { transition-delay: 200ms; }
-  .js-reveal .reveal-delay-3 { transition-delay: 300ms; }
 }

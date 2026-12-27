@@ -1,241 +1,123 @@
 ---
 /**
  * PageHero.astro
- * Light, natural, editorial hero for inner pages (Phase 3 visual direction).
- * Uses soft natural photography or subtle coastal mist tones (#F7F8F5 / #EDF3F4)
- * with high-contrast #17324D / #263746 typography and optional HeroVisual diagram.
+ * Heading block of inner pages: plain sand background, left-aligned text,
+ * and an optional portrait. Same look as the home page.
  */
-import HeroVisual, { type HeroVisualVariant } from './HeroVisual.astro';
-
 export interface Props {
-  /** Background image path (optional) */
-  bgImage?: string;
-  /** Alt text for screen readers */
-  bgAlt?: string;
   eyebrow?: string;
   title: string;
   description?: string;
   /** hreflang: set it when the link goes to a page in another language */
   primaryCTA?: { label: string; href: string; hreflang?: string };
   secondaryCTA?: { label: string; href: string; hreflang?: string };
-  /** CSS object-position for the background image */
-  focalPosition?: string;
-  /** 'default' | 'dark' | 'light' */
-  overlay?: 'default' | 'dark' | 'light';
-  /** Compact variant for inner pages */
+  /** Less space above and below */
   compact?: boolean;
-  /** Animated data illustration */
-  visual?: HeroVisualVariant;
-  /** Caption of the hero diagram (English pages); default French */
-  visualLabel?: string;
-  /** Large text inside the 'traffic' diagram (English pages); default French */
-  visualHeadline?: string;
+  /** Portrait shown next to the text */
+  photo?: { src: string; alt: string; width: number; height: number };
 }
 
-const {
-  bgImage = '/assets/hero/calm-coast.jpg',
-  bgAlt = '',
-  eyebrow,
-  title,
-  description,
-  primaryCTA,
-  secondaryCTA,
-  focalPosition = 'center',
-  overlay = 'light',
-  compact = false,
-  visual,
-  visualLabel,
-  visualHeadline,
-} = Astro.props;
-
-// WebP variants (-800 / -1600) exist for every JPG in /assets/hero/
-const webpBase = /^\/assets\/hero\/.+\.jpg$/.test(bgImage) ? bgImage.replace(/\.jpg$/, '') : null;
+const { eyebrow, title, description, primaryCTA, secondaryCTA, compact = false, photo } = Astro.props;
+// French punctuation must not start a new line
+const heading = title.replace(/ ([:;?!»])/g, '\u00a0$1');
 ---
 
-<section class:list={['page-hero', `page-hero--${overlay}`, { 'page-hero--compact': compact, 'page-hero--visual': Boolean(visual) }]}>
-  <div class="page-hero__bg" aria-hidden="true">
-    <picture>
-      {webpBase && (
-        <source
-          type="image/webp"
-          srcset={`${webpBase}-800.webp 800w, ${webpBase}-1600.webp 1600w`}
-          sizes="100vw"
-        />
+<section class:list={['page-hero', { 'page-hero--compact': compact, 'page-hero--photo': Boolean(photo) }]}>
+  <div class="container page-hero__inner">
+    <div>
+      {eyebrow && <p class="page-hero__eyebrow">{eyebrow}</p>}
+      <h1 class="page-hero__title">{heading}</h1>
+      {description && <p class="page-hero__desc">{description}</p>}
+      {(primaryCTA || secondaryCTA) && (
+        <div class="page-hero__actions">
+          {primaryCTA && (
+            <a href={primaryCTA.href} hreflang={primaryCTA.hreflang} class="btn btn--lg btn--primary">
+              {primaryCTA.label}
+            </a>
+          )}
+          {secondaryCTA && (
+            <a href={secondaryCTA.href} hreflang={secondaryCTA.hreflang} class="page-hero__link">
+              {secondaryCTA.label}
+            </a>
+          )}
+        </div>
       )}
-    <img
-      src={bgImage}
-      alt={bgAlt}
-      width="1600"
-      height="900"
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-      class="page-hero__img"
-      style={`object-position: ${focalPosition}`}
-    />
-    </picture>
-    <div class="page-hero__veil"></div>
-  </div>
-
-  {visual && <HeroVisual variant={visual} label={visualLabel} headline={visualHeadline} />}
-
-  <div class="container page-hero__content">
-    {eyebrow && (
-      <p class="page-hero__eyebrow">
-        <span class="page-hero__dot" aria-hidden="true"></span>
-        <span>{eyebrow}</span>
-      </p>
-    )}
-    <h1 class="page-hero__title">{title}</h1>
-    {description && <p class="page-hero__desc">{description}</p>}
-    {(primaryCTA || secondaryCTA) && (
-      <div class="page-hero__actions">
-        {primaryCTA && (
-          <a href={primaryCTA.href} hreflang={primaryCTA.hreflang} class="btn btn--lg btn--primary">
-            {primaryCTA.label}
-          </a>
-        )}
-        {secondaryCTA && (
-          <a href={secondaryCTA.href} hreflang={secondaryCTA.hreflang} class="btn btn--lg btn--secondary">
-            {secondaryCTA.label}
-          </a>
-        )}
-      </div>
-    )}
-    <slot />
+      <slot />
+    </div>
+    {photo && <img class="page-hero__photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high" />}
   </div>
 </section>
 
 <style>
 .page-hero {
-  position: relative;
-  min-height: 40vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding-block: var(--space-16) var(--space-14);
-  background-color: var(--color-surface-warm); /* #EDF3F4 */
-  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-20) var(--space-16);
 }
-
 .page-hero--compact {
-  min-height: 30vh;
-  padding-block: var(--space-14) var(--space-12);
+  padding-block: var(--space-16) var(--space-14);
 }
-
-.page-hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.page-hero__bg picture {
-  display: contents;
-}
-
-.page-hero__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0.22;
-  filter: saturate(0.85) contrast(0.95);
-}
-
-.page-hero__veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    rgba(247, 248, 245, 0.96) 0%,
-    rgba(247, 248, 245, 0.90) 52%,
-    rgba(237, 243, 244, 0.80) 100%
-  );
-}
-
-.page-hero__content {
-  position: relative;
-  z-index: 2;
-  max-width: var(--max-width-content);
-}
-
-.page-hero__eyebrow {
-  display: inline-flex;
+.page-hero--photo .page-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: var(--space-16);
   align-items: center;
-  gap: var(--space-2);
-  padding: 0.35rem 0.85rem;
-  background-color: #FFFFFF;
-  border: 1px solid var(--color-accent-soft);
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
+}
+.page-hero__photo {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 1.25rem;
+}
+.page-hero__eyebrow {
+  margin-bottom: var(--space-3);
+  font-size: 1.0625rem;
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-navy);
-  margin-bottom: var(--space-4);
-  box-shadow: var(--shadow-xs);
+  line-height: 1.4;
+  color: var(--color-accent);
 }
-
-.page-hero__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-atlantic);
-}
-
 .page-hero__title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4.4vw, 3.15rem);
-  font-weight: var(--weight-bold);
-  line-height: 1.14;
-  letter-spacing: -0.025em;
-  color: var(--color-navy); /* #17324D */
-  margin-bottom: var(--space-4);
-  max-width: 44rem;
+  max-width: 48rem;
+  font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-
 .page-hero__desc {
-  font-size: var(--text-lg);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text); /* #263746 */
   max-width: 40rem;
-  margin-bottom: var(--space-7);
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+  line-height: 1.65;
 }
-
 .page-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-8);
 }
-
-@media (min-width: 1025px) {
-  .page-hero--visual .page-hero__content {
-    margin-left: max(1.5rem, calc((100vw - 1216px) / 2));
-    margin-right: auto;
-    max-width: 54%;
-    padding-inline: 0;
+.page-hero__link {
+  padding-block: var(--space-2);
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.page-hero__link:hover {
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 900px) {
+  .page-hero--photo .page-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  .page-hero__photo {
+    max-width: 20rem;
   }
 }
-
 @media (max-width: 768px) {
   .page-hero {
-    min-height: 32vh;
-    padding-block: var(--space-12) var(--space-10);
-  }
-  .page-hero--compact {
-    min-height: 26vh;
-    padding-block: var(--space-10) var(--space-8);
-  }
-}
-
-@media (max-width: 480px) {
-  .page-hero__actions {
-    flex-direction: column;
-  }
-  .page-hero__actions .btn {
-    width: 100%;
-    justify-content: center;
+    padding-block: var(--space-10);
   }
 }
 </style>

@@ -81,8 +81,6 @@ const schema = servicePageSchema({
 
   <main id="main-content">
     <PageHero
-      visual="content"
-      visualLabel="Content structure"
       eyebrow="Content & semantic expertise"
       title="Content & semantic SEO"
       description="Content isn’t text to fill up a page. It’s your expertise, well organised, so that it answers exactly what your clients are looking for and what search engines value."
@@ -188,7 +186,7 @@ const schema = servicePageSchema({
 }
 
 .service-visual-box {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-6);
@@ -216,7 +214,7 @@ const schema = servicePageSchema({
 }
 
 .feature-card {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-6);
@@ -247,7 +245,7 @@ const schema = servicePageSchema({
 .deliverable-row {
   display: flex;
   gap: var(--space-5);
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: var(--space-5);
@@ -260,7 +258,7 @@ const schema = servicePageSchema({
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-atlantic);
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(47, 107, 98, 0.08);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-sm);
   flex-shrink: 0;

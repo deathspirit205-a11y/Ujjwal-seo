@@ -105,8 +105,6 @@ const scenarios = [
   <Header />
   <main id="main-content">
     <PageHero
-      visual="traffic"
-      bgAlt="Visualisation de flux de données et graphiques de performance SEO"
       eyebrow="Preuves & transparence"
       title="Pas de chiffres inventés : inspectez le travail réel"
       description="En SEO, la meilleure preuve de compétence n'est pas un pourcentage invérifiable sur une bannière : c'est la qualité du code, la clarté des livrables et la rigueur de l'architecture que vous pouvez vérifier vous-même."
@@ -212,7 +210,7 @@ const scenarios = [
               <a href="/llms.txt" target="_blank" rel="noopener" class="btn btn--accent">
                 Inspecter le fichier /llms.txt &rarr;
               </a>
-              <a href="/services/audit-seo/" class="btn btn--secondary" style="border-color: rgba(255,255,255,0.3); color: #FFF;">
+              <a href="/services/audit-seo/" class="btn btn--secondary">
                 Demander le même diagnostic
               </a>
             </div>
@@ -346,8 +344,8 @@ const scenarios = [
     font-weight: var(--weight-bold);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: rgba(245, 158, 11, 0.18);
-    color: var(--color-highlight);
+    background: rgba(191, 221, 208, 0.16);
+    color: var(--color-accent-soft);
     padding: 0.25rem 0.6rem;
     border-radius: var(--radius-sm);
     flex-shrink: 0;
@@ -371,7 +369,7 @@ const scenarios = [
   .live-checks code {
     font-family: var(--font-mono);
     font-size: 0.85em;
-    color: #93C5FD;
+    color: #BFDDD0;
   }
 
   .live-case__actions {
@@ -399,8 +397,8 @@ const scenarios = [
   .metric-box__val {
     font-family: var(--font-serif);
     font-size: clamp(2rem, 3.5vw, 2.75rem);
-    font-weight: var(--weight-bold);
-    color: var(--color-highlight);
+    font-weight: var(--weight-medium);
+    color: var(--color-accent-soft);
     line-height: 1;
   }
 
@@ -419,7 +417,7 @@ const scenarios = [
 
   .metric-box__sub {
     font-size: var(--text-xs);
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.7);
   }
 
   /* Client case study (Soleya Reiki) */
@@ -462,7 +460,7 @@ const scenarios = [
   }
 
   .scenario-card {
-    background: #FFFFFF;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-6);
@@ -512,7 +510,7 @@ const scenarios = [
   .scenario-block--before {
     padding: var(--space-3) var(--space-4);
     background: var(--color-surface-warm);
-    border-left: 3px solid #94A3B8;
+    border-left: 1px solid var(--color-border);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   }
 
@@ -548,10 +546,10 @@ const scenarios = [
     padding: var(--space-4);
     background: var(--color-highlight-soft);
     border-radius: var(--radius-md);
-    color: var(--color-highlight-ink);
+    color: var(--color-text);
   }
 
   .scenario-block--result .scenario-block__label {
-    color: var(--color-highlight-ink);
+    color: var(--color-text);
   }
 </style>

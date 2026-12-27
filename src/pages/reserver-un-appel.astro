@@ -89,7 +89,6 @@ const etapes = [
   <Header />
   <main id="main-content">
     <PageHero
-      visual="network"
       eyebrow="Échange initial · 30 minutes · Gratuit & sans engagement"
       title="Réservez votre appel découverte SEO & GEO"
       description="Vous souhaitez savoir pourquoi votre site stagne, comment capter plus de demandes qualifiées sur Google ou comment structurer votre présence dans les réponses IA ? Échangez en direct pendant 30 minutes avec Ujjwal Lage."
@@ -224,12 +223,12 @@ const etapes = [
 
   @media (max-width: 900px) {
     .booking-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   .booking-card {
-    background: #FFFFFF;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-8);
@@ -271,7 +270,7 @@ const etapes = [
     width: 1.6rem;
     height: 1.6rem;
     border-radius: 50%;
-    background: rgba(57, 123, 155, 0.14);
+    background: rgba(47, 107, 98, 0.14);
     color: var(--color-atlantic);
     font-weight: var(--weight-bold);
     font-size: var(--text-xs);
@@ -320,7 +319,7 @@ const etapes = [
     display: flex;
     gap: var(--space-4);
     align-items: flex-start;
-    background: #FFFFFF;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: var(--space-5);
@@ -360,12 +359,12 @@ const etapes = [
 
   @media (max-width: 920px) {
     .channels-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   .channel-card {
-    background: #FFFFFF;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-6);
@@ -377,7 +376,7 @@ const etapes = [
   .channel-card--featured {
     border-color: var(--color-atlantic);
     box-shadow: var(--shadow-md);
-    background: linear-gradient(180deg, #FFFFFF 0%, #F7F8F5 100%);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F6F1E9 100%);
   }
 
   .channel-card__badge {

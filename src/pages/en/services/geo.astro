@@ -86,8 +86,6 @@ const schema = servicePageSchema({
 
   <main id="main-content">
     <PageHero
-      visual="ai"
-      visualLabel="An answer written by AI, with its sources"
       eyebrow="Visibility in AI answers"
       title="GEO: helping AI assistants find and understand your business"
       description="GEO (Generative Engine Optimization) means making your website easy for AI assistants to find, understand and cite. I start with the basics of SEO. There is no magic formula. Nobody can guarantee that you will be cited, and I won’t promise it."
@@ -225,7 +223,7 @@ const schema = servicePageSchema({
 }
 
 .mechanic-card {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-8);
@@ -234,7 +232,7 @@ const schema = servicePageSchema({
 }
 
 .mechanic-card--ai {
-  border-top: 3px solid #6366F1;
+  border-top: 3px solid #2F6B62;
 }
 
 .mechanic-card__tag {
@@ -247,7 +245,7 @@ const schema = servicePageSchema({
 }
 
 .mechanic-card__tag--ai {
-  color: #4F46E5;
+  color: #2F6B62;
 }
 
 .mechanic-card__title {
@@ -320,7 +318,7 @@ const schema = servicePageSchema({
 }
 
 .pillars-visual__graphic {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border-radius: var(--radius-sm);
   padding: var(--space-4);
   border: 1px solid var(--color-border-light);
@@ -357,7 +355,7 @@ const schema = servicePageSchema({
 }
 
 .deliverable-item {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-6);

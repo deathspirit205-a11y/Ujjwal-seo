@@ -269,7 +269,7 @@ const breadcrumbs = [
   /* Layout */
   .article-layout {
     display: grid;
-    grid-template-columns: 1fr 300px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     gap: var(--space-12);
     align-items: start;
     padding-top: var(--space-8);
@@ -284,9 +284,9 @@ const breadcrumbs = [
   }
 
   .article-category {
-    background: rgba(37, 99, 235, 0.08);
+    background: rgba(47, 107, 98, 0.08);
     color: var(--color-accent);
-    border: 1px solid rgba(37, 99, 235, 0.25);
+    border: 1px solid rgba(47, 107, 98, 0.25);
     padding: var(--space-1) var(--space-3);
     border-radius: 100px;
     font-size: var(--text-xs);
@@ -432,7 +432,7 @@ const breadcrumbs = [
 
   .article-body.prose :global(p) {
     margin-bottom: var(--space-5);
-    color: #374151;
+    color: #263746;
   }
 
   .article-body.prose :global(ul),
@@ -444,7 +444,7 @@ const breadcrumbs = [
   .article-body.prose :global(li) {
     margin-bottom: var(--space-2);
     line-height: 1.75;
-    color: #374151;
+    color: #263746;
   }
 
   .article-body.prose :global(strong) {
@@ -471,7 +471,7 @@ const breadcrumbs = [
     border-left: 4px solid var(--color-accent);
     padding: var(--space-4) var(--space-6);
     margin: var(--space-6) 0;
-    background: rgba(37, 99, 235, 0.04);
+    background: rgba(47, 107, 98, 0.04);
     border-radius: 0 var(--radius-md) var(--radius-md) 0;
   }
 
@@ -514,6 +514,14 @@ const breadcrumbs = [
     font-size: var(--text-sm);
   }
 
+  /* Wide tables scroll sideways on phones instead of widening the page */
+  @media (max-width: 768px) {
+    .article-body.prose :global(table) {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
   .article-body.prose :global(th) {
     background: var(--color-surface);
     padding: var(--space-3) var(--space-4);
@@ -526,7 +534,7 @@ const breadcrumbs = [
   .article-body.prose :global(td) {
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--color-border);
-    color: #374151;
+    color: #263746;
     vertical-align: top;
   }
 
@@ -633,7 +641,7 @@ const breadcrumbs = [
   }
 
   .sidebar-cta {
-    background: var(--color-text);
+    background: var(--color-navy);
     color: white;
     border-radius: var(--radius-lg);
     padding: var(--space-6);
@@ -663,6 +671,12 @@ const breadcrumbs = [
     display: block;
   }
 
+  .sidebar-cta .btn--primary {
+    background: var(--color-surface);
+    border-color: var(--color-surface);
+    color: var(--color-navy);
+  }
+
   .sidebar-cta .btn--outline {
     background: transparent;
     color: white;
@@ -674,7 +688,7 @@ const breadcrumbs = [
   }
 
   .sidebar-services {
-    background: white;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-5);
@@ -728,7 +742,7 @@ const breadcrumbs = [
   }
 
   .related-card {
-    background: white;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-6);
@@ -789,12 +803,11 @@ const breadcrumbs = [
 
   @media (max-width: 900px) {
     .article-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .article-sidebar {
       position: static;
-      order: -1;
     }
   }
 </style>

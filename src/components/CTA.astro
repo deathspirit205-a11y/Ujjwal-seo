@@ -108,8 +108,8 @@ const isDarkTheme = variant === 'dark' || variant === 'navy' || Boolean(bgImage)
 }
 
 .cta-block--navy {
-  background: linear-gradient(150deg, #17324D 0%, #102438 100%);
-  color: #F7F8F5;
+  background: linear-gradient(150deg, #17324D 0%, #17324D 100%);
+  color: #F6F1E9;
 }
 
 .cta-block--navy .cta-block__heading,
@@ -119,12 +119,12 @@ const isDarkTheme = variant === 'dark' || variant === 'navy' || Boolean(bgImage)
 
 .cta-block--navy .cta-block__body,
 .cta-block--has-image .cta-block__body {
-  color: rgba(247, 248, 245, 0.85);
+  color: rgba(246, 241, 233, 0.85);
 }
 
 .cta-btn-secondary--light {
   background: transparent;
-  border-color: rgba(184, 209, 214, 0.55);
+  border-color: rgba(191, 221, 208, 0.55);
   color: #FFFFFF;
 }
 
@@ -144,7 +144,7 @@ const isDarkTheme = variant === 'dark' || variant === 'navy' || Boolean(bgImage)
 .cta-block__heading {
   font-family: var(--font-serif);
   font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
   max-width: 32rem;
@@ -165,15 +165,15 @@ const isDarkTheme = variant === 'dark' || variant === 'navy' || Boolean(bgImage)
 
 /* Primary button on dark sections — crisp white editorial button */
 .btn--cta-dark-primary {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border-color: #FFFFFF;
   color: #17324D;
   font-weight: var(--weight-semibold);
 }
 
 .btn--cta-dark-primary:hover {
-  background-color: #EDF3F4;
-  border-color: #B8D1D6;
+  background-color: #ECE3D5;
+  border-color: #BFDDD0;
   color: #17324D;
 }
 

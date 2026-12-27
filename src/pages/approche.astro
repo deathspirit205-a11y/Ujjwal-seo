@@ -195,7 +195,6 @@ const schemaWebPage = [
 
   <main id="main-content">
     <PageHero
-      visual="traffic"
       eyebrow="Méthode en 8 étapes & Cadre A.R.C."
       title="Une méthodologie SEO & GEO transparente, structurée en 8 étapes"
       description="Le référencement naturel et l'optimisation pour les moteurs de recherche IA ne reposent pas sur des recettes secrètes. Découvrez exactement comment chaque mission est cadrée, exécutée et mesurée, de notre premier échange jusqu'au suivi mensuel."
@@ -376,7 +375,7 @@ const schemaWebPage = [
 }
 
 .pillar-card {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-8);
@@ -423,7 +422,7 @@ const schemaWebPage = [
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: var(--color-navy);
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
   padding: 0.4rem 0.85rem;
@@ -451,7 +450,7 @@ const schemaWebPage = [
 
 .step-card {
   scroll-margin-top: 6.5rem;
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-8);
@@ -492,7 +491,7 @@ const schemaWebPage = [
 .step-card__num {
   font-family: var(--font-serif);
   font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-medium);
   color: var(--color-navy);
 }
 
@@ -572,7 +571,7 @@ const schemaWebPage = [
 .step-card__deliverable {
   background: var(--color-bg);
   border: 1px solid var(--color-border-light);
-  border-left: 3px solid var(--color-atlantic);
+  border-left: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
   display: flex;
@@ -612,9 +611,9 @@ const schemaWebPage = [
 }
 
 .tool-item {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-atlantic);
+  border-left: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-6);
 }

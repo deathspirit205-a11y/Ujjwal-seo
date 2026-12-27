@@ -88,7 +88,6 @@ const sectorsList = [
 
   <main id="main-content">
     <PageHero
-      visual="map"
       eyebrow="Région Bretagne"
       title="Consultant SEO & GEO en Bretagne"
       description="De la métropole rennaise aux façades maritimes du Finistère et du Morbihan, j'accompagne les entreprises bretonnes dans la structuration d'une visibilité numérique pérenne, technique et humaine."
@@ -171,7 +170,7 @@ const sectorsList = [
 }
 
 .city-badge-card {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: var(--space-4);
@@ -217,9 +216,9 @@ const sectorsList = [
 }
 
 .sector-card {
-  background: #FFFFFF;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-atlantic);
+  border-left: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: var(--space-6);
 }

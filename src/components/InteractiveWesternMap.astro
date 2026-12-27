@@ -93,29 +93,29 @@ const regionsData = [
         <defs>
           <!-- Regional boundary outline gradient -->
           <linearGradient id="coast-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.6"/>
-            <stop offset="100%" stop-color="#0F172A" stop-opacity="0.2"/>
+            <stop offset="0%" stop-color="#2F6B62" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#17324D" stop-opacity="0.2"/>
           </linearGradient>
 
           <!-- Active link gradient -->
           <linearGradient id="net-vector" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.7"/>
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.3"/>
+            <stop offset="0%" stop-color="#2F6B62" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#BFDDD0" stop-opacity="0.3"/>
           </linearGradient>
         </defs>
 
         <!-- Stylized geographic contours: Bretagne & Pays de la Loire coastlines & borders -->
         <g class="geo-contours" opacity="0.35">
           <!-- North Brittany Coast: Brest to Saint-Malo -->
-          <path d="M 60 170 Q 110 130, 180 135 T 260 140 T 340 135 T 390 105" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" fill="none" />
+          <path d="M 60 170 Q 110 130, 180 135 T 260 140 T 340 135 T 390 105" stroke="#A99C86" stroke-width="1.5" stroke-dasharray="4 3" fill="none" />
           <!-- Normandy / Mont-Saint-Michel border -->
-          <path d="M 390 105 Q 430 110, 470 100" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="2 3" fill="none" />
+          <path d="M 390 105 Q 430 110, 470 100" stroke="#D3C7B4" stroke-width="1.2" stroke-dasharray="2 3" fill="none" />
           <!-- South Brittany Coast: Finistère to Loire Estuary -->
-          <path d="M 60 170 Q 80 230, 100 260 T 190 320 T 260 345 T 330 365 T 380 430 T 420 440" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" fill="none" />
+          <path d="M 60 170 Q 80 230, 100 260 T 190 320 T 260 345 T 330 365 T 380 430 T 420 440" stroke="#A99C86" stroke-width="1.5" stroke-dasharray="4 3" fill="none" />
           <!-- Regional Eastern boundary (Mayenne / Sarthe / Maine-et-Loire) -->
-          <path d="M 470 100 Q 560 110, 580 160 T 570 270 T 630 360 T 590 440" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" fill="none" />
+          <path d="M 470 100 Q 560 110, 580 160 T 570 270 T 630 360 T 590 440" stroke="#E3DACB" stroke-width="1" stroke-dasharray="3 3" fill="none" />
           <!-- Loire River Path -->
-          <path d="M 600 390 Q 550 395, 480 405 T 410 425 T 370 435" stroke="#BFDBFE" stroke-width="2" opacity="0.7" fill="none" />
+          <path d="M 600 390 Q 550 395, 480 405 T 410 425 T 370 435" stroke="#BFDDD0" stroke-width="2" opacity="0.7" fill="none" />
         </g>
 
         <!-- Network pathways radiating from Central Hub (Rennes) -->
@@ -128,105 +128,105 @@ const regionsData = [
           <line x1="390" y1="230" x2="545" y2="225" stroke="url(#net-vector)" stroke-width="1.5" /> <!-- To Laval -->
           <line x1="390" y1="230" x2="440" y2="330" stroke="url(#net-vector)" stroke-width="1.5" /> <!-- To Châteaubriant -->
           <line x1="390" y1="230" x2="390" y2="120" stroke="url(#net-vector)" stroke-width="1.2" stroke-dasharray="3 3" /> <!-- To Saint-Malo -->
-          <line x1="390" y1="230" x2="270" y2="350" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3" /> <!-- To Vannes -->
-          <line x1="390" y1="230" x2="420" y2="420" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3" /> <!-- To Nantes -->
-          <line x1="480" y1="230" x2="545" y2="225" stroke="#CBD5E1" stroke-width="1" /> <!-- Vitré to Laval -->
-          <line x1="440" y1="330" x2="420" y2="420" stroke="#E2E8F0" stroke-width="1" /> <!-- Châteaubriant to Nantes -->
-          <line x1="545" y1="225" x2="590" y2="380" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" /> <!-- Laval to Angers -->
+          <line x1="390" y1="230" x2="270" y2="350" stroke="#D3C7B4" stroke-width="1.2" stroke-dasharray="3 3" /> <!-- To Vannes -->
+          <line x1="390" y1="230" x2="420" y2="420" stroke="#D3C7B4" stroke-width="1.2" stroke-dasharray="3 3" /> <!-- To Nantes -->
+          <line x1="480" y1="230" x2="545" y2="225" stroke="#D3C7B4" stroke-width="1" /> <!-- Vitré to Laval -->
+          <line x1="440" y1="330" x2="420" y2="420" stroke="#E3DACB" stroke-width="1" /> <!-- Châteaubriant to Nantes -->
+          <line x1="545" y1="225" x2="590" y2="380" stroke="#E3DACB" stroke-width="1" stroke-dasharray="3 3" /> <!-- Laval to Angers -->
         </g>
 
         <!-- Secondary Nodes -->
         <!-- Saint-Malo -->
         <g class="city-node" transform="translate(390, 120)">
-          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
-          <text x="0" y="-8" text-anchor="middle" font-size="10" font-weight="600" fill="#475569" font-family="Inter, sans-serif">Saint-Malo</text>
+          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#2F6B62" stroke-width="1.5" />
+          <text x="0" y="-8" text-anchor="middle" font-size="10" font-weight="600" fill="#4A6070" font-family="Inter, sans-serif">Saint-Malo</text>
         </g>
 
         <!-- Fougères -->
         <g class="city-node" transform="translate(455, 155)">
-          <circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
-          <text x="10" y="4" font-size="11" font-weight="600" fill="#0F172A" font-family="Inter, sans-serif">Fougères</text>
+          <circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#2F6B62" stroke-width="2" />
+          <text x="10" y="4" font-size="11" font-weight="600" fill="#17324D" font-family="Inter, sans-serif">Fougères</text>
         </g>
 
         <!-- Vitré -->
         <g class="city-node" transform="translate(480, 230)">
-          <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
-          <text x="12" y="4" font-size="11" font-weight="700" fill="#0F172A" font-family="Inter, sans-serif">Vitré</text>
+          <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#2F6B62" stroke-width="2" />
+          <text x="12" y="4" font-size="11" font-weight="700" fill="#17324D" font-family="Inter, sans-serif">Vitré</text>
         </g>
 
         <!-- Janzé -->
         <g class="city-node" transform="translate(430, 280)">
-          <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
-          <text x="10" y="4" font-size="10.5" font-weight="600" fill="#0F172A" font-family="Inter, sans-serif">Janzé</text>
+          <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#2F6B62" stroke-width="2" />
+          <text x="10" y="4" font-size="10.5" font-weight="600" fill="#17324D" font-family="Inter, sans-serif">Janzé</text>
         </g>
 
         <!-- Laval -->
         <g class="city-node" transform="translate(545, 225)">
-          <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
-          <text x="12" y="4" font-size="11" font-weight="700" fill="#0F172A" font-family="Inter, sans-serif">Laval</text>
+          <circle cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#2F6B62" stroke-width="2" />
+          <text x="12" y="4" font-size="11" font-weight="700" fill="#17324D" font-family="Inter, sans-serif">Laval</text>
         </g>
 
         <!-- Châteaubriant -->
         <g class="city-node" transform="translate(440, 330)">
-          <circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
-          <text x="10" y="4" font-size="10.5" font-weight="600" fill="#0F172A" font-family="Inter, sans-serif">Châteaubriant</text>
+          <circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#2F6B62" stroke-width="2" />
+          <text x="10" y="4" font-size="10.5" font-weight="600" fill="#17324D" font-family="Inter, sans-serif">Châteaubriant</text>
         </g>
 
         <!-- Redon -->
         <g class="city-node" transform="translate(330, 360)">
-          <circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
-          <text x="-10" y="4" text-anchor="end" font-size="10.5" font-weight="600" fill="#0F172A" font-family="Inter, sans-serif">Redon</text>
+          <circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="#2F6B62" stroke-width="2" />
+          <text x="-10" y="4" text-anchor="end" font-size="10.5" font-weight="600" fill="#17324D" font-family="Inter, sans-serif">Redon</text>
         </g>
 
         <!-- Vannes -->
         <g class="city-node" transform="translate(270, 350)">
-          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" />
-          <text x="-8" y="4" text-anchor="end" font-size="10" fill="#475569" font-family="Inter, sans-serif">Vannes</text>
+          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#4A6070" stroke-width="1.5" />
+          <text x="-8" y="4" text-anchor="end" font-size="10" fill="#4A6070" font-family="Inter, sans-serif">Vannes</text>
         </g>
 
         <!-- Saint-Brieuc -->
         <g class="city-node" transform="translate(270, 150)">
-          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" />
-          <text x="-8" y="4" text-anchor="end" font-size="10" fill="#475569" font-family="Inter, sans-serif">Saint-Brieuc</text>
+          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#4A6070" stroke-width="1.5" />
+          <text x="-8" y="4" text-anchor="end" font-size="10" fill="#4A6070" font-family="Inter, sans-serif">Saint-Brieuc</text>
         </g>
 
         <!-- Brest -->
         <g class="city-node" transform="translate(80, 170)">
-          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" />
-          <text x="0" y="-8" text-anchor="middle" font-size="10" fill="#475569" font-family="Inter, sans-serif">Brest</text>
+          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#4A6070" stroke-width="1.5" />
+          <text x="0" y="-8" text-anchor="middle" font-size="10" fill="#4A6070" font-family="Inter, sans-serif">Brest</text>
         </g>
 
         <!-- Quimper -->
         <g class="city-node" transform="translate(100, 260)">
-          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" />
-          <text x="0" y="14" text-anchor="middle" font-size="10" fill="#475569" font-family="Inter, sans-serif">Quimper</text>
+          <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#4A6070" stroke-width="1.5" />
+          <text x="0" y="14" text-anchor="middle" font-size="10" fill="#4A6070" font-family="Inter, sans-serif">Quimper</text>
         </g>
 
         <!-- Lorient -->
         <g class="city-node" transform="translate(200, 320)">
-          <circle cx="0" cy="0" r="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" />
-          <text x="-8" y="4" text-anchor="end" font-size="9.5" fill="#64748B" font-family="Inter, sans-serif">Lorient</text>
+          <circle cx="0" cy="0" r="4" fill="#FFFFFF" stroke="#4A6070" stroke-width="1.5" />
+          <text x="-8" y="4" text-anchor="end" font-size="9.5" fill="#4A6070" font-family="Inter, sans-serif">Lorient</text>
         </g>
 
         <!-- Nantes -->
         <g class="city-node" transform="translate(420, 420)">
-          <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" />
-          <text x="10" y="4" font-size="10.5" font-weight="600" fill="#334155" font-family="Inter, sans-serif">Nantes</text>
+          <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#4A6070" stroke-width="1.5" />
+          <text x="10" y="4" font-size="10.5" font-weight="600" fill="#263746" font-family="Inter, sans-serif">Nantes</text>
         </g>
 
         <!-- Angers -->
         <g class="city-node" transform="translate(590, 380)">
-          <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" />
-          <text x="10" y="4" font-size="10.5" font-weight="600" fill="#334155" font-family="Inter, sans-serif">Angers</text>
+          <circle cx="0" cy="0" r="5" fill="#FFFFFF" stroke="#4A6070" stroke-width="1.5" />
+          <text x="10" y="4" font-size="10.5" font-weight="600" fill="#263746" font-family="Inter, sans-serif">Angers</text>
         </g>
 
         <!-- CENTRAL HUB: RENNES -->
         <g class="central-hub" transform="translate(390, 230)">
-          <circle cx="0" cy="0" r="32" fill="#2563EB" fill-opacity="0.1" />
-          <circle cx="0" cy="0" r="14" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5" />
+          <circle cx="0" cy="0" r="32" fill="#2F6B62" fill-opacity="0.1" />
+          <circle cx="0" cy="0" r="14" fill="#2F6B62" stroke="#FFFFFF" stroke-width="2.5" />
           <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" />
           <!-- Hub Card label -->
-          <rect x="-55" y="-36" width="110" height="24" rx="4" fill="#0F172A" />
+          <rect x="-55" y="-36" width="110" height="24" rx="4" fill="#17324D" />
           <text x="0" y="-20" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" font-family="Inter, sans-serif" letter-spacing="0.04em">RENNES / 35</text>
           <text x="0" y="28" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E40AF" font-family="Inter, sans-serif">Pôle Métropolitain</text>
         </g>
@@ -280,7 +280,7 @@ const regionsData = [
 
 <style>
 .map-card {
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-8);
@@ -299,7 +299,7 @@ const regionsData = [
 .map-card__title {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
   color: var(--color-text);
   margin-bottom: var(--space-3);
 }
@@ -319,7 +319,7 @@ const regionsData = [
 }
 
 .map-canvas {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F6F1E9 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-4);
@@ -373,7 +373,7 @@ const regionsData = [
 }
 
 .region-block {
-  background-color: #F8FAFC;
+  background-color: #F6F1E9;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-4);
@@ -409,7 +409,7 @@ const regionsData = [
   align-items: center;
   gap: 4px;
   padding: 0.25rem 0.6rem;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   font-size: 0.75rem;
@@ -428,7 +428,7 @@ const regionsData = [
 }
 
 .city-link--priority {
-  border-color: rgba(37, 99, 235, 0.3);
+  border-color: rgba(47, 107, 98, 0.3);
   font-weight: 600;
   color: var(--color-text);
 }
@@ -453,8 +453,8 @@ const regionsData = [
   display: flex;
   gap: var(--space-3);
   padding: var(--space-4);
-  background: linear-gradient(135deg, rgba(29, 78, 216, 0.04) 0%, rgba(2, 132, 199, 0.08) 100%);
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  background: linear-gradient(135deg, rgba(47, 107, 98, 0.04) 0%, rgba(2, 132, 199, 0.08) 100%);
+  border: 1px solid rgba(47, 107, 98, 0.2);
   border-radius: var(--radius-md);
   align-items: flex-start;
 }
