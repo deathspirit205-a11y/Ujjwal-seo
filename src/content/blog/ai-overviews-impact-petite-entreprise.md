@@ -8,7 +8,7 @@ pubDate: 2026-12-08
 author: "Ujjwal Lage"
 categories: ["GEO"]
 tags: ["AI Overviews", "résumés IA Google", "GEO", "Google Search Console", "Google Business Profile", "trafic site internet", "petite entreprise"]
-relatedArticles: ["seo-vs-geo", "core-update-google-site-impacte", "guide-seo-local-bretagne"]
+relatedArticles: ["guide-geo-petite-entreprise", "seo-vs-geo", "core-update-google-site-impacte"]
 relatedServices: ["geo", "seo-contenu"]
 ---
 
@@ -85,7 +85,7 @@ Plusieurs mises à jour de Google se suivent en ce moment, dont une mise à jour
 
 ### Les mêmes règles que le référencement classique
 
-Google le dit clairement : ses réponses IA reposent sur les mêmes règles de classement que la recherche classique. Un site bien construit, qui répond clairement aux questions, garde toutes ses chances. Pas besoin de tout réinventer.
+Google le dit clairement : ses réponses IA reposent sur les mêmes règles de classement que la recherche classique. Un site bien construit, qui répond clairement aux questions, garde toutes ses chances. Pas besoin de tout réinventer. Pour les autres assistants IA, j’ai écrit un [guide GEO en 6 étapes pour les petites entreprises](/blog/guide-geo-petite-entreprise/).
 
 ### L’expérience de terrain, votre vrai avantage
 

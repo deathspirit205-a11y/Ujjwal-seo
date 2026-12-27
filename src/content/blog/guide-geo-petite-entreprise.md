@@ -8,7 +8,7 @@ categories: ["GEO"]
 tags: ["GEO", "assistants IA", "AI Overviews", "robots.txt", "llms.txt", "Google Business Profile", "données structurées", "petite entreprise"]
 featuredImage: "/assets/blog/guide-geo.jpg"
 featuredImageAlt: "Couverture du guide GEO : titre « comment faire citer votre entreprise par les assistants IA » en lettres blanches sur fond bleu"
-relatedArticles: ["seo-vs-geo", "guide-seo-local-bretagne", "audit-seo-guide-complet"]
+relatedArticles: ["ai-overviews-impact-petite-entreprise", "seo-vs-geo", "guide-seo-local-bretagne"]
 relatedServices: ["geo", "seo-local", "seo-technique"]
 draft: false
 ---
@@ -104,7 +104,7 @@ Les réponses des assistants changent d'une personne à l'autre : on ne peut pa
 
 **Les tests à la main.** Notez cinq questions qu'un vrai client poserait. Par exemple : « Quel plombier pour une fuite urgente près de chez moi ? » Posez-les chaque mois aux mêmes assistants et notez dans un tableau si votre entreprise apparaît, et si les informations sont justes. Ce n'est pas scientifique, mais les tendances apparaissent.
 
-**La Search Console et Bing Webmaster Tools.** Google indique, sur [sa page consacrée aux fonctionnalités d'IA](https://developers.google.com/search/docs/appearance/ai-features), que la Search Console propose un rapport de performances dédié à l'IA générative, pour les AI Overviews et le Mode IA. Chez Microsoft, Bing a lancé en février 2026, en aperçu public, [un rapport « AI Performance »](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview) qui montre combien de fois vos pages sont citées comme source dans les réponses IA de Microsoft (Copilot, résumés de Bing). Les deux outils sont gratuits.
+**La Search Console et Bing Webmaster Tools.** Google indique, sur [sa page consacrée aux fonctionnalités d'IA](https://developers.google.com/search/docs/appearance/ai-features), que la Search Console propose un rapport de performances dédié à l'IA générative, pour les AI Overviews et le Mode IA. Chez Microsoft, Bing a lancé en février 2026, en aperçu public, [un rapport « AI Performance »](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview) qui montre combien de fois vos pages sont citées comme source dans les réponses IA de Microsoft (Copilot, résumés de Bing). Les deux outils sont gratuits. Pour lire ce rapport Google et comprendre l'effet sur votre trafic, voyez [mon article sur les AI Overviews](/blog/ai-overviews-impact-petite-entreprise/).
 
 **Google Analytics 4.** Dans le rapport sur l'acquisition de trafic, regardez la source des visites : les clics venus d'un assistant peuvent apparaître sous le nom de son site. Ce n'est pas toujours le cas : une partie des visites arrive sans source (« direct »). Le plus utile reste de savoir si ces visites deviennent des demandes de contact : pour cela, suivez l'envoi de votre formulaire comme un [événement clé dans GA4](https://support.google.com/analytics/answer/12946393?hl=fr).
 
