@@ -27,8 +27,9 @@ const fr = {
   'header.nav.blog': 'Blog',
   'header.nav.zones': 'Zones',
   'header.nav.contact': 'Contact',
-  'header.switchLabel': 'EN',
-  'header.switchTitle': 'Read this site in English',
+  'header.switchAria': 'Langue du site',
+  'header.switchTitle': 'Read this page in English',
+  'header.switchTitleHome': 'Go to the English home page (this page is only in French)',
   'common.inFrench': '', // only used on English pages
 
   // Footer
@@ -121,8 +122,9 @@ const en: Record<UiKey, string> = {
   'header.nav.blog': 'Blog',
   'header.nav.zones': '', // not shown in English (no regional pages)
   'header.nav.contact': 'Contact',
-  'header.switchLabel': 'FR',
-  'header.switchTitle': 'Lire ce site en français',
+  'header.switchAria': 'Site language',
+  'header.switchTitle': 'Lire cette page en français',
+  'header.switchTitleHome': "Aller à l'accueil en français",
   'common.inFrench': ' (in French)', // marker for links from English pages to French-only pages
 
   'footer.logoAria': 'Ujjwal SEO — SEO & GEO consultant',

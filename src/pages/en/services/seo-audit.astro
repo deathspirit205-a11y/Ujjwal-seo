@@ -1,0 +1,605 @@
+---
+/**
+ * en/services/seo-audit.astro — English SEO audit page
+ * URL: /en/services/seo-audit/   (French pair: /services/audit-seo/)
+ * Localised from src/pages/services/audit-seo.astro: same facts, delays and deliverables.
+ */
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CTA from '../../../components/CTA.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import AuditPreviewCard from '../../../components/AuditPreviewCard.astro';
+import { buildTitle } from '../../../utils/seo';
+import { enLink } from '../../../i18n/links';
+import { servicePageSchema } from '../../../data/serviceSchema.en';
+
+const path = '/en/services/seo-audit/';
+const title = buildTitle('SEO Audit: Find What Holds Your Website Back');
+const description =
+  'A full SEO audit of your website: technical side, indexing, structure, content, keywords and competitors. You get a clear report and a prioritised action plan.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Services', href: '/en/services/' },
+  { label: 'SEO audit', href: path },
+];
+
+const forYou = [
+  { lead: 'Your website doesn’t show up', text: 'in the top positions for the keywords you care about, and you don’t know why.' },
+  { lead: 'You have just launched or redesigned a website', text: 'and want to check that the SEO basics are right before you publish more content.' },
+  { lead: 'You have already paid for SEO,', text: 'in-house or through an agency, without lasting results, and you would like an independent diagnosis.' },
+  { lead: 'Your visits from Google have dropped', text: 'recently (after a Google update, a site migration, or for no obvious reason).' },
+  { lead: 'You are preparing a redesign or a migration', text: 'and want to be sure you won’t lose the rankings you already have.' },
+];
+
+const scope = [
+  { icon: '⚙️', title: 'Technical analysis', text: 'I crawl the whole site to find indexing errors, broken redirects, pages that return an error (4xx, 5xx), and problems with canonical tags, noindex tags and the robots.txt file.' },
+  { icon: '⚡', title: 'Speed and Core Web Vitals', text: 'I measure the performance indicators set by Google (LCP, INP, CLS) on mobile and desktop, and find what slows the pages down and annoys your visitors.' },
+  { icon: '🗂️', title: 'Structure and internal links', text: 'I look at your URLs, how deep your pages are, how your topics are organised and how your pages link to each other. Then I look for ways to strengthen the pages that matter most.' },
+  { icon: '📝', title: 'Content and tags', text: 'I review titles, meta descriptions, headings and keywords, and check that each page fits what people are searching for. I also find duplicate content, and pages to merge or improve.' },
+  { icon: '🔍', title: 'Competitor analysis', text: 'I identify who you are really up against on Google for your keywords, compare your positions, and look at where they are ahead and where you can stand out.' },
+  { icon: '📊', title: 'Google Search Console', text: 'I go through the index coverage reports, crawl errors, the searches you already appear for and the pages that are losing ground. I compare this with your Analytics data if you have it.' },
+];
+
+const steps = [
+  { title: 'First conversation', text: 'A 30-minute call to understand your goals, your market, the competitors you know and the tools you already use (Analytics, Search Console). It lets me focus the audit on what really matters for your business.' },
+  { title: 'In-depth analysis', text: 'I crawl the whole site, read your key pages by hand, compare everything with your Search Console and Analytics data if available, and review your competitors on Google. This takes 7 to 14 working days, depending on the size of the site.' },
+  { title: 'Detailed report', text: 'You get a structured document with everything I found, sorted by category and by priority (critical / important / optimisation). Each point comes with an explanation and a recommendation you can act on.' },
+  { title: 'Results call', text: 'I present the results (1 hour), go through the key points and answer your questions. We decide on the first priorities together. The report comes in an editable format, so you can add your own notes.' },
+];
+
+const deliverables = [
+  { icon: '📄', title: 'A full SEO report', text: 'A structured document covering everything I analysed, with what I found, what it means and what I recommend.' },
+  { icon: '✅', title: 'A prioritised action plan', text: 'Actions ranked by urgency and impact: what to fix now, what to improve soon, and the opportunities for later.' },
+  { icon: '📞', title: 'A results call, included', text: 'I present the results, answer your questions and recommend where to start.' },
+];
+
+const related = [
+  { ...enLink('/services/strategie-seo/', 'SEO strategy & ongoing support'), desc: 'Apply the recommendations over time' },
+  { ...enLink('/services/seo-technique/', 'Technical SEO'), desc: 'If the audit reveals serious technical problems' },
+  { ...enLink('/services/seo-contenu/', 'Content & semantic SEO'), desc: 'Improve the content and tags of your pages' },
+];
+
+const faqItems = [
+  {
+    id: 'audit-time',
+    question: 'How long does an SEO audit take?',
+    answer:
+      'Allow 7 to 14 working days, depending on the size and complexity of your site.',
+  },
+  {
+    id: 'audit-access',
+    question: 'What do you need from me to start?',
+    answer:
+      'Read-only access to Google Search Console and Google Analytics (if you use them) makes the analysis noticeably better. If you don’t have them, or prefer not to share them, I can still do the audit from your public website alone.',
+  },
+  {
+    id: 'audit-diy',
+    question: 'Can I apply the recommendations myself?',
+    answer:
+      'Yes. The report is written so you can follow it with or without advanced technical skills. Each recommendation comes with an explanation, a priority level and the effect you can expect. Some need a developer, others you can do directly.',
+  },
+  {
+    id: 'audit-after',
+    question: 'What happens after the audit?',
+    answer:
+      'You have a concrete action plan. You can apply it yourself (with your team or a developer) or choose monthly SEO support for the longer term. Nothing commits you automatically to another service.',
+  },
+  {
+    id: 'audit-guarantee',
+    question: 'Does the audit come with guaranteed results?',
+    answer:
+      'No. The audit is a diagnosis: it shows where you stand and what can be improved. The results depend on how the recommendations are applied, on the competition in your sector and on Google’s algorithm. Any provider who guarantees precise positions is misleading you.',
+  },
+];
+
+const schema = servicePageSchema({
+  path,
+  title,
+  description,
+  serviceDescription:
+    'Full analysis of how a website performs in search: technical side, structure, content, keywords and competitors. Deliverable: a detailed report and a prioritised action plan.',
+});
+
+// Sample deliverable: same illustrative rows and scores as the French card.
+const auditPreviewCopy = {
+  docTitle: 'Deliverable — SEO / GEO roadmap &amp; diagnosis (sample structure)',
+  tabsAria: 'Preview of the tabs in the audit deliverable',
+  tabs: ['1. Prioritised action plan', '2. Diagnosis &amp; scores', '3. Entity graph (GEO)'] as [string, string, string],
+  columns: ['Priority', 'Work identified', 'Impact', 'Effort', 'Who'],
+  rows: [
+    {
+      level: 'p1' as const,
+      priority: 'P1 · Urgent',
+      title: 'Remove useless pages from the index &amp; fix the canonical tags',
+      detail: '14 duplicate URLs using up the crawl budget meant for the service pages',
+      impactLevel: 'high' as const,
+      impact: 'High',
+      effort: 'Low (2 h)',
+      owner: 'Consultant / Dev',
+    },
+    {
+      level: 'p1' as const,
+      priority: 'P1 · Urgent',
+      title: 'Rework the title tags, H1s and intent of 6 main pages',
+      detail: 'Matched directly to local and B2B commercial searches',
+      impactLevel: 'high' as const,
+      impact: 'High',
+      effort: 'Medium',
+      owner: 'Ujjwal SEO',
+    },
+    {
+      level: 'p2' as const,
+      priority: 'P2 · Important',
+      title: 'Install the JSON-LD graph (ProfessionalService, Service, FAQPage)',
+      detail: 'Linked by <code>@id</code>, with Wikidata references to make clear who and where you mean',
+      impactLevel: 'med' as const,
+      impact: 'Medium to high',
+      effort: 'Low',
+      owner: 'Ujjwal SEO',
+    },
+    {
+      level: 'p3' as const,
+      priority: 'P3 · Growth',
+      title: 'Create a group of articles that answer buyers’ questions',
+      detail: 'Internal links to the sales pages, with descriptive link text',
+      impactLevel: 'high' as const,
+      impact: 'High',
+      effort: 'Ongoing',
+      owner: 'Shared',
+    },
+  ],
+  caption:
+    'Each recommendation tells you <strong>what to change</strong>, <strong>on which exact URL</strong>, and <strong>why it matters</strong> for your revenue.',
+  cards: [
+    {
+      label: 'Crawling &amp; indexing',
+      tone: 'warn' as const,
+      status: 'Blocking issues',
+      percent: 64,
+      items: [
+        '✓ Valid XML sitemap and robots.txt',
+        '⚠ Orphan pages with no internal links pointing to them',
+        '✕ Chains of internal redirects (HTTP 200 meta refresh)',
+      ],
+    },
+    {
+      label: 'Content relevance',
+      tone: 'ok' as const,
+      status: 'Quick potential',
+      percent: 78,
+      items: [
+        '✓ Commercial intent clearly identified',
+        '⚠ 2 similar pages competing with each other',
+        '✓ Long-tail opportunities with little competition',
+      ],
+    },
+    {
+      label: 'AI readability &amp; entities (GEO)',
+      tone: 'accent' as const,
+      status: 'To be structured',
+      percent: 85,
+      items: [
+        '✓ Organisation linked to its founder (<code>@id</code>)',
+        '✓ Factual answers that AI assistants can quote',
+        '✓ <code>/llms.txt</code> file and clearly stated service areas',
+      ],
+    },
+  ],
+  code: `{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://your-business.com/#organization",
+  "name": "Your Business",
+  "founder": { "@id": "https://your-business.com/about/#person" },
+  "areaServed": [
+    { "@type": "City", "name": "Rennes", "sameAs": "https://www.wikidata.org/wiki/Q647" },
+    { "@type": "Country", "name": "France" }
+  ],
+  "hasOfferCatalog": { "@type": "OfferCatalog", "name": "B2B & Local Services" }
+}`,
+  explainTitle: 'Why this code matters',
+  explainText:
+    'This code describes your business, your services and your areas in a clear format, linked by identifiers (<code>@id</code> and Wikidata). It is useful for SEO. Google says it isn’t required for its AI answers.',
+};
+---
+
+<ServiceLayout title={title} description={description} canonicalPath={path} breadcrumbs={breadcrumbs} schema={schema}>
+  <Header />
+  <main id="main-content">
+
+    <!-- HERO -->
+    <PageHero
+      visual="audit"
+      visualLabel="Technical & content diagnosis"
+      eyebrow="Service"
+      title="SEO audit: a full diagnosis of your website"
+      description="Before you improve anything, you need to know why your website isn’t doing what you want. It’s like seeing the doctor before choosing the medicine. The audit shows exactly what is holding back your visibility, and where your best opportunities are."
+      primaryCTA={enLink('/contact/', 'Ask for an SEO audit')}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- WHO IT IS FOR -->
+    <section class="section section--surface" aria-labelledby="for-you-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Who it’s for</p>
+          <h2 id="for-you-heading">An SEO audit is for you if…</h2>
+        </div>
+        <ul class="check-list" role="list">
+          {forYou.map((item) => (
+            <li class="check-item">
+              <span class="check-item__marker" aria-hidden="true">→</span>
+              <div><strong>{item.lead}</strong> {item.text}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- WHAT THE AUDIT COVERS -->
+    <section class="section" aria-labelledby="scope-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Scope</p>
+          <h2 id="scope-heading">What the audit covers</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            The audit covers every side of SEO. I look at each point in detail, and for each one you get what I found and what I recommend.
+          </p>
+        </div>
+
+        <div class="audit-grid">
+          {scope.map((item) => (
+            <article class="audit-item">
+              <h3 class="audit-item__title">
+                <span class="audit-item__icon" aria-hidden="true">{item.icon}</span>
+                {item.title}
+              </h3>
+              <p class="audit-item__desc">{item.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <AuditPreviewCard copy={auditPreviewCopy} />
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section class="section section--warm" aria-labelledby="method-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Method</p>
+          <h2 id="method-heading">How the audit works</h2>
+        </div>
+
+        <ol class="method-steps" role="list">
+          {steps.map((step, i) => (
+            <li class="method-step">
+              <div class="method-step__number" aria-hidden="true">0{i + 1}</div>
+              <div class="method-step__body">
+                <h3 class="method-step__title">{step.title}</h3>
+                <p class="method-step__desc">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="section" aria-labelledby="deliverables-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Deliverables</p>
+          <h2 id="deliverables-heading">What you receive</h2>
+        </div>
+        <ul class="deliverables-list" role="list">
+          {deliverables.map((item) => (
+            <li class="deliverable-item">
+              <span class="deliverable-item__icon" aria-hidden="true">{item.icon}</span>
+              <div><strong>{item.title}</strong> {item.text}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- NEXT STEPS -->
+    <section class="section section--surface" aria-labelledby="next-heading">
+      <div class="container">
+        <div class="suite-grid">
+          <div>
+            <p class="eyebrow">And after the audit?</p>
+            <h2 id="next-heading">The audit is a starting point, not the end</h2>
+            <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-bottom: var(--space-6)">
+              The report shows you clearly where you stand. What counts next is what you do with it. If you have a developer and a writer in-house, you can apply the recommendations yourselves.
+            </p>
+            <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed)">
+              If you would like support over time, the audit is the natural starting point for monthly work. Nothing is automatic: you decide what comes next.
+            </p>
+          </div>
+          <div class="suite-links">
+            <p class="suite-links__label">Related services</p>
+            {related.map((link) => (
+              <a href={link.href} hreflang={link.hreflang} class="suite-link">
+                <span class="suite-link__title">{link.label}</span>
+                <span class="suite-link__desc">{link.desc}</span>
+                <span class="suite-link__arrow" aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqItems} heading="Frequently asked questions about SEO audits" />
+
+    <CTA
+      heading="Ready to find out what is holding back your visibility?"
+      body="We start with a 30-minute conversation about your situation and what the audit should cover. Free, with no commitment."
+      primaryCTA={enLink('/contact/', 'Ask for an SEO audit')}
+      secondaryCTA={enLink('/services/', 'See all services')}
+      variant="dark"
+    />
+
+  </main>
+  <Footer />
+</ServiceLayout>
+
+<style>
+/* ══ SERVICE HERO ══ */
+.service-hero {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-12);
+}
+
+.service-hero__content {
+  max-width: 44rem;
+}
+
+.service-hero__h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+}
+
+/* ══ SHARED PROSE HEADER ══ */
+.prose-header {
+  max-width: 40rem;
+  margin-bottom: var(--space-10);
+}
+
+.prose-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: var(--space-2);
+}
+
+/* ══ CHECK LIST ══ */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 48rem;
+}
+
+.check-item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-5);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+}
+
+.check-item__marker {
+  color: var(--color-accent);
+  font-weight: var(--weight-bold);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.check-item div {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+.check-item strong {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+/* ══ AUDIT GRID ══ */
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
+}
+
+.audit-item {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+  transition: border-color var(--transition-base);
+}
+
+.audit-item:hover {
+  border-color: var(--color-border);
+}
+
+.audit-item__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+}
+
+.audit-item__icon {
+  font-size: 1.1rem;
+}
+
+.audit-item__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* ══ METHOD STEPS ══ */
+.method-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 48rem;
+}
+
+.method-step {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+}
+
+.method-step__number {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-accent);
+  flex-shrink: 0;
+  width: 2.5rem;
+}
+
+.method-step__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+}
+
+.method-step__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* ══ DELIVERABLES ══ */
+.deliverables-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 44rem;
+}
+
+.deliverable-item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-5) var(--space-6);
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-surface);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.deliverable-item__icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.deliverable-item div {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+.deliverable-item strong {
+  color: var(--color-text);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+/* ══ SUITE / NEXT STEPS ══ */
+.suite-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .suite-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+}
+
+.suite-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.suite-links__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-subtle);
+  margin-bottom: var(--space-2);
+}
+
+.suite-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0 var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  align-items: center;
+}
+
+.suite-link:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+}
+
+.suite-link__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.suite-link__desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.suite-link__arrow {
+  color: var(--color-accent);
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-size: 1.1rem;
+}
+</style>

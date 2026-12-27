@@ -1,0 +1,282 @@
+---
+/**
+ * en/services/content-seo.astro — English content SEO page
+ * URL: /en/services/content-seo/   (French pair: /services/seo-contenu/)
+ * Localised from src/pages/services/seo-contenu.astro.
+ */
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SearchLandscapeServiceGraphic from '../../../components/SearchLandscapeServiceGraphic.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CTA from '../../../components/CTA.astro';
+import { buildTitle } from '../../../utils/seo';
+import { enLink } from '../../../i18n/links';
+import { servicePageSchema } from '../../../data/serviceSchema.en';
+
+const path = '/en/services/content-seo/';
+const title = buildTitle('Content SEO: Pages That Answer Real Searches');
+const description =
+  'Content SEO for your website: what your clients search for, well-organised pages, clear text and internal links. Pages that help people and Google can read.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Services', href: '/en/services/' },
+  { label: 'Content & semantic SEO', href: path },
+];
+
+const features = [
+  { title: 'Search intent & keyword research', text: 'A full map of what your audience searches for: to learn something, to find a particular site, or to buy.' },
+  { title: 'Page structure (headings)', text: 'Titles, subheadings and paragraphs in a logical order, so that people can read the page easily and robots can pick out the information.' },
+  { title: 'Improving the text itself', text: 'Richer vocabulary, concrete answers to the questions people ask, and no more empty phrases.' },
+  { title: 'Internal linking', text: 'Links between your blog articles and your sales pages, to guide your visitors and pass authority from one page to another.' },
+];
+
+const deliverables = [
+  { badge: 'Audit', title: 'A review of your existing content', text: 'How your current pages perform: pages competing with each other, thin content, pages worth refreshing.' },
+  { badge: 'Plan', title: 'A content calendar & briefs', text: 'A detailed sheet for each topic: target title, recommended H2/H3 structure, what the reader wants to know and which internal links to add.' },
+  { badge: 'Action', title: 'Direct work on your main pages', text: 'I rewrite or fine-tune the title tags, meta descriptions and text of your key pages.' },
+];
+
+const faqItems = [
+  {
+    id: 'content-intent',
+    question: 'What is search intent, and why does it matter so much?',
+    answer:
+      'Search intent is the real need behind a search: buying a service, comparing options, finding a local address or learning something. If your page doesn’t answer that need, Google and AI assistants have little reason to choose it.',
+  },
+  {
+    id: 'content-existing',
+    question: 'Do I always need new pages, or can we rewrite the existing ones?',
+    answer:
+      'Most of the time, improving what you already have brings the quickest results: adding what is missing, making the headings (H1, H2, H3) clearer, removing duplicate or outdated content and reorganising the internal links.',
+  },
+  {
+    id: 'content-ai',
+    question: 'Do you use AI to write content?',
+    answer:
+      'AI is a useful tool for exploring vocabulary and mapping the questions people often ask. But the published content must bring something human that can be checked: your real expertise, concrete examples and your own point of view. Content produced in bulk, with no expert review, harms your credibility and your rankings.',
+  },
+  {
+    id: 'content-links',
+    question: 'Why are internal links so important?',
+    answer:
+      'Internal links share authority between your pages and help search engines understand how your areas of expertise fit together. They turn isolated articles into a connected whole.',
+  },
+];
+
+const schema = servicePageSchema({
+  path,
+  title,
+  description,
+  serviceDescription:
+    'SEO content strategy, search intent analysis, content structure and on-page optimisation, to attract relevant visitors.',
+});
+---
+
+<ServiceLayout title={title} description={description} canonicalPath={path} breadcrumbs={breadcrumbs} schema={schema}>
+  <Header />
+
+  <main id="main-content">
+    <PageHero
+      visual="content"
+      visualLabel="Content structure"
+      eyebrow="Content & semantic expertise"
+      title="Content & semantic SEO"
+      description="Content isn’t text to fill up a page. It’s your expertise, well organised, so that it answers exactly what your clients are looking for and what search engines value."
+      primaryCTA={enLink('/contact/', 'Discuss your project')}
+      secondaryCTA={enLink('/approche/', 'See how I work')}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- PROBLEM & APPROACH -->
+    <section class="section section--surface" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="grid-2-asym">
+          <div>
+            <div class="prose-header">
+              <p class="eyebrow">What I see</p>
+              <h2 id="approach-heading">Publishing content is no longer enough</h2>
+            </div>
+            <p class="lead" style="margin-top: var(--space-4)">
+              Many websites publish articles without a plan. The keywords are too general, or the text could belong to anyone. The result: few visits, and nobody gets in touch.
+            </p>
+            <p>
+              I work on the <strong>meaning</strong> of your content, not just the words. I find the questions your buyers really ask, put the information in a clear order and link your pages by topic. It’s like a well-kept bookshop: each book is on the right shelf, and the next one is never far away.
+            </p>
+          </div>
+
+          <div class="service-visual-box">
+            <SearchLandscapeServiceGraphic serviceId="seo-contenu" />
+            <p class="service-visual-box__caption">Pages that are clear and linked to each other</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT IS INCLUDED -->
+    <section class="section" aria-labelledby="domains-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">What’s included</p>
+          <h2 id="domains-heading">How I improve your content</h2>
+        </div>
+
+        <div class="features-grid">
+          {features.map((item) => (
+            <div class="feature-card">
+              <h3 class="feature-card__title">{item.title}</h3>
+              <p class="feature-card__desc">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="section section--surface" aria-labelledby="deliverables-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">Deliverables</p>
+          <h2 id="deliverables-heading">What you actually receive</h2>
+        </div>
+
+        <div class="deliverables-list">
+          {deliverables.map((item) => (
+            <div class="deliverable-row">
+              <span class="deliverable-row__badge">{item.badge}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqItems} heading="Frequently asked questions about content SEO" />
+
+    <CTA
+      heading="Let your content bring you clients over the long term."
+      body="Let’s talk about your topics and build a content plan that attracts your future clients."
+      primaryCTA={enLink('/contact/', 'Discuss your project')}
+      secondaryCTA={enLink('/approche/', 'See the method')}
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+</ServiceLayout>
+
+<style>
+.grid-2-asym {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .grid-2-asym {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-visual-box {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.service-visual-box__caption {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-3);
+  margin-bottom: 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.feature-card__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-2);
+}
+
+.feature-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+.deliverables-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 48rem;
+  margin: var(--space-8) auto 0 auto;
+}
+
+.deliverable-row {
+  display: flex;
+  gap: var(--space-5);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5);
+  align-items: flex-start;
+}
+
+.deliverable-row__badge {
+  font-size: 0.72rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-atlantic);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.deliverable-row h3 {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-1);
+}
+
+.deliverable-row p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+</style>

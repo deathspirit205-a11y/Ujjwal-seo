@@ -31,7 +31,14 @@ export const ROUTES: RoutePair[] = [
   { fr: '/', en: '/en/' },
   { fr: '/contact/', en: '/en/contact/' },
   { fr: '/merci/', en: '/en/thank-you/', hreflang: false },
-  // EMMA: add new pairs here, e.g. { fr: '/services/', en: '/en/services/' },
+  { fr: '/services/', en: '/en/services/' },
+  { fr: '/services/audit-seo/', en: '/en/services/seo-audit/' },
+  { fr: '/services/seo-technique/', en: '/en/services/technical-seo/' },
+  { fr: '/services/seo-contenu/', en: '/en/services/content-seo/' },
+  { fr: '/services/seo-local/', en: '/en/services/local-seo/' },
+  { fr: '/services/strategie-seo/', en: '/en/services/seo-strategy/' },
+  { fr: '/services/geo/', en: '/en/services/geo/' },
+  // EMMA: add new pairs here, e.g. { fr: '/approche/', en: '/en/approach/' },
 ];
 
 // Built English routes, derived from the files in src/pages/en/

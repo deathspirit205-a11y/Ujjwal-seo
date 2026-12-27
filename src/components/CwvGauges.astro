@@ -4,7 +4,21 @@
  * Visual Core Web Vitals threshold gauges (official Google thresholds: LCP, INP, CLS).
  * Replaces walls of text about web performance with clear visual gauges.
  */
-const metrics = [
+export interface Metric {
+  acronym: string;
+  name: string;
+  target: string;
+  percent: number;
+  question: string;
+  fix: string;
+}
+
+export interface Props {
+  /** English text; every default is the French one */
+  copy?: { ariaLabel: string; badge: string; fixLabel: string; metrics: Metric[] };
+}
+
+const metricsFr: Metric[] = [
   {
     acronym: 'LCP',
     name: 'Largest Contentful Paint',
@@ -30,11 +44,20 @@ const metrics = [
     fix: 'Dimensions explicites sur chaque image/vidéo, réservation d\'espace pour les bannières et chargement maîtrisé des polices.',
   },
 ];
+
+const {
+  copy = {
+    ariaLabel: 'Seuils officiels Core Web Vitals de Google',
+    badge: 'Seuil Google « Bon »',
+    fixLabel: "Levier d'optimisation :",
+    metrics: metricsFr,
+  },
+} = Astro.props;
 ---
 
-<div class="cwv-gauges reveal" aria-label="Seuils officiels Core Web Vitals de Google">
+<div class="cwv-gauges reveal" aria-label={copy.ariaLabel}>
   <div class="cwv-gauges__grid">
-    {metrics.map((m, i) => (
+    {copy.metrics.map((m, i) => (
       <article class={`cwv-card reveal reveal-delay-${i}`}>
         <div class="cwv-card__top">
           <div class="cwv-ring" style={`--pct: ${m.percent}%`} aria-hidden="true">
@@ -44,13 +67,13 @@ const metrics = [
             </div>
           </div>
           <div>
-            <span class="cwv-card__badge">Seuil Google « Bon »</span>
+            <span class="cwv-card__badge">{copy.badge}</span>
             <h3 class="cwv-card__title">{m.name}</h3>
             <p class="cwv-card__question">{m.question}</p>
           </div>
         </div>
         <div class="cwv-card__fix">
-          <strong>Levier d'optimisation :</strong> {m.fix}
+          <strong set:html={copy.fixLabel} /> {m.fix}
         </div>
       </article>
     ))}

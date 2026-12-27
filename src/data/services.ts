@@ -98,7 +98,7 @@ export const services: Service[] = [
       faqs: [
         {
           question: 'En combien de temps un audit SEO complet est-il livré ?',
-          answer: 'Il faut compter entre 7 et 14 jours ouvrés à partir de l\'accès à votre Google Search Console, suivis d\'une séance de restitution détaillée.',
+          answer: 'Comptez 7 à 14 jours ouvrés, suivis d\'une séance de restitution détaillée. Un accès à votre Google Search Console aide, mais il n\'est pas obligatoire.',
         },
         {
           question: 'Pouvez-vous appliquer vous-même les correctifs après l\'audit ?',
@@ -370,7 +370,7 @@ export const services: Service[] = [
       faqs: [
         {
           question: 'Imposez-vous un engagement de 12 ou 24 mois ?',
-          answer: 'Non. Bien que le SEO demande légitimement 3 à 6 mois pour produire son plein effet, je privilégie des cycles trimestriels clairs : la confiance se renouvelle par la qualité du travail accompli, pas par un contrat verrouillé.',
+          answer: 'Non. Le SEO demande en général 3 à 6 mois pour montrer ses premiers effets, mais je privilégie des cycles trimestriels clairs : la confiance se renouvelle par la qualité du travail accompli, pas par un contrat verrouillé.',
         },
         {
           question: 'Quelle différence avec l\'accompagnement d\'une agence SEO ?',

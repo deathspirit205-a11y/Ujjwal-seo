@@ -7,8 +7,9 @@
 export interface Props {
   heading?: string;
   body?: string;
-  primaryCTA?: { label: string; href: string };
-  secondaryCTA?: { label: string; href: string };
+  /** hreflang: set it when the link goes to a page in another language */
+  primaryCTA?: { label: string; href: string; hreflang?: string };
+  secondaryCTA?: { label: string; href: string; hreflang?: string };
   /** 'cream' (default), 'green', 'dark', 'navy' */
   variant?: 'cream' | 'green' | 'dark' | 'navy';
   bgImage?: string;
@@ -47,11 +48,11 @@ const isDarkTheme = variant === 'dark' || variant === 'navy' || Boolean(bgImage)
         {body && <p class="cta-block__body">{body}</p>}
       </div>
       <div class="cta-block__actions">
-        <a href={primaryCTA.href} class:list={['btn', 'btn--lg', isDarkTheme ? 'btn--cta-dark-primary' : 'btn--primary']}>
+        <a href={primaryCTA.href} hreflang={primaryCTA.hreflang} class:list={['btn', 'btn--lg', isDarkTheme ? 'btn--cta-dark-primary' : 'btn--primary']}>
           {primaryCTA.label}
         </a>
         {secondaryCTA && (
-          <a href={secondaryCTA.href} class:list={['btn', 'btn--lg', isDarkTheme ? 'btn--secondary cta-btn-secondary--light' : 'btn--secondary']}>
+          <a href={secondaryCTA.href} hreflang={secondaryCTA.hreflang} class:list={['btn', 'btn--lg', isDarkTheme ? 'btn--secondary cta-btn-secondary--light' : 'btn--secondary']}>
             {secondaryCTA.label}
           </a>
         )}

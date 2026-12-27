@@ -6,140 +6,126 @@
  * 2. Technical & Semantic diagnostic scorecard
  * 3. Entity & GEO readiness check
  * Purely illustrative structure of the deliverable — never claims fake client traffic numbers.
+ *
+ * Text comes from `copy` (default French). Strings are HTML: write & as &amp;.
  */
----
+export interface AuditPreviewCopy {
+  docTitle: string;
+  tabsAria: string;
+  tabs: [string, string, string];
+  columns: string[];
+  rows: Array<{
+    level: 'p1' | 'p2' | 'p3';
+    priority: string;
+    title: string;
+    detail: string;
+    impactLevel: 'high' | 'med';
+    impact: string;
+    effort: string;
+    owner: string;
+  }>;
+  caption: string;
+  cards: Array<{
+    label: string;
+    tone: 'warn' | 'ok' | 'accent';
+    status: string;
+    percent: number;
+    items: string[];
+  }>;
+  code: string;
+  explainTitle: string;
+  explainText: string;
+}
 
-<div class="audit-preview reveal" data-audit-preview>
-  <div class="audit-preview__topbar">
-    <div class="audit-preview__dots" aria-hidden="true">
-      <span></span><span></span><span></span>
-    </div>
-    <div class="audit-preview__doc-title">
-      Livrable — Feuille de route &amp; Diagnostic SEO / GEO (Exemple de structure)
-    </div>
-    <div class="audit-preview__tabs" role="tablist" aria-label="Aperçu des onglets du livrable d'audit">
-      <button type="button" role="tab" aria-selected="true" class="audit-preview__tab is-active" data-ap-tab="roadmap">
-        1. Plan d'action priorisé
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="audit-preview__tab" data-ap-tab="diagnostic" tabindex="-1">
-        2. Diagnostic &amp; Scores
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="audit-preview__tab" data-ap-tab="schema" tabindex="-1">
-        3. Graphe d'entités (GEO)
-      </button>
-    </div>
-  </div>
+export interface Props {
+  copy?: AuditPreviewCopy;
+}
 
-  <!-- Panel 1: Action Roadmap -->
-  <div class="audit-preview__panel is-active" data-ap-panel="roadmap" role="tabpanel">
-    <div class="audit-table-wrap">
-      <table class="audit-table">
-        <thead>
-          <tr>
-            <th>Priorité</th>
-            <th>Chantier identifié</th>
-            <th>Impact</th>
-            <th>Effort</th>
-            <th>Responsable</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="p-badge p-badge--p1">P1 · Urgent</span></td>
-            <td>
-              <strong>Désindexation des pages parasites &amp; correction des canoniques</strong>
-              <span>14 URL dupliquées diluant le budget de crawl sur les pages services</span>
-            </td>
-            <td><span class="impact-bar impact-bar--high">Élevé</span></td>
-            <td>Faible (2 h)</td>
-            <td>Consultant / Dev</td>
-          </tr>
-          <tr>
-            <td><span class="p-badge p-badge--p1">P1 · Urgent</span></td>
-            <td>
-              <strong>Refonte des balises Title, H1 et de l'intention sur 6 pages piliers</strong>
-              <span>Alignement direct sur les requêtes commerciales locales et B2B</span>
-            </td>
-            <td><span class="impact-bar impact-bar--high">Élevé</span></td>
-            <td>Moyen</td>
-            <td>Ujjwal SEO</td>
-          </tr>
-          <tr>
-            <td><span class="p-badge p-badge--p2">P2 · Important</span></td>
-            <td>
-              <strong>Déploiement du graphe JSON-LD (ProfessionalService, Service, FAQPage)</strong>
-              <span>Liaison par <code>@id</code> et désambiguïsation Wikidata pour les moteurs IA</span>
-            </td>
-            <td><span class="impact-bar impact-bar--med">Moyen à élevé</span></td>
-            <td>Faible</td>
-            <td>Ujjwal SEO</td>
-          </tr>
-          <tr>
-            <td><span class="p-badge p-badge--p3">P3 · Croissance</span></td>
-            <td>
-              <strong>Création d'un silo éditorial répondant aux questions d'achat</strong>
-              <span>Maillage interne vers les pages transactionnelles avec ancres descriptives</span>
-            </td>
-            <td><span class="impact-bar impact-bar--high">Élevé</span></td>
-            <td>Continu</td>
-            <td>Conjoint</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="audit-preview__caption">
-      Chaque recommandation indique <strong>quoi modifier</strong>, <strong>sur quelle URL exacte</strong>, et <strong>pourquoi cela compte</strong> pour votre chiffre d'affaires.
-    </p>
-  </div>
-
-  <!-- Panel 2: Diagnostic Scorecard -->
-  <div class="audit-preview__panel" data-ap-panel="diagnostic" role="tabpanel" hidden>
-    <div class="diag-grid">
-      <div class="diag-card">
-        <div class="diag-card__head">
-          <span class="diag-card__label">Exploration &amp; Indexation</span>
-          <span class="diag-card__status diag-card__status--warn">Points bloquants</span>
-        </div>
-        <div class="diag-meter"><span style="width: 64%" class="diag-meter__fill diag-meter__fill--warn"></span></div>
-        <ul class="diag-list">
-          <li>✓ Sitemap XML et robots.txt valides</li>
-          <li>⚠ Pages orphelines sans liens internes entrants</li>
-          <li>✕ Redirections internes en chaîne (HTTP 200 meta-refresh)</li>
-        </ul>
-      </div>
-
-      <div class="diag-card">
-        <div class="diag-card__head">
-          <span class="diag-card__label">Pertinence sémantique</span>
-          <span class="diag-card__status diag-card__status--ok">Potentiel rapide</span>
-        </div>
-        <div class="diag-meter"><span style="width: 78%" class="diag-meter__fill diag-meter__fill--ok"></span></div>
-        <ul class="diag-list">
-          <li>✓ Intention commerciale bien identifiée</li>
-          <li>⚠ Cannibalisation entre 2 pages proches</li>
-          <li>✓ Opportunités de longue traîne à faible concurrence</li>
-        </ul>
-      </div>
-
-      <div class="diag-card">
-        <div class="diag-card__head">
-          <span class="diag-card__label">Lisibilité IA &amp; Entités (GEO)</span>
-          <span class="diag-card__status diag-card__status--accent">À structurer</span>
-        </div>
-        <div class="diag-meter"><span style="width: 85%" class="diag-meter__fill diag-meter__fill--accent"></span></div>
-        <ul class="diag-list">
-          <li>✓ Entité Organisation reliée au fondateur (<code>@id</code>)</li>
-          <li>✓ Réponses factuelles extractibles par les LLM</li>
-          <li>✓ Fichier <code>/llms.txt</code> et zones d'intervention explicites</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- Panel 3: JSON-LD Entity Graph -->
-  <div class="audit-preview__panel" data-ap-panel="schema" role="tabpanel" hidden>
-    <div class="schema-preview">
-      <pre class="schema-code"><code>{`{
+const copyFr: AuditPreviewCopy = {
+  docTitle: "Livrable — Feuille de route &amp; Diagnostic SEO / GEO (Exemple de structure)",
+  tabsAria: "Aperçu des onglets du livrable d'audit",
+  tabs: ["1. Plan d'action priorisé", "2. Diagnostic &amp; Scores", "3. Graphe d'entités (GEO)"],
+  columns: ['Priorité', 'Chantier identifié', 'Impact', 'Effort', 'Responsable'],
+  rows: [
+    {
+      level: 'p1',
+      priority: 'P1 · Urgent',
+      title: 'Désindexation des pages parasites &amp; correction des canoniques',
+      detail: '14 URL dupliquées diluant le budget de crawl sur les pages services',
+      impactLevel: 'high',
+      impact: 'Élevé',
+      effort: 'Faible (2 h)',
+      owner: 'Consultant / Dev',
+    },
+    {
+      level: 'p1',
+      priority: 'P1 · Urgent',
+      title: "Refonte des balises Title, H1 et de l'intention sur 6 pages piliers",
+      detail: 'Alignement direct sur les requêtes commerciales locales et B2B',
+      impactLevel: 'high',
+      impact: 'Élevé',
+      effort: 'Moyen',
+      owner: 'Ujjwal SEO',
+    },
+    {
+      level: 'p2',
+      priority: 'P2 · Important',
+      title: 'Déploiement du graphe JSON-LD (ProfessionalService, Service, FAQPage)',
+      detail: 'Liaison par <code>@id</code> et désambiguïsation Wikidata pour les moteurs IA',
+      impactLevel: 'med',
+      impact: 'Moyen à élevé',
+      effort: 'Faible',
+      owner: 'Ujjwal SEO',
+    },
+    {
+      level: 'p3',
+      priority: 'P3 · Croissance',
+      title: "Création d'un silo éditorial répondant aux questions d'achat",
+      detail: 'Maillage interne vers les pages transactionnelles avec ancres descriptives',
+      impactLevel: 'high',
+      impact: 'Élevé',
+      effort: 'Continu',
+      owner: 'Conjoint',
+    },
+  ],
+  caption:
+    "Chaque recommandation indique <strong>quoi modifier</strong>, <strong>sur quelle URL exacte</strong>, et <strong>pourquoi cela compte</strong> pour votre chiffre d'affaires.",
+  cards: [
+    {
+      label: 'Exploration &amp; Indexation',
+      tone: 'warn',
+      status: 'Points bloquants',
+      percent: 64,
+      items: [
+        '✓ Sitemap XML et robots.txt valides',
+        '⚠ Pages orphelines sans liens internes entrants',
+        '✕ Redirections internes en chaîne (HTTP 200 meta-refresh)',
+      ],
+    },
+    {
+      label: 'Pertinence sémantique',
+      tone: 'ok',
+      status: 'Potentiel rapide',
+      percent: 78,
+      items: [
+        '✓ Intention commerciale bien identifiée',
+        '⚠ Cannibalisation entre 2 pages proches',
+        '✓ Opportunités de longue traîne à faible concurrence',
+      ],
+    },
+    {
+      label: 'Lisibilité IA &amp; Entités (GEO)',
+      tone: 'accent',
+      status: 'À structurer',
+      percent: 85,
+      items: [
+        '✓ Entité Organisation reliée au fondateur (<code>@id</code>)',
+        '✓ Réponses factuelles extractibles par les LLM',
+        "✓ Fichier <code>/llms.txt</code> et zones d'intervention explicites",
+      ],
+    },
+  ],
+  code: `{
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": "https://votre-entreprise.fr/#organization",
@@ -150,12 +136,90 @@
     { "@type": "AdministrativeArea", "name": "Bretagne" }
   ],
   "hasOfferCatalog": { "@type": "OfferCatalog", "name": "Services B2B & Local" }
-}`}</code></pre>
+}`,
+  explainTitle: 'Pourquoi ce code est décisif',
+  explainText:
+    "Les moteurs classiques et les IA génératives (Google AI Overviews, Perplexity, ChatGPT) ne devinent pas vos spécialités : ils lisent votre graphe d'entités. Relier votre organisation, vos services et vos zones par des identifiants uniques (<code>@id</code> et Wikidata) lève toute ambiguïté.",
+};
+
+const { copy = copyFr } = Astro.props;
+const tabIds = ['roadmap', 'diagnostic', 'schema'];
+---
+
+<div class="audit-preview reveal" data-audit-preview>
+  <div class="audit-preview__topbar">
+    <div class="audit-preview__dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="audit-preview__doc-title" set:html={copy.docTitle} />
+    <div class="audit-preview__tabs" role="tablist" aria-label={copy.tabsAria}>
+      {copy.tabs.map((label, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          class:list={['audit-preview__tab', { 'is-active': i === 0 }]}
+          data-ap-tab={tabIds[i]}
+          tabindex={i === 0 ? undefined : '-1'}
+          set:html={label}
+        />
+      ))}
+    </div>
+  </div>
+
+  <!-- Panel 1: Action Roadmap -->
+  <div class="audit-preview__panel is-active" data-ap-panel="roadmap" role="tabpanel">
+    <div class="audit-table-wrap">
+      <table class="audit-table">
+        <thead>
+          <tr>
+            {copy.columns.map((c) => <th>{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {copy.rows.map((r) => (
+            <tr>
+              <td><span class={`p-badge p-badge--${r.level}`}>{r.priority}</span></td>
+              <td>
+                <strong set:html={r.title} />
+                <span set:html={r.detail} />
+              </td>
+              <td><span class={`impact-bar impact-bar--${r.impactLevel}`}>{r.impact}</span></td>
+              <td>{r.effort}</td>
+              <td>{r.owner}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="audit-preview__caption" set:html={copy.caption} />
+  </div>
+
+  <!-- Panel 2: Diagnostic Scorecard -->
+  <div class="audit-preview__panel" data-ap-panel="diagnostic" role="tabpanel" hidden>
+    <div class="diag-grid">
+      {copy.cards.map((c) => (
+        <div class="diag-card">
+          <div class="diag-card__head">
+            <span class="diag-card__label" set:html={c.label} />
+            <span class={`diag-card__status diag-card__status--${c.tone}`}>{c.status}</span>
+          </div>
+          <div class="diag-meter"><span style={`width: ${c.percent}%`} class={`diag-meter__fill diag-meter__fill--${c.tone}`}></span></div>
+          <ul class="diag-list">
+            {c.items.map((item) => <li set:html={item} />)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Panel 3: JSON-LD Entity Graph -->
+  <div class="audit-preview__panel" data-ap-panel="schema" role="tabpanel" hidden>
+    <div class="schema-preview">
+      <pre class="schema-code"><code>{copy.code}</code></pre>
       <div class="schema-explain">
-        <h4>Pourquoi ce code est décisif</h4>
-        <p>
-          Les moteurs classiques et les IA génératives (Google AI Overviews, Perplexity, ChatGPT) ne devinent pas vos spécialités : ils lisent votre graphe d'entités. Relier votre organisation, vos services et vos zones par des identifiants uniques (<code>@id</code> et Wikidata) lève toute ambiguïté.
-        </p>
+        <h4>{copy.explainTitle}</h4>
+        <p set:html={copy.explainText} />
       </div>
     </div>
   </div>

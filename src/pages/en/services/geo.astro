@@ -1,0 +1,391 @@
+---
+/**
+ * en/services/geo.astro — English GEO (Generative Engine Optimization) page
+ * URL: /en/services/geo/   (French pair: /services/geo/)
+ * Localised from src/pages/services/geo.astro. No citation is ever guaranteed.
+ * Owner decisions 20 and 28: no AI product names, except Google's AI Overviews.
+ */
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SearchLandscapeServiceGraphic from '../../../components/SearchLandscapeServiceGraphic.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CTA from '../../../components/CTA.astro';
+import { buildTitle } from '../../../utils/seo';
+import { enLink } from '../../../i18n/links';
+import { servicePageSchema } from '../../../data/serviceSchema.en';
+
+const path = '/en/services/geo/';
+const title = buildTitle('GEO Consultant: Visibility in AI Assistants');
+const description =
+  'GEO for small and medium-sized businesses: a review, clearer pages and follow-up, to help AI assistants find and understand your business. No false promises.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Services', href: '/en/services/' },
+  { label: 'GEO (AI search)', href: path },
+];
+
+const seoVsGeo = enLink('/blog/seo-vs-geo/', 'SEO vs GEO: what is the difference?');
+const geoGuide = enLink('/blog/guide-geo-petite-entreprise/', 'my GEO guide for small businesses');
+
+const actions = [
+  { title: '1. Say clearly who you are', text: 'What you do, for whom, in which towns or areas, and what you do better than others. It’s the sign above your shop: if people can’t read it, they walk past. I check that everything is written on your website, and that no page contradicts another.' },
+  { title: '2. Prepare your structured data', text: 'This is a small piece of invisible code that describes your business to search engines: name, address, services. Google says it isn’t required for its AI answers. It is still useful for SEO, so I prepare it properly, based on what is written on your pages.' },
+  { title: '3. Answer your clients’ real questions', text: 'How long does the work take? What happens at the first appointment? You answer these questions all week, but your website often says nothing about them. I show you which answers to add, with your own examples and your real figures.' },
+  { title: '4. Link your pages to each other', text: 'An article about water leaks should lead to your repairs page. These links help your visitors find what comes next, and help search engines discover your pages.' },
+];
+
+const deliverables = [
+  { title: 'A review of your visibility in AI assistants', text: 'What AI assistants say about your business and your trade today: what is right, what is wrong and what is missing.' },
+  { title: 'Your structured data, installed on your website', text: 'Code written for your website. It describes your business and its founders, your services and the areas you serve.' },
+  { title: 'A plan to improve your pages', text: 'Your most important pages and, for each one, what to make clearer, add or reorganise.' },
+  { title: 'Follow-up on what changes', text: 'Regular updates on how Google’s AI Overviews evolve, and adjustments when they are useful.' },
+];
+
+const faqItems = [
+  {
+    id: 'geo-definition',
+    question: 'What exactly is GEO?',
+    answer:
+      'GEO (Generative Engine Optimization) means making your website and the information about your business easy for AI assistants to find, understand and cite. It also covers AI Overviews, the summaries written by AI that Google shows in its results.',
+  },
+  {
+    id: 'geo-vs-seo',
+    question: 'Does GEO replace SEO?',
+    answer:
+      'No. For Google, optimising a site for its AI answers is still SEO: a page must first be indexed and able to appear in its results with a snippet. Other assistants have their own robots and their own rules, but a site that is blocked or confusing causes them the same problem. If the basics are missing, we start with them.',
+  },
+  {
+    id: 'geo-guarantee',
+    question: 'Can you guarantee that AI assistants will cite my business?',
+    answer:
+      'No, and be wary of anyone who promises it. The answers change with the question, the moment and the person. What I can do is find what is getting in the way, and make your information clear and accurate. The final choice is up to the tool.',
+  },
+  {
+    id: 'geo-files',
+    question: 'Do I need special code or an llms.txt file?',
+    answer:
+      'Not for Google: its guide says there is no special code to add and no particular file to create for its AI answers. Structured data is still useful for SEO, so I prepare it anyway. The llms.txt file is a text file that sums up a website for AI tools. Other services may read it, but it comes after everything else.',
+  },
+];
+
+const schema = servicePageSchema({
+  path,
+  title,
+  description,
+  serviceDescription:
+    'Support to help AI assistants and Google’s AI answers find and understand your business: review, structured data, page improvement plan and follow-up. Citations are not guaranteed.',
+});
+---
+
+<ServiceLayout title={title} description={description} canonicalPath={path} breadcrumbs={breadcrumbs} schema={schema}>
+  <Header />
+
+  <main id="main-content">
+    <PageHero
+      visual="ai"
+      visualLabel="An answer written by AI, with its sources"
+      eyebrow="Visibility in AI answers"
+      title="GEO: helping AI assistants find and understand your business"
+      description="GEO (Generative Engine Optimization) means making your website easy for AI assistants to find, understand and cite. I start with the basics of SEO. There is no magic formula. Nobody can guarantee that you will be cited, and I won’t promise it."
+      primaryCTA={enLink('/contact/', 'Discuss your project')}
+      secondaryCTA={enLink('/approche/', 'See how I work')}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- CLASSIC SEARCH VS AI ANSWER -->
+    <section class="section section--surface" aria-labelledby="mechanics-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">What changes</p>
+          <h2 id="mechanics-heading">From a list of links to a written answer</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            Your clients search differently, but a good part of the work on your website stays the same. I explain it all in my article <a href={seoVsGeo.href} hreflang={seoVsGeo.hreflang}>{seoVsGeo.label}</a>
+          </p>
+        </div>
+
+        <div class="mechanics-grid">
+          <div class="mechanic-card">
+            <div class="mechanic-card__tag">Classic search (SEO)</div>
+            <h3 class="mechanic-card__title">A few words &rarr; Google &rarr; A list of links</h3>
+            <p class="mechanic-card__text">
+              Your client types “plumber leaking sink”. Google ranks the pages it knows and shows a list of links, sometimes with a map. The client clicks and compares the websites. Your goal: rank well and make people want to click.
+            </p>
+            <div class="mechanic-card__flow">
+              <span>Indexed pages</span> &bull; <span>Clear text</span> &bull; <span>Fast website</span> &bull; <span>Links to your site</span>
+            </div>
+          </div>
+
+          <div class="mechanic-card mechanic-card--ai">
+            <div class="mechanic-card__tag mechanic-card__tag--ai">Answer written by AI (GEO)</div>
+            <h3 class="mechanic-card__title">A full question &rarr; An AI assistant &rarr; An answer</h3>
+            <p class="mechanic-card__text">
+              Your client asks: “There’s a leak under my sink. Who should I call, and what do I do in the meantime?” The assistant looks for information, writes an answer and sometimes cites a few websites. Your goal: be one of them, with accurate information.
+            </p>
+            <div class="mechanic-card__flow">
+              <span>The same basics</span> &bull; <span>Precise answers</span> &bull; <span>Up-to-date information</span> &bull; <span>Same address everywhere</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW I WORK -->
+    <section class="section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="pillars-layout">
+          <div class="pillars-content">
+            <div class="prose-header">
+              <p class="eyebrow">My work</p>
+              <h2 id="pillars-heading">How I work on your visibility in AI answers</h2>
+              <p class="lead" style="margin-top: var(--space-3)">
+                There is no secret recipe. Google is clear in <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">its guide to AI in Search</a>: for its AI answers, it is still SEO. So I start with the basics, then work on four points. If you would rather do it yourself, everything is in <a href={geoGuide.href} hreflang={geoGuide.hreflang}>{geoGuide.label}</a>.
+              </p>
+            </div>
+
+            <div class="geo-actions-list">
+              {actions.map((item) => (
+                <div class="geo-action">
+                  <h3 class="geo-action__title">{item.title}</h3>
+                  <p class="geo-action__desc">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="pillars-visual">
+            <div class="pillars-visual__card">
+              <div class="pillars-visual__graphic">
+                <SearchLandscapeServiceGraphic serviceId="geo" />
+              </div>
+              <div class="pillars-visual__legend">
+                <h3>Your business at the centre</h3>
+                <p>Around it, your services, your articles and your practical information, all linked together.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="section section--surface" aria-labelledby="deliverables-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">What you receive</p>
+          <h2 id="deliverables-heading">What the GEO service includes</h2>
+        </div>
+
+        <div class="deliverables-grid">
+          {deliverables.map((item) => (
+            <div class="deliverable-item">
+              <span class="deliverable-item__check">&check;</span>
+              <div>
+                <h3 class="deliverable-item__title">{item.title}</h3>
+                <p class="deliverable-item__desc">{item.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqItems} heading="Frequently asked questions about GEO" />
+
+    <CTA
+      heading="Let’s see where your business stands."
+      body="Let’s take 30 minutes to look at your current visibility together, and at what would be useful to improve first."
+      primaryCTA={enLink('/contact/', 'Discuss your project')}
+      secondaryCTA={enLink('/approche/', 'See how I work')}
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+</ServiceLayout>
+
+<style>
+/* ══ MECHANICS GRID ══ */
+.mechanics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 860px) {
+  .mechanics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mechanic-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+}
+
+.mechanic-card--ai {
+  border-top: 3px solid #6366F1;
+}
+
+.mechanic-card__tag {
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-atlantic);
+  margin-bottom: var(--space-3);
+}
+
+.mechanic-card__tag--ai {
+  color: #4F46E5;
+}
+
+.mechanic-card__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-snug);
+}
+
+.mechanic-card__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-6);
+}
+
+.mechanic-card__flow {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* ══ PILLARS LAYOUT ══ */
+.pillars-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pillars-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.geo-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.geo-action__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-1);
+}
+
+.geo-action__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+.pillars-visual__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pillars-visual__graphic {
+  background: #FFFFFF;
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-light);
+}
+
+.pillars-visual__legend h3 {
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-1);
+}
+
+.pillars-visual__legend p {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+
+/* ══ DELIVERABLES GRID ══ */
+.deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 768px) {
+  .deliverables-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.deliverable-item {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.deliverable-item__check {
+  color: var(--color-atlantic);
+  font-weight: bold;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.deliverable-item__title {
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-1);
+}
+
+.deliverable-item__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+</style>

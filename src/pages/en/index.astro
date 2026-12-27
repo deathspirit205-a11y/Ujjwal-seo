@@ -26,6 +26,7 @@ import FAQ from '../../components/FAQ.astro';
 import CTA from '../../components/CTA.astro';
 import { buildTitle, SITE_URL } from '../../utils/seo';
 import { localizeHref } from '../../i18n/routes';
+import { servicesEn } from '../../data/services.en';
 
 const L = (frPath: string) => localizeHref(frPath, 'en');
 /** Adds "(in French)" to an anchor when the link still goes to a French page. */
@@ -84,53 +85,6 @@ const differentiators = [
   },
 ];
 
-// English text for the six service cards (same order, links and facts as src/data/services.ts).
-// English service pages arrive in week 2: until then the cards link to the French pages.
-const servicesEn = [
-  {
-    slug: '/services/audit-seo/',
-    title: 'Full SEO audit',
-    category: 'Diagnosis & strategy',
-    description: 'I go through your website: indexing, structure, content, and what your competitors are doing.',
-    businessBenefit: 'Know what is holding back your visibility, and spend your budget first where it counts.',
-  },
-  {
-    slug: '/services/seo-technique/',
-    title: 'Technical SEO',
-    category: 'SEO fundamentals',
-    description: 'The foundations of your website, like those of a house: crawling and indexing by Google, speed (Core Web Vitals) and Schema.org structured data.',
-    businessBenefit: 'Google and AI crawlers can explore, understand and load your pages with nothing in the way.',
-  },
-  {
-    slug: '/services/seo-contenu/',
-    title: 'Content & semantic SEO',
-    category: 'SEO fundamentals',
-    description: 'What your clients search for, the outline of your pages, clear text and links between your pages (internal linking).',
-    businessBenefit: 'Attract people who are looking for exactly what you offer, and win them over with useful pages.',
-  },
-  {
-    slug: '/services/seo-local/',
-    title: 'Local SEO',
-    category: 'Local presence',
-    description: 'Your visibility on Google Maps (the “local pack”), your Google Business Profile and pages for the area you serve.',
-    businessBenefit: 'Be visible when someone near you searches for your service.',
-  },
-  {
-    slug: '/services/strategie-seo/',
-    title: 'SEO strategy & ongoing support',
-    category: 'Diagnosis & strategy',
-    description: 'A follow-up every month, a roadmap every quarter and regular work, so your visits from Google keep growing over time.',
-    businessBenefit: 'An SEO consultant at your side who turns the plan into concrete actions every month. You know what has been done each month.',
-  },
-  {
-    slug: '/services/geo/',
-    title: 'GEO — visibility in AI-assisted search',
-    category: 'GEO & AI assistants',
-    description: 'I make your content and the information about your business clear for AI assistants, so they can understand you and cite you.',
-    businessBenefit: 'Help future clients find you when they put their questions to an AI assistant, with accurate information about your business.',
-  },
-];
-
 // English version of faqGeneral (src/data/faq.ts), same answers and figures.
 const faqEn = [
   {
@@ -176,7 +130,7 @@ const faqEn = [
 // on the French home page under the same @id. Here the ProfessionalService node
 // repeats only the facts that are identical in both languages (name, url, address,
 // founder, hasMap, sameAs), so no conflicting values are published under one @id.
-// areaServed is identical to the French home page (owner: worldwide, 2026-11-29).
+// No areaServed here: English pages name only "Rennes, France" (owner, 2026-12-27).
 const professionalServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -195,21 +149,6 @@ const professionalServiceSchema = {
     'https://maps.app.goo.gl/YmAa7rHR44WfHFu86',
     'https://www.instagram.com/seo_ujjwalfr/',
     'https://www.facebook.com/profile.php?id=61589067783854',
-  ],
-  // Same areaServed as the French home page (same @id, so no contradiction).
-  areaServed: [
-    { '@type': 'Country', name: 'France' },
-    { '@type': 'AdministrativeArea', name: 'Bretagne' },
-    { '@type': 'AdministrativeArea', name: 'Pays de la Loire' },
-    { '@type': 'AdministrativeArea', name: 'Ille-et-Vilaine' },
-    { '@type': 'City', name: 'Rennes' },
-    { '@type': 'City', name: 'Vitré' },
-    { '@type': 'City', name: 'Laval' },
-    { '@type': 'City', name: 'Fougères' },
-    { '@type': 'City', name: 'Janzé' },
-    { '@type': 'City', name: 'Châteaubriant' },
-    { '@type': 'City', name: 'Redon' },
-    { '@type': 'Place', name: 'Worldwide' },
   ],
 };
 
@@ -370,9 +309,10 @@ const webPageSchema = {
         <div class="grid-auto">
           {servicesEn.map((service, i) => (
             <ServiceCard
+              id={service.id}
               title={service.title}
               slug={L(service.slug)}
-              description={service.description}
+              description={service.shortDescription}
               category={service.category}
               businessBenefit={service.businessBenefit}
               benefitLabel="Business benefit:"

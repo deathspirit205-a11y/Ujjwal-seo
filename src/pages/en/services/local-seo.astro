@@ -1,0 +1,440 @@
+---
+/**
+ * en/services/local-seo.astro — English local SEO page
+ * URL: /en/services/local-seo/   (French pair: /services/seo-local/)
+ * Localised from src/pages/services/seo-local.astro.
+ * Owner decisions 3, 13 and 22: "Rennes, France" only, no regional names and no
+ * links to the city or region pages.
+ */
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CTA from '../../../components/CTA.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { buildTitle } from '../../../utils/seo';
+import { enLink } from '../../../i18n/links';
+import { servicePageSchema } from '../../../data/serviceSchema.en';
+
+const path = '/en/services/local-seo/';
+const title = buildTitle('Local SEO: Be Visible on Google Maps & Nearby');
+const description =
+  'Local SEO to help people near you find your business on Google and Google Maps: Google Business Profile, consistent listings and useful pages for your area.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Services', href: '/en/services/' },
+  { label: 'Local SEO', href: path },
+];
+
+const forYou = [
+  { title: 'Welcome clients in person', text: 'Shop, practice, restaurant, workshop: any business with a front door depends directly on being visible locally.' },
+  { title: 'Work in a specific area', text: 'Tradesperson, home-visit service, consultant: you are looking for clients in one town or one area.' },
+  { title: 'Belong to a regulated profession', text: 'Doctor, lawyer, architect, accountant: local searches are often how new clients find you.' },
+  { title: 'Don’t appear on Google Maps', text: 'Your Google Business Profile is missing, incomplete or badly set up, and your competitors show up instead of you.' },
+];
+
+const levers = [
+  { title: 'Google Business Profile', text: 'I optimise the whole profile: categories, description, opening hours, services, photos, attributes. Google ranks local results mainly on relevance, distance and popularity. Your profile tells it what you do and where, so an incomplete or generic profile can hold you back.' },
+  { title: 'Consistent name, address and phone (NAP)', text: 'I check that your name, address and phone number are the same in the main online directories (in France: PagesJaunes, Yelp, Kompass and others). Contradictory details confuse your clients, and can confuse search engines too.' },
+  { title: 'Local content', text: 'I create or improve pages about the areas you serve and your local services. They help you appear in the normal results shown alongside the local pack.' },
+  { title: 'Local structured data', text: 'I add Schema.org markup (LocalBusiness) to your website. It gives Google your business details in a clear format. I make sure they match your Google Business Profile.' },
+  { title: 'Tracking your local positions', text: 'I regularly check your positions in the local pack and in local results, on mobile and desktop, to see what is changing and adjust the plan.' },
+];
+
+const related = [
+  { ...enLink('/services/audit-seo/', 'SEO audit'), desc: 'A diagnosis of your current local presence' },
+  { ...enLink('/services/seo-technique/', 'Technical SEO'), desc: 'The technical foundations local SEO needs' },
+  { ...enLink('/services/strategie-seo/', 'SEO strategy & ongoing support'), desc: 'Monthly follow-up to hold your positions and improve them' },
+];
+
+const mapsGuide = enLink('/comment-apparaitre-sur-google-maps/', 'Guide: how to appear on Google Maps');
+
+const faqItems = [
+  {
+    id: 'local-difference',
+    question: 'What is the difference between local SEO and classic SEO?',
+    answer:
+      'Local SEO is about searches linked to a place (“plumber Rennes”, “dentist near me”) and aims for the local pack, the results shown with the Google map. Classic SEO is about positions in the normal results. The two complement each other, but they don’t work in the same way.',
+  },
+  {
+    id: 'local-gbp',
+    question: 'Do I need a Google Business Profile?',
+    answer:
+      'Yes. For the map results, it is where I start. Google says businesses with complete and accurate information are more likely to show up in local results. A good website doesn’t replace a good profile.',
+  },
+  {
+    id: 'local-travel',
+    question: 'Does it work if I travel to my clients?',
+    answer:
+      'Yes, if you go to your clients. Google Business Profile lets you list a service area: up to 20 towns, postcodes or other areas. You can’t set a radius in kilometres. If you don’t welcome clients at your address, remove it from the profile. This suits tradespeople and therapists who do home visits.',
+  },
+  {
+    id: 'local-time',
+    question: 'How long before I appear on Google Maps?',
+    answer:
+      'From several weeks to a few months, depending on the local competition and your starting point. Improving your Google Business Profile often shows effects sooner than classic SEO, but nobody can guarantee a precise date.',
+  },
+  {
+    id: 'local-website',
+    question: 'Do I need a website for local SEO?',
+    answer:
+      'A website makes local SEO considerably stronger, especially for the results outside the map. For some types of business, a well-optimised Google Business Profile can be enough on its own, but the two together work much better.',
+  },
+];
+
+const schema = servicePageSchema({
+  path,
+  title,
+  description,
+  serviceDescription:
+    'Local SEO work: Google Business Profile, listings and local content, to help a business appear in local searches and on Google Maps.',
+});
+---
+
+<ServiceLayout title={title} description={description} canonicalPath={path} breadcrumbs={breadcrumbs} schema={schema}>
+  <Header />
+  <main id="main-content">
+
+    <!-- HERO -->
+    <PageHero
+      visual="map"
+      visualLabel="Local presence & nearby clients"
+      eyebrow="Service"
+      title="Local SEO: be found by clients near you"
+      description="Do you work in one town or one particular area? Local SEO helps you appear when people nearby look for what you do, on Google Search and on Google Maps."
+      primaryCTA={enLink('/contact/', 'Discuss your project')}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- WHAT IS LOCAL SEO -->
+    <section class="section section--surface" aria-labelledby="definition-heading">
+      <div class="container">
+        <div class="prose-split">
+          <div>
+            <p class="eyebrow">Understand</p>
+            <h2 id="definition-heading">What is local SEO?</h2>
+            <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-top: var(--space-4)">
+              When someone types “restaurant Rennes” or “emergency plumber near me”, Google first shows a <strong>local pack</strong>: a block of 3 businesses with a map. These results are separate from the normal ones and follow their own rules.
+            </p>
+            <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-top: var(--space-4)">
+              Local SEO works on your presence for these searches. The most important part is your <strong>Google Business Profile</strong>. Then come the same information in every directory, and content that shows your business really belongs to its area.
+            </p>
+          </div>
+          <div class="local-highlight">
+            <p class="local-highlight__label">Typical local searches</p>
+            <ul class="local-queries">
+              <li>“SEO consultant Rennes”</li>
+              <li>“accountant Rennes”</li>
+              <li>“wedding photographer Rennes”</li>
+              <li>“fine dining Rennes”</li>
+              <li>“plumber near me”</li>
+              <li>“physiotherapist near me”</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO IT IS FOR -->
+    <section class="section" aria-labelledby="for-you-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Who it’s for</p>
+          <h2 id="for-you-heading">Local SEO suits you if you…</h2>
+        </div>
+        <div class="pourqui-grid">
+          {forYou.map((item) => (
+            <div class="pourqui-item">
+              <h3 class="pourqui-item__title">{item.title}</h3>
+              <p class="pourqui-item__desc">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT I WORK ON -->
+    <section class="section section--warm" aria-labelledby="levers-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">What I improve</p>
+          <h2 id="levers-heading">What makes local SEO work</h2>
+        </div>
+
+        <div class="leviers-list">
+          {levers.map((item, i) => (
+            <article class="levier-item">
+              <div class="levier-item__index" aria-hidden="true">0{i + 1}</div>
+              <div class="levier-item__body">
+                <h3 class="levier-item__title">{item.title}</h3>
+                <p class="levier-item__desc">{item.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- WHERE I WORK (replaces the French regional block) -->
+    <section class="section section--surface" aria-labelledby="where-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Where I work</p>
+          <h2 id="where-heading">Based in Rennes, working with clients anywhere</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            I’m based in Rennes, France, and in-person meetings are possible near Rennes. I also work remotely with businesses elsewhere in France and abroad.
+          </p>
+        </div>
+        <div class="zones-links">
+          <a href={mapsGuide.href} hreflang={mapsGuide.hreflang} class="zone-link">
+            <strong>{mapsGuide.label}</strong>
+            <span>Create, verify and optimise your Google Business Profile →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED SERVICES -->
+    <section class="section" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Related services</p>
+          <h2 id="related-heading">Local SEO doesn’t work alone</h2>
+          <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-top: var(--space-4); max-width: 40rem">
+            A local strategy needs solid technical foundations and, often, regular support to hold your positions and improve them.
+          </p>
+        </div>
+        <div class="related-grid">
+          {related.map((link) => (
+            <a href={link.href} hreflang={link.hreflang} class="suite-link">
+              <span class="suite-link__title">{link.label}</span>
+              <span class="suite-link__desc">{link.desc}</span>
+              <span class="suite-link__arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqItems} heading="Frequently asked questions about local SEO" />
+
+    <CTA
+      heading="Your business deserves to appear when your clients are looking for it."
+      body="Let’s talk about your local situation and what would help your business most. The first conversation is free."
+      primaryCTA={enLink('/contact/', 'Ask for an SEO audit')}
+      secondaryCTA={enLink('/reserver-un-appel/', 'Book a call')}
+      variant="dark"
+    />
+
+  </main>
+  <Footer />
+</ServiceLayout>
+
+<style>
+.service-hero {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-12);
+}
+.service-hero__content {
+  max-width: 44rem;
+}
+.service-hero__h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-5);
+}
+
+.prose-header {
+  max-width: 40rem;
+  margin-bottom: var(--space-10);
+}
+.prose-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: var(--space-2);
+}
+
+/* ══ DEFINITION SPLIT ══ */
+.prose-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .prose-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+.local-highlight {
+  background-color: var(--color-surface-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  color: var(--color-text-inverse);
+}
+.local-highlight__label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-light);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-4);
+}
+.local-queries {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.local-queries li {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-sm);
+  color: rgba(249,246,241,0.8);
+  padding: var(--space-2) var(--space-3);
+  background-color: rgba(255,255,255,0.06);
+  border-radius: var(--radius-sm);
+}
+
+/* ══ POUR QUI GRID ══ */
+.pourqui-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-4);
+}
+.pourqui-item {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+}
+.pourqui-item__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-2);
+}
+.pourqui-item__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* ══ LEVIERS ══ */
+.leviers-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 52rem;
+}
+.levier-item {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+  padding: var(--space-6);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+}
+.levier-item__index {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-accent);
+  flex-shrink: 0;
+  min-width: 2rem;
+}
+.levier-item__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-2);
+}
+.levier-item__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* ══ ZONES ══ */
+.zones-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 36rem;
+}
+.zone-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color var(--transition-fast);
+}
+.zone-link:hover {
+  border-color: var(--color-accent);
+}
+.zone-link strong {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+.zone-link span {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+}
+
+/* ══ RELATED ══ */
+.related-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 40rem;
+}
+.suite-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0 var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  align-items: center;
+}
+.suite-link:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+}
+.suite-link__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  grid-column: 1;
+  grid-row: 1;
+}
+.suite-link__desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  grid-column: 1;
+  grid-row: 2;
+}
+.suite-link__arrow {
+  color: var(--color-accent);
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-size: 1.1rem;
+}
+</style>

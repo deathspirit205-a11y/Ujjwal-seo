@@ -42,3 +42,10 @@
 
 - [Home (English)](https://ujjwal-seo.com/en/) : Ujjwal Lage is a freelance SEO and GEO consultant based in Rennes, France, working remotely with clients anywhere. Calls, WhatsApp and email are answered in English or French.
 - [Contact (English)](https://ujjwal-seo.com/en/contact/) : Free 30-minute scoping call, reply within 24 working hours (Monday to Friday).
+- [SEO & GEO services (English)](https://ujjwal-seo.com/en/services/) : Overview of the six services: who each one is for, what is included, what you receive and how results are measured.
+- [SEO audit](https://ujjwal-seo.com/en/services/seo-audit/) : Review of the technical side, structure, content, keywords and competitors, with a detailed report, a prioritised action plan and a results call (7 to 14 working days).
+- [Technical SEO](https://ujjwal-seo.com/en/services/technical-seo/) : Crawling, indexing, Core Web Vitals, mobile display, URLs and redirects, and structured data.
+- [Content & semantic SEO](https://ujjwal-seo.com/en/services/content-seo/) : Search intent and keyword research, page structure, text improvements and internal linking.
+- [Local SEO](https://ujjwal-seo.com/en/services/local-seo/) : Google Business Profile, consistent name, address and phone, local content, local structured data and position tracking.
+- [SEO strategy & ongoing support](https://ujjwal-seo.com/en/services/seo-strategy/) : Search demand and competitor analysis, priorities set by return against effort, a quarterly roadmap and regular follow-up.
+- [GEO (Generative Engine Optimization)](https://ujjwal-seo.com/en/services/geo/) : Review of your visibility in AI assistants, structured data, a page improvement plan and follow-up; citations are not guaranteed.

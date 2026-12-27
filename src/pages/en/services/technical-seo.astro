@@ -1,0 +1,397 @@
+---
+/**
+ * en/services/technical-seo.astro — English technical SEO page
+ * URL: /en/services/technical-seo/   (French pair: /services/seo-technique/)
+ * Localised from src/pages/services/seo-technique.astro.
+ */
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CTA from '../../../components/CTA.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CwvGauges from '../../../components/CwvGauges.astro';
+import { buildTitle } from '../../../utils/seo';
+import { enLink } from '../../../i18n/links';
+import { servicePageSchema } from '../../../data/serviceSchema.en';
+
+const path = '/en/services/technical-seo/';
+const title = buildTitle('Technical SEO: Crawling, Indexing and Speed');
+const description =
+  'Technical SEO for your website: crawling, indexing, Core Web Vitals, structure, structured data and redirects. The foundations everything else is built on.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Services', href: '/en/services/' },
+  { label: 'Technical SEO', href: path },
+];
+
+const areas = [
+  { icon: '🕷️', title: 'Crawling', items: ['robots.txt file and crawl instructions', 'Crawl budget, and which pages come first', 'Finding orphan pages (no links point to them)', 'Checking that nothing is blocked by mistake'] },
+  { icon: '📋', title: 'Indexing', items: ['XML sitemap (consistent and up to date)', 'noindex and canonical tags', 'Pages that are indexed but useless (duplicates, thin content)', 'Checks in Search Console (index coverage)'] },
+  { icon: '⚡', title: 'Performance and Core Web Vitals', items: ['LCP (Largest Contentful Paint: how fast the page appears)', 'INP (Interaction to Next Paint: how fast it responds)', 'CLS (Cumulative Layout Shift: how stable it is)', 'Lighter images, scripts and fonts'] },
+  { icon: '📱', title: 'Mobile and accessibility', items: ['Works well on mobile (responsive design)', 'Checking how pages display on mobile with Search Console', 'Basic accessibility, so everyone can use your site'] },
+  { icon: '🔗', title: 'URLs and redirects', items: ['Clear, consistent URLs', '301 redirects and redirect chains', 'Fixing the 404 errors that matter', 'One version of your address: HTTPS, with or without www'] },
+  { icon: '🏷️', title: 'Structured data', items: ['Checking the Schema.org markup you already have', 'Finding where markup would be useful', 'Markup for FAQs, articles, services and LocalBusiness'] },
+];
+
+const forYou = [
+  { lead: 'Your site has just been migrated or redesigned', text: 'and you want to check that your rankings haven’t suffered.' },
+  { lead: 'Google Search Console reports errors', text: 'in crawling or indexing that you don’t know how to read or fix.' },
+  { lead: 'Your site is slow on mobile', text: 'and you suspect it is affecting your positions.' },
+  { lead: 'You are building a new site', text: 'and want good SEO from the start, rather than repairs afterwards.' },
+];
+
+const related = [
+  { ...enLink('/services/audit-seo/', 'SEO audit'), desc: 'To find all the technical problems first' },
+  { ...enLink('/services/seo-contenu/', 'Content & semantic SEO'), desc: 'Once the technical side is in order, improve the content' },
+  { ...enLink('/services/strategie-seo/', 'SEO strategy & ongoing support'), desc: 'Continuous technical follow-up as part of monthly work' },
+];
+
+const faqItems = [
+  {
+    id: 'tech-dev',
+    question: 'Can I do technical SEO without a developer?',
+    answer:
+      'Partly. You can update meta tags, organise your content better or set up an SEO plugin on WordPress without a developer. Other work, such as improving Core Web Vitals or fixing server problems, needs technical skills. The report clearly separates the two.',
+  },
+  {
+    id: 'tech-cms',
+    question: 'My site is on WordPress, Shopify or Wix. Does that work?',
+    answer:
+      'Yes. I work with WordPress, Shopify, Wix and Astro, and technical SEO applies to all of them. Some improvements are more direct on WordPress (with plugins such as Yoast or Rank Math) than on more closed platforms such as Wix. I adapt the recommendations to your platform and to what is possible in your situation.',
+  },
+  {
+    id: 'tech-cwv',
+    question: 'What are Core Web Vitals, and do they really matter?',
+    answer:
+      'Core Web Vitals (LCP, INP, CLS) are indicators Google uses to measure what visitors experience: how fast a page appears, how fast it responds and how stable it is. They have been part of Google’s ranking signals since 2021. A poor score can put you behind competitors with better sites, especially on mobile.',
+  },
+  {
+    id: 'tech-priority',
+    question: 'Should I start with technical SEO or with content?',
+    answer:
+      'Technical SEO comes first. If Google can’t crawl or index your pages properly, working on the content won’t help. In practice, most sites have problems on both sides: we start with the technical problems that block everything, then work on the content in parallel.',
+  },
+];
+
+const schema = servicePageSchema({
+  path,
+  title,
+  description,
+  serviceDescription:
+    'Technical SEO work: crawling, indexing, Core Web Vitals, site structure, structured data and redirects. The technical foundations a website needs to rank.',
+});
+
+const cwvCopy = {
+  ariaLabel: 'Google’s official Core Web Vitals thresholds',
+  badge: 'Google’s “Good” threshold',
+  fixLabel: 'How to improve it:',
+  metrics: [
+    {
+      acronym: 'LCP',
+      name: 'Largest Contentful Paint',
+      target: '≤ 2.5 s',
+      percent: 88,
+      question: 'How quickly does the main element of the page appear?',
+      fix: 'WebP/AVIF compression, loading priority (fetchpriority="high"), early connection to fonts and a responsive server.',
+    },
+    {
+      acronym: 'INP',
+      name: 'Interaction to Next Paint',
+      target: '≤ 200 ms',
+      percent: 92,
+      question: 'Does the page respond straight away when a visitor clicks or types?',
+      fix: 'Remove third-party scripts that block the page, cut unnecessary JavaScript and load the rest later.',
+    },
+    {
+      acronym: 'CLS',
+      name: 'Cumulative Layout Shift',
+      target: '≤ 0.1',
+      percent: 96,
+      question: 'Does the layout stay perfectly still while the page loads?',
+      fix: 'Set the size of every image and video, keep space for banners and control how fonts load.',
+    },
+  ],
+};
+---
+
+<ServiceLayout title={title} description={description} canonicalPath={path} breadcrumbs={breadcrumbs} schema={schema}>
+  <Header />
+  <main id="main-content">
+
+    <!-- HERO -->
+    <PageHero
+      visual="speed"
+      visualLabel="Core Web Vitals signals"
+      eyebrow="Service"
+      title="Technical SEO: the foundations of your website"
+      description="Your content can be excellent and your keywords well chosen, and your site can still be invisible on Google for technical reasons. Think of a shop with a stuck front door: what’s inside doesn’t matter if nobody can get in. If Google can’t crawl, understand and index your pages, no content plan can make up for it."
+      primaryCTA={enLink('/contact/', 'Discuss your project')}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- WHY IT MATTERS -->
+    <section class="section section--surface" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">The essentials</p>
+          <h2 id="why-heading">Why the technical side comes first</h2>
+        </div>
+        <div class="prose-split">
+          <div>
+            <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed)">
+              Google works in three steps. It explores your site (crawling), analyses and stores the pages (indexing), then ranks them in its results. A problem at any of these steps stops the next ones from working properly.
+            </p>
+            <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-top: var(--space-4)">
+              Technical SEO makes sure nothing gets in the way. The right robots can explore the right pages, the right pages are indexed (and only those), and the site sends clear signals about its content and structure.
+            </p>
+          </div>
+          <div>
+            <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed)">
+              It is also the part of SEO your visitors feel most directly. A site that is slow, that jumps around while loading or that works badly on mobile frustrates your visitors and can hold back your Google ranking. Core Web Vitals are part of what Google’s ranking systems use.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AREAS -->
+    <section class="section" aria-labelledby="areas-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">What I work on</p>
+          <h2 id="areas-heading">What technical SEO covers</h2>
+        </div>
+
+        <div class="domaines-grid">
+          {areas.map((area) => (
+            <article class="domaine-item">
+              <div class="domaine-item__header">
+                <span class="domaine-item__icon" aria-hidden="true">{area.icon}</span>
+                <h3 class="domaine-item__title">{area.title}</h3>
+              </div>
+              <ul class="domaine-item__list">
+                {area.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <CwvGauges copy={cwvCopy} />
+      </div>
+    </section>
+
+    <!-- WHO IT IS FOR -->
+    <section class="section section--warm" aria-labelledby="for-you-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Who it’s for</p>
+          <h2 id="for-you-heading">Technical SEO is a good fit if…</h2>
+        </div>
+        <ul class="check-list" role="list">
+          {forYou.map((item) => (
+            <li class="check-item">
+              <span class="check-item__marker" aria-hidden="true">→</span>
+              <div><strong>{item.lead}</strong> {item.text}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- RELATED -->
+    <section class="section section--surface" aria-labelledby="related-heading">
+      <div class="container">
+        <div class="prose-header">
+          <p class="eyebrow">Related services</p>
+          <h2 id="related-heading">Technical work and content: you need both</h2>
+          <p style="color: var(--color-text-muted); line-height: var(--leading-relaxed); margin-top: var(--space-4); max-width: 40rem">
+            Technical SEO lays the foundations. Work on the pages themselves then makes sure each one answers a precise search. One doesn’t work without the other.
+          </p>
+        </div>
+        <div class="related-grid">
+          {related.map((link) => (
+            <a href={link.href} hreflang={link.hreflang} class="suite-link">
+              <span class="suite-link__title">{link.label}</span>
+              <span class="suite-link__desc">{link.desc}</span>
+              <span class="suite-link__arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqItems} heading="Frequently asked questions about technical SEO" />
+
+    <CTA
+      heading="Everything else depends on solid technical foundations."
+      body="Let’s have a first conversation about the technical state of your site and what to fix first."
+      primaryCTA={enLink('/contact/', 'Ask for an SEO audit')}
+      secondaryCTA={enLink('/reserver-un-appel/', 'Book a call')}
+      variant="dark"
+    />
+
+  </main>
+  <Footer />
+</ServiceLayout>
+
+<style>
+.service-hero {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-12);
+}
+.service-hero__content {
+  max-width: 44rem;
+}
+.service-hero__h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-5);
+}
+.prose-header {
+  max-width: 40rem;
+  margin-bottom: var(--space-10);
+}
+.prose-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: var(--space-2);
+}
+
+.prose-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+}
+@media (max-width: 768px) {
+  .prose-split { grid-template-columns: 1fr; }
+}
+
+/* ══ DOMAINES ══ */
+.domaines-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-4);
+}
+.domaine-item {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
+}
+.domaine-item__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.domaine-item__icon {
+  font-size: 1.25rem;
+}
+.domaine-item__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+.domaine-item__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.domaine-item__list li {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  padding-left: var(--space-4);
+  position: relative;
+  line-height: var(--leading-relaxed);
+}
+.domaine-item__list li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+
+/* ══ CHECK LIST ══ */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 48rem;
+}
+.check-item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-5);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+}
+.check-item__marker {
+  color: var(--color-accent);
+  font-weight: var(--weight-bold);
+  flex-shrink: 0;
+}
+.check-item div {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+.check-item strong {
+  color: var(--color-text);
+}
+
+/* ══ RELATED ══ */
+.related-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 40rem;
+}
+.suite-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0 var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  align-items: center;
+}
+.suite-link:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+}
+.suite-link__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  grid-column: 1;
+  grid-row: 1;
+}
+.suite-link__desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  grid-column: 1;
+  grid-row: 2;
+}
+.suite-link__arrow {
+  color: var(--color-accent);
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-size: 1.1rem;
+}
+</style>

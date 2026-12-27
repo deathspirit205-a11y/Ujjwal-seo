@@ -12,8 +12,10 @@ export interface Props {
   variant?: HeroVisualVariant;
   /** Overrides the small caption at the top of the diagram (English pages); default French per variant */
   label?: string;
+  /** Large text of the 'traffic' variant; default French */
+  headline?: string;
 }
-const { variant = 'traffic', label } = Astro.props;
+const { variant = 'traffic', label, headline = 'Progression durable' } = Astro.props;
 ---
 
 <div class={`hv hv--${variant}`} aria-hidden="true">
@@ -38,7 +40,7 @@ const { variant = 'traffic', label } = Astro.props;
     {variant === 'traffic' && (
       <g>
         <text x="36" y="68" class="hv-label">{label ?? 'Structure & Visibilité Organique'}</text>
-        <text x="36" y="94" class="hv-big">Progression durable</text>
+        <text x="36" y="94" class="hv-big">{headline}</text>
         {[0,1,2,3].map((i) => <line x1="36" x2="464" y1={138 + i*42} y2={138 + i*42} class="hv-grid" />)}
         <path d="M36 280 L90 272 L145 264 L200 248 L255 236 L310 212 L365 188 L420 160 L464 134 L464 280 Z" fill="url(#hvAreaLight)" />
         <path d="M36 280 L90 272 L145 264 L200 248 L255 236 L310 212 L365 188 L420 160 L464 134" stroke="url(#hvLineLight)" stroke-width="3" stroke-linecap="round" class="hv-draw" />

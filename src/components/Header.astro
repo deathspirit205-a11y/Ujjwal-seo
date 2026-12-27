@@ -6,7 +6,7 @@
  * Mobile menu uses minimal vanilla JS — no library dependency.
  */
 
-import { getLang, getSwitchTarget, localizeHref } from '../i18n/routes';
+import { getLang, getSwitchTarget, hasAlternate, localizeHref } from '../i18n/routes';
 import { t } from '../i18n/ui';
 
 const currentPath = Astro.url.pathname;
@@ -39,6 +39,8 @@ const navLinks = navDefs
 
 const contactHref = localizeHref('/contact/', lang);
 const switcher = getSwitchTarget(currentPath);
+// The current language is plain text; the other one links to the paired page, or to that language's home.
+const switchTitle = t(lang, hasAlternate(currentPath) ? 'header.switchTitle' : 'header.switchTitleHome');
 ---
 
 <header class="site-header" id="site-header">
@@ -74,13 +76,15 @@ const switcher = getSwitchTarget(currentPath);
 
     <!-- CTA + hamburger row -->
     <div class="site-header__actions">
-      <a
-        href={switcher.href}
-        class="lang-switch lang-switch--header"
-        hreflang={switcher.lang}
-        lang={switcher.lang}
-        title={t(lang, 'header.switchTitle')}
-      >{t(lang, 'header.switchLabel')}</a>
+      <div class="lang-switch" role="group" aria-label={t(lang, 'header.switchAria')}>
+        {(['fr', 'en'] as const).map((code) =>
+          code === lang ? (
+            <span class="lang-switch__item lang-switch__item--current" aria-current="true">{code.toUpperCase()}</span>
+          ) : (
+            <a href={switcher.href} class="lang-switch__item" hreflang={code} lang={code} title={switchTitle}>{code.toUpperCase()}</a>
+          ),
+        )}
+      </div>
 
       <a href={contactHref} class="btn btn--primary btn--sm site-header__cta">
         {t(lang, 'header.cta')}
@@ -128,14 +132,6 @@ const switcher = getSwitchTarget(currentPath);
     <a href={contactHref} class="btn btn--primary mobile-menu__cta">
       {t(lang, 'header.cta')}
     </a>
-
-    <a
-      href={switcher.href}
-      class="lang-switch lang-switch--mobile"
-      hreflang={switcher.lang}
-      lang={switcher.lang}
-      title={t(lang, 'header.switchTitle')}
-    >{t(lang, 'header.switchLabel')}</a>
   </nav>
 </div>
 
@@ -280,34 +276,36 @@ const switcher = getSwitchTarget(currentPath);
   white-space: nowrap;
 }
 
-/* ── Language switcher (plain text link, no JS) ── */
+/* ── Language switcher: FR | EN, current one filled (no JS) ── */
 .lang-switch {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.lang-switch__item {
+  display: grid;
+  place-items: center;
+  min-width: 2.25rem;
+  min-height: 2rem;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
   color: var(--color-text-muted);
   text-decoration: none;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-md) - 2px);
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.lang-switch:hover {
+a.lang-switch__item:hover {
   color: var(--color-text);
   background-color: var(--color-surface-warm);
 }
 
-.lang-switch--mobile {
-  display: block;
-  width: fit-content;
-  margin: var(--space-6) auto 0;
-}
-
-@media (max-width: 640px) {
-  .lang-switch--header {
-    display: none;
-  }
+.lang-switch__item--current {
+  color: var(--color-text-inverse);
+  background-color: var(--color-navy);
 }
 
 /* ── Hamburger ── */

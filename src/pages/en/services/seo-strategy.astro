@@ -1,0 +1,277 @@
+---
+/**
+ * en/services/seo-strategy.astro — English SEO strategy page
+ * URL: /en/services/seo-strategy/   (French pair: /services/strategie-seo/)
+ * Localised from src/pages/services/strategie-seo.astro.
+ */
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SearchLandscapeServiceGraphic from '../../../components/SearchLandscapeServiceGraphic.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CTA from '../../../components/CTA.astro';
+import { buildTitle } from '../../../utils/seo';
+import { enLink } from '../../../i18n/links';
+import { servicePageSchema } from '../../../data/serviceSchema.en';
+
+const path = '/en/services/seo-strategy/';
+const title = buildTitle('SEO Strategy: A Clear Roadmap, Step by Step');
+const description =
+  'Build an SEO strategy that is clear, realistic and measurable: what people search for, what your competitors do, a quarterly roadmap and figures you can follow.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Services', href: '/en/services/' },
+  { label: 'SEO strategy', href: path },
+];
+
+const pillars = [
+  { title: '1. What people search for', text: 'How many searches there really are in your sector, when they rise and fall over the year, and which needs nobody is answering well.' },
+  { title: '2. A realistic look at your competitors', text: 'What your direct competitors do well and less well. We choose the battles you can win, rather than attacking giants that are out of reach.' },
+  { title: '3. Priorities: return against effort', text: 'I sort the actions into quick wins, bigger projects and medium-term work, so you get the most from what you invest.' },
+  { title: '4. A dashboard with business figures', text: 'Clear tracking of relevant visits and real enquiries or sales, rather than figures that only look good.' },
+];
+
+const deliverables = [
+  { badge: 'Document', title: 'A detailed quarterly roadmap', text: 'A week-by-week plan of action that says clearly who does what (technical work, content, authority).' },
+  { badge: 'Matrix', title: 'The target site structure & content opportunities', text: 'Which new pages to create, and which existing pages to strengthen.' },
+  { badge: 'Follow-up', title: 'Regular catch-ups & adjustments', text: 'Meetings to measure progress, read the Google Search Console data together and change direction when needed.' },
+];
+
+const faqItems = [
+  {
+    id: 'strategy-difference',
+    question: 'What is the difference between an audit and an SEO strategy?',
+    answer:
+      'The audit shows where you stand: it is the diagnosis. The strategy is the treatment plan. It says exactly what to do, in which order, with which resources, and which figures to follow to reach your business goals.',
+  },
+  {
+    id: 'strategy-length',
+    question: 'How long does an SEO strategy cover?',
+    answer:
+      'A roadmap usually covers 6 to 12 months, split into quarters. That leaves room to adapt to your competitors, to algorithm changes and to your own priorities.',
+  },
+  {
+    id: 'strategy-kpi',
+    question: 'Which figures (KPIs) do you follow?',
+    answer:
+      'I avoid figures that look good but mean little. The ones that matter are: relevant visits from search, progress on the searches with real commercial value, the share of visitors who get in touch or buy, and how often you appear in rich results.',
+  },
+];
+
+const schema = servicePageSchema({
+  path,
+  title,
+  description,
+  serviceDescription:
+    'SEO roadmap, analysis of search demand and competitors, priorities set by business impact, and support over time.',
+});
+---
+
+<ServiceLayout title={title} description={description} canonicalPath={path} breadcrumbs={breadcrumbs} schema={schema}>
+  <Header />
+
+  <main id="main-content">
+    <PageHero
+      visual="traffic"
+      visualLabel="Structure & visibility in search"
+      visualHeadline="Steady progress"
+      eyebrow="Vision & follow-up"
+      title="SEO strategy & roadmap"
+      description="SEO isn’t a series of quick fixes. It’s a clear plan of action that follows your business priorities and builds an advantage that lasts."
+      primaryCTA={enLink('/contact/', 'Discuss your project')}
+      secondaryCTA={enLink('/approche/', 'See how I work')}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- PROBLEM & APPROACH -->
+    <section class="section section--surface" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="grid-2-asym">
+          <div>
+            <div class="prose-header">
+              <p class="eyebrow">The problem</p>
+              <h2 id="why-heading">Without a plan, your efforts scatter</h2>
+            </div>
+            <p class="lead" style="margin-top: var(--space-4)">
+              Without the full picture, it’s easy to spend weeks on things that change very little (minor tags, articles nobody is looking for) and miss what would really help you grow. It’s like setting off on a long drive without a map: you move, but not always in the right direction.
+            </p>
+            <p>
+              An SEO strategy starts with a simple question: <em>what is the most direct and most profitable way to connect what you offer with what your ideal clients search for?</em>
+            </p>
+          </div>
+
+          <div class="service-visual-box">
+            <SearchLandscapeServiceGraphic serviceId="strategie-seo" />
+            <p class="service-visual-box__caption">A roadmap, followed step by step</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW THE STRATEGY IS BUILT -->
+    <section class="section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">Key parts</p>
+          <h2 id="pillars-heading">How we build your strategy</h2>
+        </div>
+
+        <div class="features-grid">
+          {pillars.map((item) => (
+            <div class="feature-card">
+              <h3 class="feature-card__title">{item.title}</h3>
+              <p class="feature-card__desc">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="section section--surface" aria-labelledby="deliverables-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">What you receive</p>
+          <h2 id="deliverables-heading">Documents you can use from day one</h2>
+        </div>
+
+        <div class="deliverables-list">
+          {deliverables.map((item) => (
+            <div class="deliverable-row">
+              <span class="deliverable-row__badge">{item.badge}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqItems} heading="Frequently asked questions about SEO strategy" />
+
+    <CTA
+      heading="Give your visibility on Google a clear direction."
+      body="Let’s talk about where you want to go, and agree on a strategy that is realistic and measurable."
+      primaryCTA={enLink('/contact/', 'Discuss your project')}
+      secondaryCTA={enLink('/approche/', 'See the method')}
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+</ServiceLayout>
+
+<style>
+.grid-2-asym {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .grid-2-asym {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-visual-box {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.service-visual-box__caption {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-3);
+  margin-bottom: 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.feature-card__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-2);
+}
+
+.feature-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+.deliverables-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 48rem;
+  margin: var(--space-8) auto 0 auto;
+}
+
+.deliverable-row {
+  display: flex;
+  gap: var(--space-5);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5);
+  align-items: flex-start;
+}
+
+.deliverable-row__badge {
+  font-size: 0.72rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-atlantic);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.deliverable-row h3 {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-1);
+}
+
+.deliverable-row p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+</style>
