@@ -378,7 +378,7 @@ export const services: Service[] = [
         },
       ],
       relatedLinks: [
-        { label: 'Consultant SEO vs Agence SEO : comment choisir ?', href: '/blog/consultant-seo-vs-agence-comment-choisir/', type: 'blog' },
+        { label: 'Consultant SEO ou agence : comment choisir ?', href: '/blog/consultant-seo-vs-agence-comment-choisir/', type: 'blog' },
         { label: 'Découvrir ma méthodologie de travail en 8 étapes', href: '/approche/', type: 'method' },
         { label: 'Audit SEO : le point de départ d\'une stratégie solide', href: '/services/audit-seo/', type: 'service' },
       ],
