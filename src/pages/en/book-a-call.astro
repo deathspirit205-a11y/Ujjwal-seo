@@ -1,0 +1,458 @@
+---
+/**
+ * en/book-a-call.astro — English booking page
+ * URL: /en/book-a-call/   (French pair: /reserver-un-appel/, see src/i18n/routes.ts)
+ * Localised from src/pages/reserver-un-appel.astro: same offer, delays and channels.
+ * Owner decision (29 Nov 2026): calls, WhatsApp and email are answered in English.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import { buildTitle, SITE_URL } from '../../utils/seo';
+import { enLink } from '../../i18n/links';
+
+const path = '/en/book-a-call/';
+const url = `${SITE_URL}${path}`;
+const title = buildTitle('Book a Free 30-Minute SEO & GEO Call');
+const description =
+  'Book a free 30-minute call with Ujjwal Lage, freelance SEO & GEO consultant. We look at your website together and find where to start. No obligation.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Book a call', href: path },
+];
+
+const bookingSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    mainEntity: { '@id': `${url}#service` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: 'Free 30-minute SEO & GEO discovery call',
+    description:
+      'A free 30-minute discovery call, with no obligation, with Ujjwal Lage, a freelance SEO & GEO consultant based in Rennes, France.',
+    url,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      description: 'Free 30-minute discovery call',
+    },
+    provider: { '@id': `${SITE_URL}/#organization` },
+  },
+];
+
+const whatsappText = encodeURIComponent("Hello Ujjwal, I'd like to book a 30-minute SEO call.");
+const whatsappHref = `https://wa.me/33757579666?text=${whatsappText}`;
+
+const contact = enLink('/contact/', 'Go to the contact form');
+const audit = enLink('/services/audit-seo/', 'full SEO audit');
+const local = enLink('/services/seo-local/', 'local SEO');
+const content = enLink('/services/seo-contenu/', 'rework of your content');
+const geo = enLink('/services/geo/', 'GEO');
+const approach = enLink('/approche/', '8-step method');
+const work = enLink('/realisations/', 'examples of SEO & GEO deliverables');
+
+const steps = [
+  {
+    num: '01',
+    title: 'Choose how to get in touch',
+    desc: 'Send me a WhatsApp message, call me, or tell me which times suit you in the contact form.',
+  },
+  {
+    num: '02',
+    title: 'We confirm the time within 24 working hours',
+    desc: 'We agree on a time together. I then send you a calendar invitation, for a video call (Google Meet) or a phone call.',
+  },
+  {
+    num: '03',
+    title: 'We talk for 30 minutes',
+    desc: 'We look at your website, your market and your SEO & GEO opportunities, without jargon.',
+  },
+  {
+    num: '04',
+    title: 'If I can help, a proposal within 48 working hours',
+    desc: 'I send you a clear summary: the work I recommend, what you will receive and what it costs.',
+  },
+];
+
+const faqItems = [
+  {
+    id: 'call-free',
+    question: 'Is the 30-minute call really free, with no obligation?',
+    answer:
+      'Yes. The call is free and you don’t have to buy anything. We look at where you are now and what you want for your business, then check whether SEO or GEO work makes financial sense for you.',
+  },
+  {
+    id: 'call-content',
+    question: 'What happens during the 30 minutes?',
+    answer:
+      'We look at your website together (with screen sharing if that helps), the searches that matter to you and your main competitors, local or national. I tell you frankly which technical or content problems I see, and the three things I would work on first.',
+  },
+  {
+    id: 'call-prepare',
+    question: 'Do I need to prepare anything?',
+    answer:
+      'Your website address and an idea of the services or products that matter most to you are enough. If you already have Google Search Console, we can take a quick look at it together, but you don’t need it.',
+  },
+  {
+    id: 'call-after',
+    question: 'What happens after the call?',
+    answer:
+      'If I’m the right person for what you need, I send you a detailed proposal with a price within 48 working hours. It covers the work included, what you will receive and the schedule. If SEO isn’t the right choice for you today, I’ll tell you that just as frankly.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={path} schema={bookingSchema}>
+  <Header />
+  <main id="main-content">
+    <PageHero
+      eyebrow="First conversation · 30 minutes · Free, no obligation"
+      title="Book your free SEO & GEO call"
+      description="Is your website stuck? Would you like more of the right enquiries from Google, or to be easier to find in AI-assisted search? Let’s talk about it for 30 minutes. You speak directly with me, Ujjwal Lage."
+      primaryCTA={{ label: 'Book on WhatsApp', href: whatsappHref }}
+      secondaryCTA={enLink('/contact/', 'Use the contact form instead')}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- WHAT THE CALL COVERS -->
+    <section class="section section--surface" aria-labelledby="booking-value-heading">
+      <div class="container">
+        <div class="booking-grid">
+          <div class="booking-card">
+            <p class="eyebrow">What we’ll cover</p>
+            <h2 id="booking-value-heading">An honest first look at your visibility</h2>
+            <p class="booking-card__lead">
+              No ready-made sales pitch. I look at your website before we speak, so the 30 minutes are useful to you from the start.
+            </p>
+            <ul class="booking-checks">
+              <li>
+                <span class="booking-checks__icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>A quick check of your current website</strong>
+                  <p>Whether Google has your pages in its index, how your headings are organised, technical performance and structured data (the code that describes your business to search engines).</p>
+                </div>
+              </li>
+              <li>
+                <span class="booking-checks__icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>A look at your competitors</strong>
+                  <p>Who appears on the first page of Google, and in the local results with the map, for the searches you care about.</p>
+                </div>
+              </li>
+              <li>
+                <span class="booking-checks__icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>The right place to start</strong>
+                  <p>Should you begin with a <a href={audit.href} hreflang={audit.hreflang}>{audit.label}</a>, <a href={local.href} hreflang={local.hreflang}>{local.label}</a>, a <a href={content.href} hreflang={content.hreflang}>{content.label}</a>, or <a href={geo.href} hreflang={geo.hreflang}>{geo.label}</a> (visibility in AI assistants)?</p>
+                </div>
+              </li>
+            </ul>
+            <p class="booking-card__note">
+              Before the call, you can also read about my <a href={approach.href} hreflang={approach.hreflang}>{approach.label}</a> and see <a href={work.href} hreflang={work.hreflang}>{work.label}</a>.
+            </p>
+          </div>
+
+          <div class="booking-steps">
+            <h3 class="booking-steps__heading">How it works, in 4 simple steps</h3>
+            {steps.map((step) => (
+              <div class="booking-step">
+                <span class="booking-step__num">{step.num}</span>
+                <div class="booking-step__content">
+                  <strong>{step.title}</strong>
+                  <p>{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING CHANNELS -->
+    <section class="section" aria-labelledby="channels-heading">
+      <div class="container">
+        <div class="section-header--centered">
+          <p class="eyebrow">Three ways to book</p>
+          <h2 id="channels-heading">Choose the way that suits you</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            You deal directly with <strong>Ujjwal Lage</strong>, with no salesperson in between. I reply within 24 working hours, in English or French.
+          </p>
+        </div>
+
+        <div class="channels-grid">
+          <article class="channel-card channel-card--featured">
+            <span class="channel-card__badge">Usually the quickest</span>
+            <h3 class="channel-card__title">1. Book on WhatsApp</h3>
+            <p class="channel-card__desc">
+              Send me a short message with your website address and the times you prefer (morning or afternoon). We then agree on a 30-minute slot.
+            </p>
+            <a href={whatsappHref} class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+              Open WhatsApp (+33 7 57 57 96 66) &rarr;
+            </a>
+          </article>
+
+          <article class="channel-card">
+            <span class="channel-card__badge">In writing · Describe your project</span>
+            <h3 class="channel-card__title">2. Ask for a time with the form</h3>
+            <p class="channel-card__desc">
+              Give me your website address, what your business does and your main goal. I reply by email within 24 working hours and suggest 3 possible times.
+            </p>
+            <a href={contact.href} hreflang={contact.hreflang} class="btn btn--secondary">
+              {contact.label} &rarr;
+            </a>
+          </article>
+
+          <article class="channel-card">
+            <span class="channel-card__badge">Direct line · Monday to Friday</span>
+            <h3 class="channel-card__title">3. Call or email me directly</h3>
+            <p class="channel-card__desc">
+              Would you rather phone, or write from your own email? Here are my direct contact details:
+            </p>
+            <div class="channel-card__contacts">
+              <a href="tel:+33757579666" class="channel-contact-link">📞 +33 7 57 57 96 66</a>
+              <a href="mailto:contact@ujjwal-seo.com" class="channel-contact-link">✉️ contact@ujjwal-seo.com</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <FAQ items={faqItems} heading="Frequently asked questions about the call" />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .booking-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .booking-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .booking-card h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .booking-card__lead {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .booking-checks {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-6) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .booking-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+  }
+
+  .booking-checks__icon {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: rgba(47, 107, 98, 0.14);
+    color: var(--color-atlantic);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-xs);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .booking-checks strong {
+    display: block;
+    color: var(--color-navy);
+    font-size: var(--text-base);
+    margin-bottom: 2px;
+  }
+
+  .booking-checks p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+    margin: 0;
+  }
+
+  .booking-card__note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .booking-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .booking-steps__heading {
+    font-size: var(--text-lg);
+    color: var(--color-navy);
+    margin-bottom: var(--space-2);
+  }
+
+  .booking-step {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+  }
+
+  .booking-step__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    color: var(--color-atlantic);
+    background: var(--color-surface);
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .booking-step__content strong {
+    display: block;
+    font-size: var(--text-base);
+    color: var(--color-navy);
+    margin-bottom: 4px;
+  }
+
+  .booking-step__content p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+    margin: 0;
+  }
+
+  .channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+  }
+
+  @media (max-width: 920px) {
+    .channels-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .channel-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .channel-card--featured {
+    border-color: var(--color-atlantic);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F6F1E9 100%);
+  }
+
+  .channel-card__badge {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: var(--weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-atlantic);
+    background: var(--color-surface);
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-full);
+  }
+
+  .channel-card__title {
+    font-size: var(--text-xl);
+    color: var(--color-navy);
+    margin: 0;
+  }
+
+  .channel-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+    flex: 1;
+  }
+
+  .channel-card__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+  }
+
+  .channel-contact-link {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-navy);
+    text-decoration: none;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-sm);
+  }
+
+  .channel-contact-link:hover {
+    border-color: var(--color-atlantic);
+    color: var(--color-atlantic);
+  }
+</style>
