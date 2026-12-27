@@ -3,8 +3,8 @@
  * services/geo.astro — GEO (Generative Engine Optimization) Service Page
  * URL: /services/geo/
  *
- * Details the emerging discipline of Generative Engine Optimization:
- * entity relationships, structured data, knowledge graphs, and LLM retrieval.
+ * What the GEO service covers for a small business: clear information,
+ * useful pages, optional structured data. No citation is ever guaranteed.
  */
 import ServiceLayout from '../../layouts/ServiceLayout.astro';
 import Header from '../../components/Header.astro';
@@ -25,23 +25,23 @@ const breadcrumbs = [
 const geoFAQ = [
   {
     id: 'geo-definition',
-    question: 'Qu\'est-ce que le GEO (Generative Engine Optimization) exactement ?',
-    answer: 'Le GEO désigne l\'ensemble des méthodes visant à rendre une entreprise, ses produits et son expertise clairement compréhensibles et extractibles par les moteurs de recherche alimentés par des modèles d\'IA (comme Google AI Overviews, Perplexity ou d\'autres systèmes de recherche conversationnelle).',
+    question: "Le GEO, c'est quoi exactement ?",
+    answer: "Le GEO (Generative Engine Optimization) consiste à rendre votre site et les informations sur votre entreprise faciles à trouver, à comprendre et à citer par les assistants IA. Cela concerne aussi les AI Overviews, les résumés rédigés par l'IA que Google affiche dans ses résultats.",
   },
   {
     id: 'geo-vs-seo',
-    question: 'Le GEO remplace-t-il le SEO traditionnel ?',
-    answer: 'Non. Le GEO ne remplace pas le SEO, il s\'y superpose et le prolonge. Les modèles d\'IA générative s\'appuient sur les pages indexées et vérifiées par les moteurs classiques. Si un site souffre de graves lacunes techniques ou d\'un manque d\'autorité sur Google, il ne sera pas retenu comme source de confiance par les systèmes génératifs.',
+    question: 'Le GEO remplace-t-il le SEO ?',
+    answer: "Non. Pour Google, optimiser un site pour ses réponses IA, c'est toujours du SEO : une page doit d'abord être indexée et pouvoir s'afficher dans ses résultats avec un extrait. Les autres assistants ont leurs propres robots et leurs propres règles, mais un site bloqué ou confus leur pose le même problème. Si les bases ne sont pas en place, on commence par elles.",
   },
   {
     id: 'geo-garantie',
-    question: 'Peut-on garantir que ChatGPT ou Google AI recommandera systématiquement mon entreprise ?',
-    answer: 'Non, et méfiez-vous de quiconque vous promettrait cela. Les réponses génératives sont probabilistes et se régénèrent en fonction du contexte de la question. En revanche, je peux structurer vos données de manière irréprochable pour que vos compétences soient identifiées comme l\'une des références fiables du secteur.',
+    question: 'Pouvez-vous garantir que les assistants IA citeront mon entreprise ?',
+    answer: "Non, et méfiez-vous de ceux qui vous le promettent. Les réponses changent selon la question, le moment et la personne. Ce que je peux faire, c'est repérer ce qui bloque et rendre vos informations claires et exactes. Le choix final revient à l'outil.",
   },
   {
-    id: 'geo-entite',
-    question: 'Qu\'entend-on par « entité » en SEO et GEO ?',
-    answer: 'Une entité est un concept singulier, identifiable et vérifiable (une personne, une entreprise, un produit, un lieu, un savoir-faire). Plutôt que de simplement chercher des chaînes de caractères, les moteurs relient des entités entre elles à l\'aide de graphes de connaissances (Knowledge Graphs).',
+    id: 'geo-fichiers',
+    question: 'Faut-il un code spécial ou un fichier llms.txt ?',
+    answer: "Pas pour Google : son guide dit qu'il n'y a ni code spécial à ajouter, ni fichier particulier à créer pour ses réponses IA. Les données structurées restent utiles pour le SEO, donc je les prépare quand même. Le llms.txt est un fichier texte qui résume un site pour les outils d'IA. D'autres services peuvent le lire, mais il passe après le reste.",
   },
 ];
 
@@ -49,7 +49,7 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'GEO — Generative Engine Optimization',
-  description: 'Optimisation de la visibilité de votre entreprise pour les moteurs de réponse alimentés par l\'IA : clarté des entités, données structurées Schema.org, autorité thématique et architecture d\'information.',
+  description: "Accompagnement pour aider les assistants IA et les réponses IA de Google à trouver et à comprendre votre entreprise : état des lieux, données structurées, plan d'amélioration des pages et suivi. Sans garantie de citation.",
   url: `${SITE_URL}/services/geo/`,
   provider: { '@id': `${SITE_URL}/#organization` },
   areaServed: {
@@ -60,8 +60,8 @@ const serviceSchema = {
 ---
 
 <ServiceLayout
-  title={buildTitle('GEO — Generative Engine Optimization')}
-  description="Optimisez votre présence sur les moteurs de recherche IA (Google AI Overviews, Perplexity) : entités, données structurées et autorité thématique."
+  title={buildTitle('Consultant GEO : visibilité IA pour TPE et PME')}
+  description="Accompagnement GEO pour TPE et PME : état des lieux, pages plus claires et suivi, pour aider les assistants IA à trouver et comprendre votre entreprise."
   canonicalPath="/services/geo/"
   breadcrumbs={breadcrumbs}
   schema={serviceSchema}
@@ -71,9 +71,10 @@ const serviceSchema = {
   <main id="main-content">
     <PageHero
       visual="ai"
-      eyebrow="Nouvelle frontière du Search"
-      title="GEO — Generative Engine Optimization"
-      description="Comment positionner votre entreprise dans les nouveaux espaces de recherche et de réponse alimentés par l'intelligence artificielle sans céder aux promesses trompeuses."
+      visualLabel="Une réponse rédigée par l'IA, avec ses sources"
+      eyebrow="Visibilité dans les réponses IA"
+      title="GEO : aider les assistants IA à trouver et comprendre votre entreprise"
+      description="Le GEO (Generative Engine Optimization) consiste à rendre votre site facile à trouver, à comprendre et à citer par les assistants IA. Je pars des bases du SEO, sans recette miracle. Personne ne peut vous garantir d'être cité, et je ne vous le promettrai pas."
       primaryCTA={{ label: 'Parler de votre projet', href: '/contact/' }}
       secondaryCTA={{ label: 'Découvrir mon approche', href: '/approche/' }}
       compact={true}
@@ -85,33 +86,33 @@ const serviceSchema = {
     <section class="section section--surface" aria-labelledby="mechanics-heading">
       <div class="container">
         <div class="section-header--centered">
-          <p class="eyebrow">Changement de paradigme</p>
-          <h2 id="mechanics-heading">De la liste de résultats à la réponse synthétisée</h2>
+          <p class="eyebrow">Ce qui change</p>
+          <h2 id="mechanics-heading">D'une liste de liens à une réponse rédigée</h2>
           <p class="lead" style="margin-top: var(--space-4)">
-            Comprendre le passage de la recherche par mots-clés à la recherche par entités sémantiques.
+            Votre client cherche autrement, mais une bonne partie du travail sur votre site reste la même. J'explique tout dans mon article <a href="/blog/seo-vs-geo/">SEO vs GEO : quelle différence ?</a>
           </p>
         </div>
 
         <div class="mechanics-grid">
           <div class="mechanic-card">
             <div class="mechanic-card__tag">Recherche classique (SEO)</div>
-            <h3 class="mechanic-card__title">Requête &rarr; Moteur &rarr; Liste de liens</h3>
+            <h3 class="mechanic-card__title">Quelques mots &rarr; Google &rarr; Une liste de liens</h3>
             <p class="mechanic-card__text">
-              L'internaute saisit des mots-clés (« consultant seo rennes »). L'algorithme analyse son index textuel, classe les pages selon leur pertinence et renvoie dix liens bleus. L'utilisateur clique et parcourt chaque site.
+              Votre client tape « plombier fuite évier ». Google classe les pages qu'il connaît et affiche une liste de liens, parfois avec une carte. Le client clique et compare les sites. Votre but : être bien placé et donner envie de cliquer.
             </p>
             <div class="mechanic-card__flow">
-              <span>Mots-clés</span> &bull; <span>Crawl HTTP</span> &bull; <span>Balises Hn / méta</span> &bull; <span>Backlinks</span>
+              <span>Pages indexées</span> &bull; <span>Textes clairs</span> &bull; <span>Site rapide</span> &bull; <span>Liens vers votre site</span>
             </div>
           </div>
 
           <div class="mechanic-card mechanic-card--ai">
-            <div class="mechanic-card__tag mechanic-card__tag--ai">Recherche générative (GEO)</div>
-            <h3 class="mechanic-card__title">Question complexe &rarr; Extraction contextuelle &rarr; Réponse sourcée</h3>
+            <div class="mechanic-card__tag mechanic-card__tag--ai">Réponse rédigée par l'IA (GEO)</div>
+            <h3 class="mechanic-card__title">Une question entière &rarr; Un assistant IA &rarr; Une réponse</h3>
             <p class="mechanic-card__text">
-              L'utilisateur formule un problème complet ("quel consultant choisir pour optimiser mon site e-commerce et m'adapter au search IA ?"). Le modèle consulte ses sources, synthétise une réponse directe et cite les entités reconnues comme légitimes.
+              Votre client demande : « J'ai une fuite sous l'évier, qui appeler et que faire en attendant ? » L'assistant cherche des informations, rédige une réponse et cite parfois quelques sites. Votre but : être l'un d'eux, avec des informations justes.
             </p>
             <div class="mechanic-card__flow">
-              <span>Entités d'affaires</span> &bull; <span>Schema.org JSON-LD</span> &bull; <span>Corpus thématique</span> &bull; <span>Citations</span>
+              <span>Les mêmes bases</span> &bull; <span>Réponses précises</span> &bull; <span>Informations à jour</span> &bull; <span>Même adresse partout</span>
             </div>
           </div>
         </div>
@@ -124,39 +125,39 @@ const serviceSchema = {
         <div class="pillars-layout">
           <div class="pillars-content">
             <div class="prose-header">
-              <p class="eyebrow">Champs d'intervention</p>
-              <h2 id="pillars-heading">Comment je travaille votre visibilité GEO</h2>
+              <p class="eyebrow">Mon travail</p>
+              <h2 id="pillars-heading">Comment je travaille votre visibilité dans les réponses IA</h2>
               <p class="lead" style="margin-top: var(--space-3)">
-                Le travail de GEO ne repose pas sur de mystérieux hacks, mais sur la consolidation méthodique de votre identité sémantique numérique.
+                Il n'y a pas de recette secrète. Google est clair dans <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=fr">son guide sur l'IA dans la recherche</a> : pour ses réponses IA, c'est toujours du SEO. Je commence donc par les bases, puis je travaille sur quatre points. Si vous préférez avancer seul, tout est dans <a href="/blog/guide-geo-petite-entreprise/">mon guide GEO pour les petites entreprises</a>.
               </p>
             </div>
 
             <div class="geo-actions-list">
               <div class="geo-action">
-                <h3 class="geo-action__title">1. Cartographie et clarté des entités</h3>
+                <h3 class="geo-action__title">1. Dire clairement qui vous êtes</h3>
                 <p class="geo-action__desc">
-                  Je définis clairement qui vous êtes, quels services précis vous proposez, dans quelles zones géographiques vous intervenez et quelles sont vos expertises uniques. Cela évite toute ambiguïté pour les moteurs d'indexation sémantique.
+                  Ce que vous faites, pour qui, dans quelles communes, et ce que vous savez faire mieux que d'autres. C'est l'enseigne de votre boutique : si on ne peut pas la lire, on passe devant. Je vérifie que tout est écrit sur votre site, sans contradiction d'une page à l'autre.
                 </p>
               </div>
 
               <div class="geo-action">
-                <h3 class="geo-action__title">2. Architecture de données structurées avancée</h3>
+                <h3 class="geo-action__title">2. Préparer vos données structurées</h3>
                 <p class="geo-action__desc">
-                  Déploiement de graphes Schema.org interconnectés (Organization, Person, Service, AboutPage, BreadcrumbList) permettant aux systèmes de comprendre vos relations sans avoir à deviner.
+                  C'est un petit code invisible qui décrit votre entreprise aux moteurs : nom, adresse, services. Google précise qu'il n'est pas obligatoire pour ses réponses IA. Il reste utile pour le SEO, alors je le prépare proprement, à partir de ce qui est écrit sur vos pages.
                 </p>
               </div>
 
               <div class="geo-action">
-                <h3 class="geo-action__title">3. Densité informationnelle et valeur de source</h3>
+                <h3 class="geo-action__title">3. Répondre aux vraies questions de vos clients</h3>
                 <p class="geo-action__desc">
-                  Les réponses génératives privilégient les contenus structurés contenant des réponses factuelles, des chiffres réels, des méthodologies détaillées et des explications limpides plutôt que du remplissage textuel.
+                  Combien de temps dure le chantier ? Comment se passe le premier rendez-vous ? Vous répondez à ces questions toute la semaine, mais votre site n'en dit souvent rien. Je vous montre quelles réponses ajouter, avec vos exemples et vos vrais chiffres.
                 </p>
               </div>
 
               <div class="geo-action">
-                <h3 class="geo-action__title">4. Maillage interne contextuel et profondeur</h3>
+                <h3 class="geo-action__title">4. Relier vos pages entre elles</h3>
                 <p class="geo-action__desc">
-                  Organisation de vos pages en silos thématiques cohérents pour que chaque concept soutienne l'autorité globale de votre domaine.
+                  Un article sur les fuites d'eau doit mener à votre page de dépannage. Ces liens aident vos visiteurs à trouver la suite, et les moteurs à découvrir vos pages.
                 </p>
               </div>
             </div>
@@ -168,8 +169,8 @@ const serviceSchema = {
                 <SearchLandscapeServiceGraphic serviceId="geo" />
               </div>
               <div class="pillars-visual__legend">
-                <h4>Réseau d'entités & graphe de connaissances</h4>
-                <p>Représentation conceptuelle des liens entre vos pages, vos services déclarés et les espaces de réponse IA.</p>
+                <h3>Votre entreprise au centre</h3>
+                <p>Autour, vos services, vos articles et vos informations pratiques, reliés entre eux.</p>
               </div>
             </div>
           </div>
@@ -181,7 +182,7 @@ const serviceSchema = {
     <section class="section section--surface" aria-labelledby="deliverables-heading">
       <div class="container">
         <div class="section-header--centered">
-          <p class="eyebrow">Livrables concrets</p>
+          <p class="eyebrow">Ce que vous recevez</p>
           <h2 id="deliverables-heading">Ce que comprend la prestation GEO</h2>
         </div>
 
@@ -189,32 +190,32 @@ const serviceSchema = {
           <div class="deliverable-item">
             <span class="deliverable-item__check">&check;</span>
             <div>
-              <h4 class="deliverable-item__title">Audit de visibilité sémantique & IA</h4>
-              <p class="deliverable-item__desc">Analyse de la façon dont votre marque et vos expertises sont actuellement extraites par les moteurs génératifs.</p>
+              <h3 class="deliverable-item__title">Un état des lieux de votre visibilité IA</h3>
+              <p class="deliverable-item__desc">Ce que les assistants IA disent aujourd'hui de votre entreprise et de votre métier, ce qui est juste, ce qui est faux et ce qui manque.</p>
             </div>
           </div>
 
           <div class="deliverable-item">
             <span class="deliverable-item__check">&check;</span>
             <div>
-              <h4 class="deliverable-item__title">Spécifications Schema.org prêtes à l'emploi</h4>
-              <p class="deliverable-item__desc">Code JSON-LD sur mesure décrivant précisément votre entreprise, vos services, zones d'intervention et fondateurs.</p>
+              <h3 class="deliverable-item__title">Vos données structurées, prêtes à installer</h3>
+              <p class="deliverable-item__desc">Un code écrit pour votre site. Il décrit votre entreprise et ses fondateurs, vos services et vos zones d'intervention.</p>
             </div>
           </div>
 
           <div class="deliverable-item">
             <span class="deliverable-item__check">&check;</span>
             <div>
-              <h4 class="deliverable-item__title">Plan d'optimisation d'architecture de contenu</h4>
-              <p class="deliverable-item__desc">Recommandations de refonte des pages clés pour maximiser leur potentiel de citation comme source d'autorité.</p>
+              <h3 class="deliverable-item__title">Un plan pour améliorer vos pages</h3>
+              <p class="deliverable-item__desc">Vos pages les plus importantes, et pour chacune ce qu'il faut clarifier, ajouter ou réorganiser.</p>
             </div>
           </div>
 
           <div class="deliverable-item">
             <span class="deliverable-item__check">&check;</span>
             <div>
-              <h4 class="deliverable-item__title">Veille et suivi des évolutions algorithmiques</h4>
-              <p class="deliverable-item__desc">Points réguliers sur les mises à jour des Google AI Overviews et ajustements de trajectoire.</p>
+              <h3 class="deliverable-item__title">Un suivi de ce qui change</h3>
+              <p class="deliverable-item__desc">Des points réguliers sur l'évolution des AI Overviews de Google, et des ajustements quand c'est utile.</p>
             </div>
           </div>
         </div>
@@ -226,10 +227,10 @@ const serviceSchema = {
 
     <!-- ══ CTA FINAL ══ -->
     <CTA
-      heading="Préparez votre entreprise aux moteurs de recherche de demain."
-      body="Prenons 30 minutes pour analyser ensemble l'état de votre visibilité actuelle et identifier les opportunités d'optimisation sémantique et IA."
+      heading="Voyons où en est votre entreprise."
+      body="Prenons 30 minutes pour regarder ensemble votre visibilité actuelle et ce qu'il serait utile d'améliorer en premier."
       primaryCTA={{ label: 'Parler de votre projet', href: '/contact/' }}
-      secondaryCTA={{ label: 'Consulter l\'approche', href: '/approche/' }}
+      secondaryCTA={{ label: 'Découvrir mon approche', href: '/approche/' }}
       variant="navy"
     />
   </main>
@@ -354,7 +355,9 @@ const serviceSchema = {
   border: 1px solid var(--color-border-light);
 }
 
-.pillars-visual__legend h4 {
+.pillars-visual__legend h3 {
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
   color: var(--color-navy);
@@ -400,6 +403,8 @@ const serviceSchema = {
 }
 
 .deliverable-item__title {
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
   font-size: var(--text-base);
   font-weight: var(--weight-bold);
   color: var(--color-navy);
