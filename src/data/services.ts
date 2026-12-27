@@ -302,7 +302,7 @@ export const services: Service[] = [
       faqs: [
         {
           question: 'Je n\'ai pas de boutique ouverte au public, puis-je quand même faire du SEO local ?',
-          answer: 'Tout à fait. Google Business Profile permet de configurer une entreprise en mode « zone de service » (Service Area Business) sans afficher d\'adresse de réception, tout en renforçant votre ancrage territorial sur votre site web.',
+          answer: 'Oui, si vous rencontrez vos clients en personne, par exemple chez eux. Google Business Profile permet de déclarer une zone desservie sans afficher d\'adresse. Une activité uniquement en ligne ne peut pas avoir de fiche.',
         },
         {
           question: 'Faut-il créer une page par ville autour de son entreprise ?',

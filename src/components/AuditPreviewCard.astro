@@ -71,7 +71,7 @@ const copyFr: AuditPreviewCopy = {
       level: 'p2',
       priority: 'P2 · Important',
       title: 'Déploiement du graphe JSON-LD (ProfessionalService, Service, FAQPage)',
-      detail: 'Liaison par <code>@id</code> et désambiguïsation Wikidata pour les moteurs IA',
+      detail: 'Liaison par <code>@id</code> et références Wikidata pour préciser de qui et de quel lieu on parle',
       impactLevel: 'med',
       impact: 'Moyen à élevé',
       effort: 'Faible',
@@ -139,7 +139,7 @@ const copyFr: AuditPreviewCopy = {
 }`,
   explainTitle: 'Pourquoi ce code est décisif',
   explainText:
-    "Les moteurs classiques et les IA génératives (Google AI Overviews, Perplexity, ChatGPT) ne devinent pas vos spécialités : ils lisent votre graphe d'entités. Relier votre organisation, vos services et vos zones par des identifiants uniques (<code>@id</code> et Wikidata) lève toute ambiguïté.",
+    "Ce code décrit votre entreprise, vos services et vos zones dans un format clair, reliés par des identifiants (<code>@id</code> et Wikidata). Il est utile pour le SEO. Google précise qu'il n'est pas obligatoire pour ses réponses IA.",
 };
 
 const { copy = copyFr } = Astro.props;
