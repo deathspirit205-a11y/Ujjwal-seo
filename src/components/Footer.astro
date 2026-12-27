@@ -156,6 +156,7 @@ const zoneLinks = [
       <nav aria-label={t(lang, 'footer.legalAria')} class="site-footer__legal">
         <a href="/mentions-legales/" class="site-footer__legal-link">{t(lang, 'footer.legal.notice')}</a>
         <a href="/politique-confidentialite/" class="site-footer__legal-link">{t(lang, 'footer.legal.privacy')}</a>
+        <button type="button" class="site-footer__legal-link site-footer__legal-button" data-consent-open hidden>{t(lang, 'footer.legal.cookies')}</button>
       </nav>
     </div>
 
@@ -365,5 +366,16 @@ const zoneLinks = [
 
 .site-footer__legal-link:hover {
   color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer__legal-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.site-footer__legal-button[hidden] {
+  display: none;
 }
 </style>

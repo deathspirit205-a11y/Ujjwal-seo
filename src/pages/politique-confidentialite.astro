@@ -3,7 +3,7 @@
  * politique-confidentialite.astro — Privacy policy
  * URL: /politique-confidentialite/
  * Per spec §35: real information only.
- * Full content when analytics/forms are configured.
+ * Must stay true to src/scripts/analytics-consent.ts and the Google Analytics settings.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
@@ -13,7 +13,7 @@ import { buildTitle } from '../utils/seo';
 
 <BaseLayout
   title={buildTitle('Politique de confidentialité')}
-  description="Politique de confidentialité du site ujjwal-seo.com — traitement des données personnelles, formulaire de contact, cookies."
+  description="Politique de confidentialité du site ujjwal-seo.com — traitement des données personnelles, formulaire de contact, mesure d'audience, cookies."
   canonicalPath="/politique-confidentialite/"
   noIndex={true}
 >
@@ -26,8 +26,13 @@ import { buildTitle } from '../utils/seo';
         <section aria-labelledby="collecte-heading">
           <h2 id="collecte-heading">Données collectées</h2>
           <p>
-            Ce site collecte uniquement les données nécessaires au traitement de vos demandes
-            (formulaire de contact : nom, adresse e-mail, URL du site, message).
+            Quand vous utilisez le formulaire de contact, je reçois votre nom, votre adresse e-mail,
+            l'adresse de votre site si vous l'indiquez et votre message. Ces données servent à répondre
+            à votre demande.
+          </p>
+          <p>
+            Si vous l'acceptez, ce site mesure aussi son audience avec Google Analytics. Le détail est
+            dans la partie suivante.
           </p>
           <p>
             Aucune donnée n'est revendue ou cédée à des tiers à des fins commerciales.
@@ -37,8 +42,38 @@ import { buildTitle } from '../utils/seo';
         <section aria-labelledby="cookies-heading">
           <h2 id="cookies-heading">Cookies et services tiers</h2>
           <p>
-            Ce site n'utilise aucun cookie publicitaire ni traceur comportemental. Les formulaires
-            de contact sont traités de manière sécurisée par notre hébergeur Netlify, Inc. Les polices typographiques sont hébergées sur ce site : aucune connexion à un service de polices tiers n'a lieu lors de votre visite.
+            <strong>Mesure d'audience.</strong> Avec votre accord, ce site utilise Google Analytics, un
+            service de Google, pour savoir quelles pages sont lues et comment les visiteurs prennent
+            contact. Tant que vous n'avez pas accepté, rien n'est chargé depuis Google et aucun cookie
+            de mesure n'est déposé. Si vous refusez, le site fonctionne de la même façon.
+          </p>
+          <p>
+            <strong>Ce qui est mesuré&nbsp;:</strong> les pages vues, la provenance de la visite, le type
+            d'appareil et de navigateur, une localisation approximative (ville ou région), les clics et
+            l'envoi du formulaire. Le contenu de votre message n'est pas transmis à Google Analytics.
+            Google indique ne pas enregistrer les adresses IP des visiteurs situés dans l'Union
+            européenne. Les fonctions publicitaires sont désactivées.
+          </p>
+          <p>
+            <strong>Durées&nbsp;:</strong> les cookies de mesure (<code>_ga</code> et <code>_ga_…</code>)
+            durent 13 mois au maximum. Les données liées à un visiteur sont conservées 14 mois au
+            maximum dans Google Analytics. Votre choix est gardé 6 mois sur votre appareil, puis la
+            question vous est posée à nouveau.
+          </p>
+          <p>
+            <strong>Transferts&nbsp;:</strong> Google peut traiter ces données aux États-Unis. Google LLC
+            déclare respecter le cadre de protection des données entre l'Union européenne et les
+            États-Unis. Pour en savoir plus, consultez
+            <a href="https://policies.google.com/privacy?hl=fr">les règles de confidentialité de Google</a>.
+          </p>
+          <p>
+            <strong>Changer d'avis&nbsp;:</strong> cliquez sur «&nbsp;Gérer les cookies&nbsp;» en bas de chaque page.
+            Si vous refusez, la mesure s'arrête et les cookies de mesure sont supprimés.
+          </p>
+          <p>
+            <strong>Autres services&nbsp;:</strong> ce site n'utilise aucun cookie publicitaire. Les formulaires
+            de contact sont traités par l'hébergeur du site, Netlify, Inc. Les polices typographiques sont
+            hébergées sur ce site&nbsp;: aucune connexion à un service de polices tiers n'a lieu lors de votre visite.
           </p>
         </section>
 
@@ -49,6 +84,9 @@ import { buildTitle } from '../utils/seo';
             de vos données. Pour exercer ces droits, contactez-nous via le
             <a href="/contact/">formulaire de contact</a> ou par e-mail à
             <a href="mailto:lagechabau@gmail.com">lagechabau@gmail.com</a>.
+          </p>
+          <p>
+            Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.
           </p>
         </section>
       </div>

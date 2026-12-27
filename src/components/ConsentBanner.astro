@@ -1,0 +1,81 @@
+---
+/**
+ * ConsentBanner.astro — asks before loading Google Analytics (see src/scripts/analytics-consent.ts).
+ * Hidden without JavaScript: in that case Analytics never loads either.
+ * "Refuse" and "Accept" must stay identical in size and style (CNIL: refusing is as easy as accepting).
+ */
+import { getLang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+const lang = getLang(Astro.url.pathname);
+---
+
+<section class="consent" data-consent-banner aria-label={t(lang, 'consent.aria')} tabindex="-1" hidden>
+  <p class="consent__text">
+    {t(lang, 'consent.text')}{' '}
+    <a href="/politique-confidentialite/#cookies-heading">{t(lang, 'consent.more')}</a>
+  </p>
+  <div class="consent__actions">
+    <button type="button" class="consent__button" data-consent-choice="denied">{t(lang, 'consent.refuse')}</button>
+    <button type="button" class="consent__button" data-consent-choice="granted">{t(lang, 'consent.accept')}</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/analytics-consent';
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    z-index: calc(var(--z-header) + 1);
+    right: var(--space-4);
+    bottom: var(--space-4);
+    left: var(--space-4);
+    max-width: 30rem;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 30px rgba(23, 50, 77, 0.18);
+  }
+  .consent[hidden] {
+    display: none;
+  }
+  .consent__text {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+  .consent__text a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .consent__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+  .consent__button {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-navy);
+    border: 1px solid var(--color-navy);
+    border-radius: var(--radius-md);
+    color: var(--color-text-inverse);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+  }
+  .consent__button:hover {
+    background: var(--color-navy-light);
+  }
+  .consent__button:focus-visible,
+  .consent:focus-visible {
+    outline: 3px solid var(--color-atlantic);
+    outline-offset: 2px;
+  }
+</style>

@@ -19,6 +19,7 @@ import { SITE_NAME, SITE_URL, buildCanonical } from "../utils/seo";
 import { getLang, getAlternate, hasHreflang } from "../i18n/routes";
 import { t } from "../i18n/ui";
 import OfferBanner from "../components/OfferBanner.astro";
+import ConsentBanner from "../components/ConsentBanner.astro";
 
 export interface Props {
   title: string;
@@ -155,17 +156,13 @@ const schemaArray = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
         <script type="application/ld+json" set:html={JSON.stringify(s)} />
       ))
     }
-
-    <!--
-      Analytics placeholder — DO NOT add tracking code until GDPR compliance
-      and user consent mechanism are in place (spec §36).
-    -->
   </head>
   <body>
     <!-- Skip to content — accessibility (keyboard users) -->
     <a href="#main-content" class="skip-link">{t(lang, "layout.skipLink")}</a>
     {!noOffer && <OfferBanner />}
     <slot />
+    <ConsentBanner />
 
     <!-- Scroll reveal + count-up (progressive enhancement, respects reduced motion) -->
     <script>

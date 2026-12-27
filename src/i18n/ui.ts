@@ -67,6 +67,15 @@ const fr = {
   'footer.legalAria': 'Liens légaux',
   'footer.legal.notice': 'Mentions légales',
   'footer.legal.privacy': 'Politique de confidentialité',
+  'footer.legal.cookies': 'Gérer les cookies',
+
+  // Consent banner (Google Analytics)
+  'consent.aria': 'Choix des cookies',
+  'consent.text':
+    "Acceptez-vous des cookies de mesure d'audience ? Avec Google Analytics, ils m'aident à voir quelles pages vous sont utiles. Pas de publicité, et vous pouvez changer d'avis à tout moment en bas de page.",
+  'consent.more': 'En savoir plus',
+  'consent.refuse': 'Refuser',
+  'consent.accept': 'Accepter',
 
   // ContactForm
   'form.aria': 'Formulaire de contact',
@@ -151,6 +160,14 @@ const en: Record<UiKey, string> = {
   'footer.legalAria': 'Legal links',
   'footer.legal.notice': 'Legal notice (in French)',
   'footer.legal.privacy': 'Privacy policy (in French)',
+  'footer.legal.cookies': 'Cookie settings',
+
+  'consent.aria': 'Cookie choices',
+  'consent.text':
+    'Do you accept audience measurement cookies? With Google Analytics, they help me see which pages are useful to you. No advertising, and you can change your mind at any time at the bottom of the page.',
+  'consent.more': 'Learn more (in French)',
+  'consent.refuse': 'Refuse',
+  'consent.accept': 'Accept',
 
   'form.aria': 'Contact form',
   'form.honeypot': 'Do not fill in: ',
