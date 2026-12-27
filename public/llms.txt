@@ -1,6 +1,6 @@
 # Ujjwal SEO — Consultant SEO & GEO indépendant (France & Grand Ouest)
 
-> Ujjwal Lage est un consultant SEO (Search Engine Optimization) et GEO (Generative Engine Optimization) indépendant basé à Rennes, en Bretagne (France). Il accompagne les TPE, PME, artisans et entreprises B2B dans leur visibilité organique sur Google et dans les moteurs de réponse IA (Google AI Overviews, Perplexity, ChatGPT, Claude).
+> Ujjwal Lage est un consultant SEO (Search Engine Optimization) et GEO (Generative Engine Optimization) indépendant basé à Rennes, en Bretagne (France). Il accompagne les TPE, PME, artisans et entreprises B2B dans leur visibilité organique sur Google et dans les réponses des assistants IA.
 
 ## Identité & Entité (Faits vérifiables)
 
@@ -21,7 +21,7 @@
 - [SEO Technique](https://ujjwal-seo.com/services/seo-technique/) : Optimisation du crawl, de l'indexation, des Core Web Vitals (LCP, INP, CLS), de l'architecture et du balisage Schema.org (JSON-LD).
 - [SEO Sémantique & Contenu](https://ujjwal-seo.com/services/seo-contenu/) : Structuration en silos thématiques, alignement sur l'intention de recherche et maillage interne.
 - [SEO Local](https://ujjwal-seo.com/services/seo-local/) : Optimisation Google Business Profile (Pack Local / Google Maps), cohérence NAP et pages locales à forte valeur ajoutée.
-- [GEO — Generative Engine Optimization](https://ujjwal-seo.com/services/geo/) : Structuration d'entités, graphes JSON-LD liés par `@id` et Wikidata, et réponses factuelles extractibles pour les moteurs IA.
+- [GEO — Generative Engine Optimization](https://ujjwal-seo.com/services/geo/) : État des lieux de votre visibilité dans les assistants IA, données structurées, plan d'amélioration des pages et suivi ; aucune citation n'est garantie.
 - [Stratégie & Accompagnement SEO](https://ujjwal-seo.com/services/strategie-seo/) : Suivi mensuel continu, exécution priorisée et pilotage via Google Search Console.
 
 ## Pages clés & Documentation

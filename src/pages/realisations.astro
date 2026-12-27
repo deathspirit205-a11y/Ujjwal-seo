@@ -84,14 +84,14 @@ const scenarios = [
   },
   {
     tag: 'Cas type 03 · GEO & Visibilité IA',
-    title: 'Entreprise souhaitant être citée par ChatGPT, Perplexity et AI Overviews',
-    before: 'Site compréhensible par un humain mais ambigu pour un modèle de langage : entité non déclarée, absence de réponses synthétiques extractibles et zéro donnée structurée.',
+    title: 'Entreprise qui veut être citée par les assistants IA et dans les AI Overviews de Google',
+    before: 'Des informations importantes manquent ou se contredisent : adresse, zone, services, tarifs. Et le site ne répond pas aux questions que les clients posent au téléphone.',
     actions: [
-      'Construction d\'un graphe d\'entités JSON-LD complet (@id Organization, Person, Service, FAQPage)',
-      'Structuration de blocs de réponses factuelles de 40 à 60 mots directement citables par les LLM',
-      'Mise en place du protocole /llms.txt et alignement des signaux d\'autorité externes',
+      'Vérification des bases : pages indexées et robots de recherche autorisés',
+      'Réponses claires, sur le site, aux vraies questions des clients',
+      'Mêmes informations partout (site, fiche Google, annuaires), puis données structurées et fichier llms.txt en complément',
     ],
-    deliverable: 'Objectif : que les moteurs IA comprennent clairement qui est l\'entreprise et ce qu\'elle propose, pour augmenter ses chances d\'être citée dans leurs réponses.',
+    deliverable: 'Objectif : que les assistants IA comprennent clairement qui est l\'entreprise et ce qu\'elle propose, pour augmenter ses chances d\'être citée. Sans garantie : le choix final revient à l\'outil.',
   },
 ];
 ---
@@ -179,7 +179,7 @@ const scenarios = [
             <p class="eyebrow">Étude de cas n°2 · En accès libre</p>
             <h2 id="live-case-heading">Un autre projet que vous pouvez auditer : ce site.</h2>
             <p class="lead" style="margin-top: var(--space-4)">
-              Plutôt que d'afficher des graphiques anonymes invérifiables, j'applique à <strong>ujjwal-seo.com</strong> l'exacte ingénierie que je déploie pour mes clients. Vous pouvez tester chaque élément en direct.
+              Plutôt que d'afficher des graphiques anonymes invérifiables, j'applique à <strong>ujjwal-seo.com</strong> la méthode que je propose à mes clients. Vous pouvez tester chaque élément en direct.
             </p>
 
             <ul class="live-checks" role="list">
@@ -194,14 +194,14 @@ const scenarios = [
                 <span class="live-checks__badge">Graphe JSON-LD</span>
                 <div>
                   <strong>Entités reliées par <code>@id</code> et Wikidata</strong>
-                  <p>Chaque page expose un balisage Schema.org strict reliant <code>ProfessionalService</code>, <code>Person</code>, <code>Service</code> et les identifiants Wikidata officiels des communes (ex. <code>Q647</code> pour Rennes).</p>
+                  <p>Les pages ouvertes à Google portent un balisage Schema.org (<code>ProfessionalService</code>, <code>Person</code>, <code>Service</code>…). La page consacrée à Rennes y ajoute l'identifiant Wikidata de la ville (<code>Q647</code>).</p>
                 </div>
               </li>
               <li>
                 <span class="live-checks__badge">GEO / IA</span>
                 <div>
-                  <strong>Protocole <code>/llms.txt</code> &amp; réponses extractibles</strong>
-                  <p>Documentation structurée à la racine du domaine pour guider l'indexation des moteurs de réponse IA (ChatGPT, Perplexity, Claude).</p>
+                  <strong>Fichier <code>/llms.txt</code> en complément</strong>
+                  <p>Un fichier texte qui résume mon activité pour les outils d'IA qui le lisent. Google ne l'utilise pas pour sa recherche.</p>
                 </div>
               </li>
             </ul>
@@ -224,12 +224,12 @@ const scenarios = [
             </div>
             <div class="metric-box">
               <span class="metric-box__val">100<span>%</span></span>
-              <span class="metric-box__label">Pages avec données Schema.org (JSON-LD sans erreur)</span>
+              <span class="metric-box__label">Des pages ouvertes à Google ont des données Schema.org (JSON-LD)</span>
               <span class="metric-box__sub">Entités liées par @id</span>
             </div>
             <div class="metric-box">
-              <span class="metric-box__val">40</span>
-              <span class="metric-box__label">Routes statiques pré-rendues</span>
+              <span class="metric-box__val">50<span>+</span></span>
+              <span class="metric-box__label">Pages statiques pré-rendues</span>
               <span class="metric-box__sub">Silos services, zones &amp; blog</span>
             </div>
             <div class="metric-box">
@@ -280,7 +280,7 @@ const scenarios = [
               </div>
 
               <div class="scenario-block">
-                <span class="scenario-block__label">Intervention menée</span>
+                <span class="scenario-block__label">Plan d'action</span>
                 <ul>
                   {s.actions.map((a) => <li>{a}</li>)}
                 </ul>
