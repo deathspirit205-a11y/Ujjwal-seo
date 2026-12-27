@@ -39,6 +39,8 @@ export interface AuditPreviewCopy {
 
 export interface Props {
   copy?: AuditPreviewCopy;
+  /** Heading level inside the third tab: use h3 when the card sits directly under an h2 */
+  explainHeading?: 'h3' | 'h4';
 }
 
 const copyFr: AuditPreviewCopy = {
@@ -142,7 +144,7 @@ const copyFr: AuditPreviewCopy = {
     "Ce code décrit votre entreprise, vos services et vos zones dans un format clair, reliés par des identifiants (<code>@id</code> et Wikidata). Il est utile pour le SEO. Google précise qu'il n'est pas obligatoire pour ses réponses IA.",
 };
 
-const { copy = copyFr } = Astro.props;
+const { copy = copyFr, explainHeading = 'h4' } = Astro.props;
 const tabIds = ['roadmap', 'diagnostic', 'schema'];
 ---
 
@@ -218,7 +220,7 @@ const tabIds = ['roadmap', 'diagnostic', 'schema'];
     <div class="schema-preview">
       <pre class="schema-code"><code>{copy.code}</code></pre>
       <div class="schema-explain">
-        <h4>{copy.explainTitle}</h4>
+        {explainHeading === 'h3' ? <h3>{copy.explainTitle}</h3> : <h4>{copy.explainTitle}</h4>}
         <p set:html={copy.explainText} />
       </div>
     </div>
@@ -494,6 +496,7 @@ const tabIds = ['roadmap', 'diagnostic', 'schema'];
   overflow-x: auto;
 }
 
+.schema-explain h3,
 .schema-explain h4 {
   font-family: var(--font-serif);
   font-size: var(--text-xl);

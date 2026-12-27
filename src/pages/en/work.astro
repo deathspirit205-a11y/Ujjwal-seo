@@ -1,0 +1,586 @@
+---
+/**
+ * en/work.astro — English work page
+ * URL: /en/work/   (French pair: /realisations/, see src/i18n/routes.ts)
+ * Localised from src/pages/realisations.astro: same client case, open case, sample deliverable and scenarios.
+ * No result figures for the client until they are measured and agreed with her.
+ * La Guerche-de-Bretagne is the client's own address, not a service area (owner decision 22).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AuditPreviewCard from '../../components/AuditPreviewCard.astro';
+import CTA from '../../components/CTA.astro';
+import PageHero from '../../components/PageHero.astro';
+import { buildTitle, SITE_URL } from '../../utils/seo';
+import { enLink } from '../../i18n/links';
+import { auditPreviewEn } from '../../data/auditPreview.en';
+
+const path = '/en/work/';
+const url = `${SITE_URL}${path}`;
+const title = buildTitle('SEO & GEO Work: Client Case and Sample Audit');
+const description =
+  'See real SEO & GEO work and check it yourself: a website built for a Reiki practitioner, how this site is made, and a sample audit deliverable.';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/en/' },
+  { label: 'Work & deliverables', href: path },
+];
+
+const contact = enLink('/contact/', 'Discuss your project');
+const approach = enLink('/approche/', 'See how I work');
+const audit = enLink('/services/audit-seo/', 'Ask for the same check on your website');
+const bookCall = enLink('/reserver-un-appel/', 'Book a free call');
+const services = enLink('/services/', 'See my services');
+
+const workSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    name: title,
+    description,
+    url,
+    author: { '@id': `${SITE_URL}/a-propos/#person` },
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    inLanguage: 'en-GB',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: 'Soleya Reiki website',
+    url: 'https://soleya-reiki.com',
+    creator: { '@id': `${SITE_URL}/#organization` },
+    inLanguage: ['fr', 'en'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.label,
+      item: `${SITE_URL}${b.href}`,
+    })),
+  },
+];
+
+// Sample deliverable: same text as on /en/services/seo-audit/, with "canonical tag"
+// explained.
+const [firstRow, ...otherRows] = auditPreviewEn.rows;
+const previewCopy = {
+  ...auditPreviewEn,
+  rows: [
+    {
+      ...firstRow,
+      detail: `${firstRow.detail}. The canonical tag suggests to search engines which version of a page should count`,
+    },
+    ...otherRows,
+  ],
+};
+
+// `link` opens the first action of each scenario.
+const scenarios = [
+  {
+    tag: 'Typical case 01 · Local SEO',
+    title: 'A tradesperson or local shop that nobody finds on Google Maps',
+    before:
+      'The Google Business Profile is incomplete. The website has a single “Services” page with everything in it. The name, address and phone number (NAP) differ from one local directory to the next.',
+    firstAction: {
+      link: enLink('/services/seo-local/', 'Local SEO'),
+      text: ' starts with the Google Business Profile: the right categories and attributes, and a way of asking for genuine reviews',
+    },
+    actions: [
+      'Creating a page for each service, written for the area the clients really come from',
+      'Installing LocalBusiness structured data (code that describes the business to search engines) with the contact details, and links to the towns’ entries in Wikidata, a public database',
+    ],
+    goal: 'Being seen more often in the local pack (the businesses Google shows with the map), with progress tracked month by month in Google Business Profile: views, calls and requests for directions.',
+  },
+  {
+    tag: 'Typical case 02 · Technical SEO & B2B',
+    title: 'An industrial or B2B company with real expertise, but a website that is going nowhere',
+    before:
+      'Dozens of pages buried deep in the site are not indexed, so Google can’t show them. Title tags are duplicated and pages are slow on mobile. The text uses in-house jargon instead of the words buyers search for.',
+    firstAction: {
+      link: enLink('/services/seo-technique/', 'A full technical SEO audit'),
+      text: ' (Screaming Frog and Search Console), and a clean-up of useless URLs',
+    },
+    actions: [
+      'Reorganising the site into silos (groups of pages, one for each line of business), with well-planned links between the pages',
+      'Rewriting the pages about the company’s services around what B2B decision-makers search for',
+    ],
+    goal: 'Google indexes the useful pages properly, and the website appears more often in buyers’ searches. Tracked in Google Search Console (impressions, clicks) and through quote requests.',
+  },
+  {
+    tag: 'Typical case 03 · GEO & AI visibility',
+    title: 'A business that wants to be cited by AI assistants and in Google’s AI Overviews',
+    before:
+      'Important information is missing or contradictory: address, area, services, prices. And the website doesn’t answer the questions clients ask on the phone.',
+    firstAction: {
+      link: enLink('/services/geo/', 'GEO work'),
+      text: ' starts with the basics: checking that the pages are indexed and that search robots are allowed in',
+    },
+    actions: [
+      'Clear answers, on the website, to the questions clients really ask',
+      'The same information everywhere (website, Google Business Profile, directories). Then structured data and, as an optional extra, an llms.txt file, which Google Search doesn’t use',
+    ],
+    goal: 'To help AI assistants understand clearly who the business is and what it offers, so it has a better chance of being cited. No guarantee: each assistant decides what it cites.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={path} schema={workSchema}>
+  <Header />
+  <main id="main-content">
+    <PageHero
+      eyebrow="Proof & transparency"
+      title="No made-up figures: check the real work for yourself"
+      description="In SEO, the best proof of skill isn’t a percentage on a banner that nobody can check. It’s the quality of the code, clear deliverables and a well-built website, and you can look at all of that yourself."
+      primaryCTA={contact}
+      secondaryCTA={approach}
+      compact={true}
+    />
+
+    <Breadcrumbs items={breadcrumbs} ariaLabel="Breadcrumb" />
+
+    <!-- CLIENT CASE: SOLEYA REIKI -->
+    <section class="section" aria-labelledby="soleya-heading">
+      <div class="container">
+        <div class="section-header--centered reveal">
+          <p class="eyebrow">Case study 1 · A real client</p>
+          <h2 id="soleya-heading">Soleya Reiki: a website and SEO work for a Reiki practitioner</h2>
+        </div>
+
+        <div class="client-case__grid">
+          <article class="scenario-card reveal">
+            <span class="scenario-card__tag">The client</span>
+            <div class="scenario-block">
+              <p>
+                Soleya Reiki is the practice of Tatiana, a certified Usui Reiki practitioner (2nd degree) in La Guerche-de-Bretagne, France. She offers sessions at her practice, remote sessions, a package of several sessions and gift vouchers, by appointment only.
+              </p>
+            </div>
+            <div class="scenario-block scenario-block--before">
+              <span class="scenario-block__label">What she needed</span>
+              <p>
+                To be found by people looking for a Reiki session near them. And to present her practice, her sessions and her prices in a clear, reassuring way.
+              </p>
+            </div>
+          </article>
+
+          <article class="scenario-card reveal reveal-delay-1">
+            <span class="scenario-card__tag">What I did</span>
+            <div class="scenario-block">
+              <ul class="client-case__steps">
+                <li><strong>Keyword research.</strong> Finding the words people really type into Google when they look for a Reiki session, in person or remote.</li>
+                <li><strong>Website design.</strong> A simple structure: home, about, sessions and prices, blog, contact. Visitors quickly find what they came for.</li>
+                <li><strong>Content.</strong> Writing the text of the pages, in plain words, around those searches.</li>
+                <li><strong>SEO.</strong> Page titles, the descriptions shown in Google, links between pages, and the technical basics that let Google read the site properly.</li>
+                <li><strong>Google Business Profile.</strong> Creating and setting up the profile, which helps a practice show up on Google Maps.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="scenario-card reveal reveal-delay-2">
+            <span class="scenario-card__tag">The website today</span>
+            <div class="scenario-block">
+              <p>
+                The website is live. The easiest thing is to go and see for yourself:{' '}
+                <a href="https://soleya-reiki.com/en/" hreflang="en" target="_blank" rel="noopener">visit the website of Soleya Reiki, Reiki practitioner in La Guerche-de-Bretagne (English version)</a>.
+              </p>
+            </div>
+            <div class="scenario-block scenario-block--result">
+              <span class="scenario-block__label">And the results?</span>
+              <p>
+                They are still being measured. I don’t show any figure until it has been checked over a long enough period and agreed with the client.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN CASE: THIS WEBSITE -->
+    <section class="section section--navy" aria-labelledby="live-case-heading">
+      <div class="container">
+        <div class="live-case__grid">
+          <div class="live-case__content reveal">
+            <p class="eyebrow">Case study 2 · Open to everyone</p>
+            <h2 id="live-case-heading">Another project you can inspect: this website</h2>
+            <p class="lead" style="margin-top: var(--space-4)">
+              Rather than show you anonymous charts that nobody can check, I use the method I offer my clients on <strong>ujjwal-seo.com</strong> itself. You can test each point live.
+            </p>
+
+            <ul class="live-checks" role="list">
+              <li>
+                <span class="live-checks__badge">Structure</span>
+                <div>
+                  <strong>Very fast static pages (Astro)</strong>
+                  <p>The pages are plain HTML, prepared in advance, with no heavy JavaScript framework to load. Your browser keeps the style and script files, so it doesn’t have to download them again, and the server redirects old addresses to the right page (301 redirects).</p>
+                </div>
+              </li>
+              <li>
+                <span class="live-checks__badge">JSON-LD graph</span>
+                <div>
+                  <strong>Entities linked by <code>@id</code> and Wikidata</strong>
+                  <p>The pages open to Google carry Schema.org structured data (<code>ProfessionalService</code>, <code>Person</code>, <code>Service</code>…): code that tells search engines who is who. The page about Rennes also gives the city’s Wikidata identifier (<code>Q647</code>).</p>
+                </div>
+              </li>
+              <li>
+                <span class="live-checks__badge">GEO / AI</span>
+                <div>
+                  <strong>An <code>/llms.txt</code> file as an extra</strong>
+                  <p>A text file that sums up what I do, for the AI tools that read it. Google Search doesn’t use it.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="live-case__actions">
+              <a href="/llms.txt" target="_blank" rel="noopener" class="btn btn--accent">
+                Open the /llms.txt file (mostly in French) &rarr;
+              </a>
+              <a href={audit.href} hreflang={audit.hreflang} class="btn btn--secondary">
+                {audit.label}
+              </a>
+            </div>
+          </div>
+
+          <div class="live-case__metrics reveal reveal-delay-2">
+            <div class="metric-box">
+              <span class="metric-box__val">0<span>KB</span></span>
+              <span class="metric-box__label">Of JavaScript framework</span>
+              <span class="metric-box__sub">The HTML displays straight away</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__val">100<span>%</span></span>
+              <span class="metric-box__label">Of the pages open to Google have Schema.org data (JSON-LD)</span>
+              <span class="metric-box__sub">Entities linked by @id</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__val">50<span>+</span></span>
+              <span class="metric-box__label">Static pages prepared in advance</span>
+              <span class="metric-box__sub">Services, local pages &amp; blog</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box__val">&lt;2.5<span>s</span></span>
+              <span class="metric-box__label">Core Web Vitals target for LCP (the time the main content takes to appear)</span>
+              <span class="metric-box__sub">Optimised images, the main ones loaded first</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAMPLE DELIVERABLE -->
+    <section class="section section--surface" aria-labelledby="deliverable-heading">
+      <div class="container">
+        <div class="section-header--centered reveal">
+          <p class="eyebrow">Clear &amp; practical</p>
+          <h2 id="deliverable-heading">What does <span class="mark">a deliverable</span> actually look like?</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            Not an 80-page report churned out by a piece of software. You receive a roadmap with clear priorities, a diagnosis you can understand and code that is ready to add to your website. Click the tabs below to explore this sample.
+          </p>
+        </div>
+
+        <AuditPreviewCard copy={previewCopy} explainHeading="h3" />
+      </div>
+    </section>
+
+    <!-- TYPICAL SCENARIOS -->
+    <section class="section section--warm" aria-labelledby="scenarios-heading">
+      <div class="container">
+        <div class="section-header--centered reveal">
+          <p class="eyebrow">How a project is put together</p>
+          <h2 id="scenarios-heading">Three typical situations, three action plans</h2>
+          <p class="lead" style="margin-top: var(--space-4)">
+            These three cases are typical examples, inspired by common situations in small and medium-sized businesses. They show how I build an action plan, not results already achieved.
+          </p>
+        </div>
+
+        <div class="scenarios-grid">
+          {scenarios.map((s, i) => (
+            <article class={`scenario-card reveal reveal-delay-${i}`}>
+              <span class="scenario-card__tag">{s.tag}</span>
+              <h3 class="scenario-card__title">{s.title}</h3>
+
+              <div class="scenario-block scenario-block--before">
+                <span class="scenario-block__label">Starting point</span>
+                <p>{s.before}</p>
+              </div>
+
+              <div class="scenario-block">
+                <span class="scenario-block__label">Action plan</span>
+                <ul>
+                  <li><a href={s.firstAction.link.href} hreflang={s.firstAction.link.hreflang}>{s.firstAction.link.label}</a>{s.firstAction.text}</li>
+                  {s.actions.map((a) => <li>{a}</li>)}
+                </ul>
+              </div>
+
+              <div class="scenario-block scenario-block--result">
+                <span class="scenario-block__label">Goal</span>
+                <p>{s.goal}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CTA
+      heading="Let’s see what your website could gain"
+      body="In a free 30-minute discovery call, I look at your website live and tell you the three things I would work on first. No jargon, no obligation."
+      primaryCTA={bookCall}
+      secondaryCTA={services}
+      variant="navy"
+    />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .live-case__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .live-case__grid { grid-template-columns: 1fr; }
+  }
+
+  .live-checks {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-8) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .live-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .live-checks__badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: var(--weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(191, 221, 208, 0.16);
+    color: var(--color-accent-soft);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .live-checks strong {
+    display: block;
+    color: #FFFFFF;
+    font-size: var(--text-base);
+    margin-bottom: 4px;
+  }
+
+  .live-checks p {
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.72);
+    line-height: var(--leading-normal);
+    margin: 0;
+  }
+
+  .live-checks code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: #BFDDD0;
+  }
+
+  .live-case__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .live-case__metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .metric-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .metric-box__val {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: var(--weight-medium);
+    color: var(--color-accent-soft);
+    line-height: 1;
+  }
+
+  .metric-box__val span {
+    font-size: 0.55em;
+    color: #FFFFFF;
+    margin-left: 2px;
+  }
+
+  .metric-box__label {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: #FFFFFF;
+  }
+
+  .metric-box__sub {
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Client case study (Soleya Reiki) */
+  .client-case__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+  }
+
+  @media (max-width: 960px) {
+    .client-case__grid { grid-template-columns: 1fr; }
+  }
+
+  .scenario-block .client-case__steps {
+    gap: var(--space-3);
+  }
+
+  .client-case__steps strong {
+    color: var(--color-navy);
+  }
+
+  .client-case__grid a,
+  .scenarios-grid a {
+    color: var(--color-atlantic);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Scenarios */
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+  }
+
+  @media (max-width: 960px) {
+    .scenarios-grid { grid-template-columns: 1fr; }
+  }
+
+  .scenario-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .scenario-card__tag {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: var(--weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    background: var(--color-accent-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+  }
+
+  .scenario-card__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    color: var(--color-navy);
+    line-height: var(--leading-snug);
+  }
+
+  .scenario-block {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+  }
+
+  .scenario-block__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: var(--weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-navy);
+    margin-bottom: var(--space-2);
+  }
+
+  .scenario-block--before {
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface-warm);
+    border-left: 1px solid var(--color-border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .scenario-block p {
+    margin: 0;
+  }
+
+  .scenario-block ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .scenario-block li {
+    position: relative;
+    padding-left: var(--space-5);
+    color: var(--color-text);
+  }
+
+  .scenario-block li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-atlantic);
+    font-weight: var(--weight-bold);
+  }
+
+  .scenario-block--result {
+    margin-top: auto;
+    padding: var(--space-4);
+    background: var(--color-highlight-soft);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+  }
+
+  .scenario-block--result .scenario-block__label {
+    color: var(--color-text);
+  }
+</style>

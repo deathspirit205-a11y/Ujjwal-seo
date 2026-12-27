@@ -41,7 +41,8 @@ export const ROUTES: RoutePair[] = [
   { fr: '/reserver-un-appel/', en: '/en/book-a-call/' },
   { fr: '/a-propos/', en: '/en/about/' },
   { fr: '/approche/', en: '/en/approach/' },
-  // EMMA: add new pairs here, e.g. { fr: '/realisations/', en: '/en/case-studies/' },
+  { fr: '/realisations/', en: '/en/work/' },
+  // EMMA: add new pairs here, e.g. { fr: '/some-page/', en: '/en/some-page/' },
 ];
 
 // Built English routes, derived from the files in src/pages/en/
