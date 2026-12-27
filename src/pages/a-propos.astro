@@ -70,7 +70,7 @@ const toolsEnvironment = [
   { name: 'Google Search Console', role: 'Données réelles de performance, de requêtes et de santé d\'exploration' },
   { name: 'Screaming Frog SEO Spider', role: 'Audit technique en profondeur, codes HTTP, balisage et arborescence' },
   { name: 'Ahrefs & Outils sémantiques', role: 'Étude concurrentielle, volumes de recherche et autorité de domaine' },
-  { name: 'Schema.org & validateurs W3C', role: 'Conception et validation de graphes de données structurées JSON-LD' },
+  { name: 'Schema.org & validateurs W3C', role: 'Préparation des données structurées (le code qui décrit votre entreprise aux moteurs de recherche), vérifiées avec le validateur Schema.org. Le validateur W3C contrôle le code HTML de la page.' },
   { name: 'PageSpeed Insights & Lighthouse', role: 'Optimisation des performances web et des Core Web Vitals' },
   { name: 'Environnements de test LLM', role: 'Analyse d\'extraction et de citation dans les moteurs génératifs' },
 ];
@@ -134,7 +134,7 @@ const toolsEnvironment = [
                 <span class="trajectory__dot" aria-hidden="true"></span>
                 <span class="trajectory__tag">Aujourd'hui</span>
                 <h3 class="trajectory__title">SEO + GEO</h3>
-                <p>Veille quotidienne sur les moteurs IA pour que mes clients anticipent au lieu de subir.</p>
+                <p>Je surveille les évolutions de la recherche assistée par l'IA pour expliquer à mes clients ce qu'elles changent pour leur site.</p>
               </li>
             </ol>
           </div>
@@ -204,7 +204,7 @@ const toolsEnvironment = [
         <div class="tools-list-grid">
           {toolsEnvironment.map((t) => (
             <div class="tool-card">
-              <h4 class="tool-card__name">{t.name}</h4>
+              <h3 class="tool-card__name">{t.name}</h3>
               <p class="tool-card__role">{t.role}</p>
             </div>
           ))}

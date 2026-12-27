@@ -63,9 +63,9 @@ const scenarios = [
   {
     tag: 'Cas type 01 · SEO Local (Bretagne)',
     title: 'Artisan ou commerce de proximité invisible sur Google Maps',
-    before: 'Fiche Google Business Profile incomplète, une seule page « Services » fourre-tout sur le site, aucune cohérence NAP sur les annuaires locaux.',
+    before: 'Fiche Google Business Profile incomplète, une seule page « Services » fourre-tout sur le site. Nom, adresse et téléphone différents d\'un annuaire local à l\'autre.',
     actions: [
-      'Refonte des catégories GBP, attributs et stratégie de collecte d\'avis authentiques',
+      'Révision des catégories et des attributs de la fiche Google, et méthode pour recueillir de vrais avis',
       'Création de pages de services dédiées et ancrées sur la zone de chalandise réelle',
       'Déploiement du balisage LocalBusiness + coordonnées et liaison Wikidata des communes',
     ],
@@ -80,7 +80,7 @@ const scenarios = [
       'Restructuration de l\'arborescence en silos métiers et maillage interne stratégique',
       'Réécriture des pages d\'offres autour des intentions de recherche des décideurs B2B',
     ],
-    deliverable: 'Objectif : que Google indexe correctement les pages utiles et que le site apparaisse davantage sur les recherches des acheteurs, suivi via Google Search Console (impressions, clics, demandes de devis).',
+    deliverable: 'Objectif : que Google indexe correctement les pages utiles et que le site apparaisse davantage sur les recherches des acheteurs, suivi avec Google Search Console (impressions, clics) et avec le nombre de demandes de devis.',
   },
   {
     tag: 'Cas type 03 · GEO & Visibilité IA',
@@ -147,7 +147,7 @@ const scenarios = [
                 <li><strong>Conception du site.</strong> Une structure simple : accueil, à propos, séances et tarifs, blog, contact. Chaque visiteur trouve vite ce qu'il cherche.</li>
                 <li><strong>Création des contenus.</strong> Rédaction des textes des pages, en mots simples, autour de ces recherches.</li>
                 <li><strong>Référencement (SEO).</strong> Titres des pages, descriptions affichées dans Google, liens entre les pages et bases techniques pour que Google lise bien le site.</li>
-                <li><strong>Fiche Google Business Profile.</strong> Création et réglage de la fiche, c'est-à-dire la fiche qui permet à un cabinet d'apparaître sur Google Maps.</li>
+                <li><strong>Fiche Google Business Profile.</strong> Création et réglage de la fiche, qui aide un cabinet à apparaître sur Google Maps.</li>
               </ul>
             </div>
           </article>
@@ -187,7 +187,7 @@ const scenarios = [
                 <span class="live-checks__badge">Architecture</span>
                 <div>
                   <strong>Génération statique ultra-rapide (Astro)</strong>
-                  <p>HTML pur pré-rendu, zéro framework JavaScript lourd côté client, en-têtes de cache immuables et redirections 301 serveur.</p>
+                  <p>Des pages en HTML simple, préparées à l'avance, sans framework JavaScript lourd à charger. Votre navigateur garde les fichiers de style et de script, sans avoir à les télécharger à nouveau. Les anciennes adresses redirigent vers la bonne page (redirections 301).</p>
                 </div>
               </li>
               <li>
@@ -253,7 +253,7 @@ const scenarios = [
           </p>
         </div>
 
-        <AuditPreviewCard />
+        <AuditPreviewCard explainHeading="h3" />
       </div>
     </section>
 

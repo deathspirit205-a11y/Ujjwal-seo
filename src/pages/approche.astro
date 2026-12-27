@@ -33,7 +33,7 @@ const eightSteps = [
     step: '01',
     when: 'Jour 1 · Appel de 30 min',
     title: 'Échange initial & cadrage métier',
-    summary: 'Avant d\'ouvrir le moindre outil technique, nous clarifions votre modèle économique, vos offres à plus forte marge et votre zone de chalandise réelle.',
+    summary: 'Avant d\'ouvrir le moindre outil technique, nous clarifions votre modèle économique, vos offres à plus forte marge et l\'endroit où se trouvent vraiment vos clients.',
     actions: [
       'Identification des services ou produits prioritaires qui génèrent votre rentabilité',
       'Définition de la cible géographique (Rennes, Grand Ouest ou France entière) et du profil client (B2B, B2C)',
@@ -48,8 +48,8 @@ const eightSteps = [
     title: 'Audit du site & analyse de la concurrence',
     summary: 'Inspection complète de votre site, des concurrents les mieux placés sur Google et des sites cités dans les réponses IA.',
     actions: [
-      'Crawl technique complet (codes HTTP, indexation, canoniques, profondeur de clic, Core Web Vitals)',
-      'Analyse de l\'historique réel dans Google Search Console (requêtes, pages zombies, taux de clic)',
+      'Crawl technique complet (codes d\'erreur, indexation, balises canoniques, qui signalent à Google la version principale d\'une page, nombre de clics pour atteindre une page, Core Web Vitals)',
+      'Analyse de l\'historique réel dans Google Search Console, si vous m\'y donnez accès (requêtes, taux de clic, pages qui n\'attirent presque personne)',
       'Benchmark des concurrents directs : structure de leurs pages, profondeur éditoriale et profil d\'autorité',
     ],
     deliverable: 'Diagnostic technique, sémantique et concurrentiel documenté preuves à l\'appui.',
@@ -98,11 +98,11 @@ const eightSteps = [
     step: '06',
     when: 'Mois 3–5',
     title: 'Maillage interne & développement de l\'autorité',
-    summary: 'Organisation de la circulation du jus SEO entre vos pages et consolidation de vos signaux de confiance locaux et thématiques.',
+    summary: 'Je relie vos pages pour que les visiteurs et les moteurs passent facilement de l\'une à l\'autre. Je renforce aussi ce qui montre qu\'on peut vous faire confiance, dans votre ville et dans votre métier.',
     actions: [
-      'Création de cocons sémantiques reliant articles de fond, pages de services et pages géographiques avec des ancres descriptives',
-      'Élimination totale des pages orphelines et réduction de la profondeur de clic à moins de 3 niveaux',
-      'Harmonisation de votre fiche Google Business Profile, citations NAP locales et mentions externes légitimes',
+      'Liens par thème entre les articles de fond, les pages de services et les pages locales, avec un texte qui dit où mène chaque lien',
+      'Aucune page laissée sans lien vers elle, et chaque page accessible en moins de 3 clics',
+      'Mêmes nom, adresse et téléphone sur votre fiche Google Business Profile et dans les annuaires locaux, et recherche de vraies mentions de votre entreprise sur d\'autres sites',
     ],
     deliverable: 'Pages reliées entre elles de façon logique et présence locale cohérente. En complément, un fichier llms.txt.',
     relatedLink: { label: 'Voir le SEO Local & Google Maps', href: '/services/seo-local/' },
@@ -111,7 +111,7 @@ const eightSteps = [
     step: '07',
     when: 'Chaque mois',
     title: 'Suivi des performances (Search Console & IA)',
-    summary: 'Mesure objective des retombées réelles : pas de métriques de vanité, uniquement ce qui fait progresser votre visibilité et vos contacts.',
+    summary: 'Mesure objective des retombées réelles : pas de chiffres flatteurs, uniquement ce qui fait progresser votre visibilité et vos contacts.',
     actions: [
       'Suivi des impressions, des clics organiques et des positions par groupe de pages dans Google Search Console',
       'Suivi des appels, demandes d\'itinéraire et formulaires générés par le canal organique et le Pack Local',
@@ -153,7 +153,7 @@ const faqApproach = [
   },
   {
     id: 'approche-garantie',
-    question: 'Pourquoi ne promettez-vous jamais la 1re position garantie sur Google ?',
+    question: 'Pourquoi ne garantissez-vous jamais la 1re position sur Google ?',
     answer: 'Parce que Google rappelle lui-même dans sa documentation officielle qu\'aucun prestataire ne peut garantir un classement n°1. Ce que je garantis en revanche, c\'est l\'application stricte des meilleures pratiques d\'ingénierie du search, zéro technique pénalisante et une transparence totale sur les actions menées.',
   },
 ];
@@ -310,7 +310,7 @@ const schemaWebPage = [
           <p class="eyebrow">Environnement de travail &amp; Standards</p>
           <h2 id="tools-heading">Des outils reconnus et des standards officiels</h2>
           <p class="lead" style="margin-top: var(--space-4)">
-            Chaque recommandation s'appuie sur la documentation officielle des moteurs de recherche et sur des données vérifiables — jamais sur des suppositions.
+            Chaque recommandation s'appuie sur la documentation officielle des moteurs de recherche et sur des données vérifiables, jamais sur des suppositions.
           </p>
         </div>
 
@@ -318,7 +318,7 @@ const schemaWebPage = [
           <div class="tool-item">
             <h3 class="tool-item__title">Google Search Console &amp; Search Central</h3>
             <p class="tool-item__desc">
-              Exploitation directe des données de première main (impressions, clics, rapport d'indexation) en stricte conformité avec les <a href="https://developers.google.com/search/docs" target="_blank" rel="noopener noreferrer">consignes Google Search Central</a> et <a href="https://search.google.com/search-console/about" target="_blank" rel="noopener noreferrer">Google Search Console</a>.
+              Je travaille avec les données de <a href="https://search.google.com/search-console/about" target="_blank" rel="noopener noreferrer">Google Search Console</a> (impressions, clics, rapport d'indexation), en suivant les <a href="https://developers.google.com/search/docs" target="_blank" rel="noopener noreferrer">consignes Google Search Central</a>.
             </p>
           </div>
           <div class="tool-item">
@@ -336,7 +336,7 @@ const schemaWebPage = [
           <div class="tool-item">
             <h3 class="tool-item__title">Suivi dans les réponses des assistants IA</h3>
             <p class="tool-item__desc">
-              Je vérifie si votre entreprise est citée par les assistants IA et dans les AI Overviews de Google (les résumés rédigés par l'IA en haut des résultats). En complément, je prépare un fichier <code>llms.txt</code>. Ce n'est pas un standard officiel et Google ne l'utilise pas pour sa recherche, mais d'autres outils peuvent le lire. Consultez mon <a href="/realisations/">exemple de structure de livrable</a>.
+              Je vérifie si votre entreprise est citée par les assistants IA et dans les AI Overviews de Google (les résumés rédigés par l'IA que Google affiche dans certains résultats). En complément, je prépare un fichier <code>llms.txt</code>. Ce n'est pas un standard officiel et Google ne l'utilise pas pour sa recherche, mais d'autres outils peuvent le lire. Consultez mon <a href="/realisations/">exemple de structure de livrable</a>.
             </p>
           </div>
         </div>
