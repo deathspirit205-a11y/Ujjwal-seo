@@ -28,14 +28,15 @@ const {
   categories = [],
 } = Astro.props;
 
-const dateLocale = getLang(Astro.url.pathname) === 'en' ? 'en-GB' : 'fr-FR';
+const isEnglish = getLang(Astro.url.pathname) === 'en';
+const dateLocale = isEnglish ? 'en-GB' : 'fr-FR';
 const formattedDate = new Intl.DateTimeFormat(dateLocale, {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
 }).format(pubDate);
 
-const href = hrefOverride ?? `/blog/${slug}/`;
+const href = hrefOverride ?? `${isEnglish ? '/en' : ''}/blog/${slug}/`;
 ---
 
 <article class="blog-card">
@@ -55,7 +56,7 @@ const href = hrefOverride ?? `/blog/${slug}/`;
 
   <div class="blog-card__body">
     {categories.length > 0 && (
-      <ul class="blog-card__categories" aria-label="Catégories">
+      <ul class="blog-card__categories" aria-label={isEnglish ? 'Categories' : 'Catégories'}>
         {categories.map((cat) => (
           <li><span class="tag">{cat}</span></li>
         ))}

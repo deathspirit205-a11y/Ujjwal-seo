@@ -7,6 +7,7 @@
  */
 import BaseLayout from './BaseLayout.astro';
 import { DEFAULT_AUTHOR, SITE_URL } from '../utils/seo';
+import { getLang } from '../i18n/routes';
 
 export interface Props {
   title: string;
@@ -39,6 +40,8 @@ const {
   video,
 } = Astro.props;
 
+const isEnglish = getLang(canonicalPath) === 'en';
+const inLanguage = isEnglish ? 'en-GB' : 'fr-FR';
 const abs = (u: string) => (u.startsWith('http') ? u : `${SITE_URL}${u}`);
 
 const articleSchema = {
@@ -46,7 +49,7 @@ const articleSchema = {
   '@type': 'BlogPosting',
   '@id': `${SITE_URL}${canonicalPath}#article`,
   headline: title,
-  inLanguage: 'fr-FR',
+  inLanguage,
   description,
   author: { '@id': `${SITE_URL}/a-propos/#person` },
   publisher: { '@id': `${SITE_URL}/#organization` },
@@ -62,9 +65,9 @@ const articleSchema = {
   ...(video && {
     video: {
       '@type': 'VideoObject',
-      name: `L'essentiel en vidéo : ${video.name ?? title}`,
+      name: `${isEnglish ? 'The key points on video:' : "L'essentiel en vidéo :"} ${video.name ?? title}`,
       description,
-      inLanguage: 'fr-FR',
+      inLanguage,
       thumbnailUrl: abs(video.poster),
       contentUrl: abs(video.src),
       uploadDate: video.uploadDate.toISOString(),

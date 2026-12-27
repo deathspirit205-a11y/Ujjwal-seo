@@ -1,0 +1,21 @@
+---
+/**
+ * en/blog/[slug].astro — English article route
+ * URL: /en/blog/[slug]/
+ * One page per file in src/content/blog-en/. Drafts exist in `npm run dev` only.
+ */
+import BlogArticle from '../../../components/BlogArticle.astro';
+import { getPosts, slugOf } from '../../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+  return posts.map((post) => ({
+    params: { slug: slugOf(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<BlogArticle post={post} lang="en" />

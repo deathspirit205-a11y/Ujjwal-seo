@@ -9,6 +9,9 @@
  * src/pages/en/ (checked at build time below). So a map entry can never make
  * hreflang or the switcher point to a page that has not been built yet.
  *
+ * Blog: nothing to maintain. /blog/ <-> /en/blog/ and the article pairs come
+ * from `translationOf` in src/content/blog-en/.
+ *
  * ──────────────────────────────────────────────────────────────────────────
  * EMMA: to add an English page, (1) create the file in src/pages/en/ and
  * (2) add ONE line to ROUTES below. Nothing else needs touching.
@@ -45,6 +48,39 @@ export const ROUTES: RoutePair[] = [
   // EMMA: add new pairs here, e.g. { fr: '/some-page/', en: '/en/some-page/' },
 ];
 
+// Blog frontmatter, read directly from the files: these functions are
+// synchronous, so they can't use getCollection().
+type BlogFrontmatter = { draft?: boolean; translationOf?: string };
+
+function blogArticles(files: Record<string, unknown>) {
+  return Object.entries(files).map(([file, data]) => ({
+    slug: file.replace(/^\/src\/content\/blog(-en)?\//, '').replace(/\.mdx?$/, ''),
+    ...(data as BlogFrontmatter),
+  }));
+}
+
+const frenchArticles = new Set(
+  blogArticles(
+    import.meta.glob('/src/content/blog/**/*.{md,mdx}', { eager: true, import: 'frontmatter' }),
+  )
+    .filter((a) => !a.draft)
+    .map((a) => a.slug),
+);
+
+// Same draft rule as getPosts('en') in src/utils/blog.ts.
+const englishArticles = blogArticles(
+  import.meta.glob('/src/content/blog-en/**/*.{md,mdx}', { eager: true, import: 'frontmatter' }),
+).filter((a) => import.meta.env.DEV || !a.draft);
+
+if (englishArticles.length > 0) {
+  ROUTES.push({ fr: '/blog/', en: '/en/blog/' });
+  for (const { slug, translationOf } of englishArticles) {
+    if (translationOf && frenchArticles.has(translationOf)) {
+      ROUTES.push({ fr: `/blog/${translationOf}/`, en: `/en/blog/${slug}/` });
+    }
+  }
+}
+
 // Built English routes, derived from the files in src/pages/en/
 // (index.astro -> /en/, contact.astro -> /en/contact/, nested/index.astro -> /en/nested/).
 const builtEnglish = new Set<string>(
@@ -56,6 +92,8 @@ const builtEnglish = new Set<string>(
     return `${route}/`.replace(/\/{2,}/g, '/');
   }),
 );
+// The blog pages come from dynamic routes: add the ones that are really generated.
+ROUTES.filter((r) => r.en.startsWith('/en/blog/')).forEach((r) => builtEnglish.add(r.en));
 
 function normalise(path: string): string {
   const p = path.split(/[?#]/)[0];

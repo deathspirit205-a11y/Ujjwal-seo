@@ -54,3 +54,5 @@
 - [Local SEO](https://ujjwal-seo.com/en/services/local-seo/) : Google Business Profile, consistent name, address and phone, local content, local structured data and position tracking.
 - [SEO strategy & ongoing support](https://ujjwal-seo.com/en/services/seo-strategy/) : Search demand and competitor analysis, priorities set by return against effort, a quarterly roadmap and regular follow-up.
 - [GEO (Generative Engine Optimization)](https://ujjwal-seo.com/en/services/geo/) : Review of your visibility in AI assistants, structured data, a page improvement plan and follow-up; citations are not guaranteed.
+- [SEO blog (English)](https://ujjwal-seo.com/en/blog/) : Practical SEO and GEO articles in plain words.
+- [SEO vs GEO](https://ujjwal-seo.com/en/blog/seo-vs-geo/) : The difference between SEO and GEO, what they share, what Google says and where a small business should start.

@@ -1,0 +1,17 @@
+---
+/**
+ * en/blog/[...index].astro — English blog index
+ * URL: /en/blog/
+ * A rest route, so the page is only generated when there is an article to show:
+ * with nothing published there is nothing to index, list or link to.
+ */
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { getPosts } from '../../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+  return posts.length > 0 ? [{ params: { index: undefined } }] : [];
+}
+---
+
+<BlogIndex lang="en" />
