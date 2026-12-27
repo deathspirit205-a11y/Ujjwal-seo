@@ -9,7 +9,7 @@ author: "Ujjwal Lage"
 categories: ["GEO", "SEO strategy"]
 tags: ["GEO", "SEO", "AI assistants", "AI Overviews", "structured data", "small business"]
 relatedServices: ["geo", "seo-technique", "seo-contenu", "strategie-seo"]
-relatedArticles: []
+relatedArticles: ["seo-consultant-vs-agency"]
 translationOf: "seo-vs-geo"
 draft: false
 ---

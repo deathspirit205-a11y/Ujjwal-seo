@@ -56,3 +56,4 @@
 - [GEO (Generative Engine Optimization)](https://ujjwal-seo.com/en/services/geo/) : Review of your visibility in AI assistants, structured data, a page improvement plan and follow-up; citations are not guaranteed.
 - [SEO blog (English)](https://ujjwal-seo.com/en/blog/) : Practical SEO and GEO articles in plain words.
 - [SEO vs GEO](https://ujjwal-seo.com/en/blog/seo-vs-geo/) : The difference between SEO and GEO, what they share, what Google says and where a small business should start.
+- [SEO consultant vs agency](https://ujjwal-seo.com/en/blog/seo-consultant-vs-agency/) : Strengths and limits of a freelance consultant and an agency, what affects the price and the questions to ask before signing.
