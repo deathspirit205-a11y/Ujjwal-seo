@@ -336,7 +336,7 @@ export const services: Service[] = [
         'Difficulté à arbitrer entre les chantiers techniques, la création de contenu et le développement de notoriété.',
         'Absence de visibilité claire sur le retour sur investissement des efforts marketing.',
       ],
-      whoNeedsIt: 'Les PME et ETI qui souhaitent faire de la recherche organique (Google et moteurs IA) un canal d\'acquisition prévisible et rentable, avec un consultant senior impliqué à leurs côtés sans la lourdeur d\'une grande agence.',
+      whoNeedsIt: 'Les PME et ETI qui souhaitent faire de la recherche organique (Google et moteurs IA) un canal d\'acquisition régulier, avec un consultant senior impliqué à leurs côtés sans la lourdeur d\'une grande agence.',
       included: [
         'Définition de la feuille de route trimestrielle alignée sur vos priorités commerciales et saisonnières.',
         'Mise en œuvre opérationnelle mensuelle (optimisations on-page, création/enrichissement de pages, maillage interne).',

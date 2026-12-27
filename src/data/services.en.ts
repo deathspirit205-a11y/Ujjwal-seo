@@ -302,7 +302,7 @@ export const servicesEn: ServiceEn[] = [
         'You can’t decide between technical work, new content and building your reputation.',
         'You can’t see clearly what your marketing efforts bring back.',
       ],
-      whoNeedsIt: 'Small and medium-sized businesses that want search (Google and AI assistants) to become a predictable, profitable source of clients, with a senior consultant at their side and without the weight of a big agency.',
+      whoNeedsIt: 'Small and medium-sized businesses that want search (Google and AI assistants) to become a steady source of clients, with a senior consultant at their side and without the weight of a big agency.',
       included: [
         'A quarterly roadmap that follows your business priorities and your seasons.',
         'Hands-on work every month (page optimisation, new or improved pages, internal links).',
