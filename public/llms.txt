@@ -32,6 +32,7 @@
 - [Approche & Méthode A.R.C.](https://ujjwal-seo.com/approche/)
 - [Zones d'intervention (Grand Ouest & France)](https://ujjwal-seo.com/zones-intervention/)
 - [Blog & Ressources SEO/GEO](https://ujjwal-seo.com/blog/)
+- [Guide GEO pour TPE et PME](https://ujjwal-seo.com/blog/guide-geo-petite-entreprise/) : Comment les assistants IA choisissent leurs sources, robots.txt et llms.txt, plan en 6 étapes et mesure de la visibilité.
 - [Réserver un appel découverte gratuit (30 min)](https://ujjwal-seo.com/reserver-un-appel/)
 - [Contact](https://ujjwal-seo.com/contact/)
 
