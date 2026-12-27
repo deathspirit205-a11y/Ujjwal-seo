@@ -34,7 +34,7 @@ export default defineConfig({
         !page.includes('/merci/') &&
         !page.includes('/en/thank-you/') &&
         !page.includes('/en/404') &&
-        !/\/zones-intervention\/(ille-et-vilaine|mayenne|loire-atlantique|maine-et-loire|seo-[a-z-]+)\/?$/.test(page),
+        !/\/zones-intervention\/(ille-et-vilaine|mayenne|loire-atlantique|maine-et-loire|seo-(?!rennes\/?$)[a-z-]+)\/?$/.test(page),
     }),
   ],
 });

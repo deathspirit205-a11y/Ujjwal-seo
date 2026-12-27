@@ -13,6 +13,9 @@ import FAQ from '../../components/FAQ.astro';
 import PageHero from '../../components/PageHero.astro';
 import { buildTitle, SITE_URL } from '../../utils/seo';
 
+// Chiffres : Insee, dossiers complets parus le 27/08/2026 (consultés en décembre 2026).
+const INSEE = 'https://www.insee.fr/fr/statistiques/2011101?geo=';
+
 const breadcrumbs = [
   { label: 'Accueil', href: '/' },
   { label: 'Zones d\'intervention', href: '/zones-intervention/' },
@@ -22,23 +25,33 @@ const breadcrumbs = [
 const faqRennes = [
   {
     id: 'rennes-zone',
-    question: 'Travaillez-vous uniquement avec des entreprises à Rennes ?',
-    answer: 'Rennes et la métropole rennaise constituent un ancrage de proximité privilégié pour des rencontres physiques (Cesson-Sévigné, Bruz, Saint-Grégoire, Chantepie, Pacé). J\'accompagne également des entreprises sur tout le territoire breton et national.',
+    question: 'Travaillez-vous uniquement avec des entreprises de Rennes ?',
+    answer: 'Non. J’accompagne des entreprises à Rennes et dans sa métropole, ailleurs en Bretagne et partout en France. Pour les réunions importantes, je peux me déplacer à Rennes, et le reste se fait en visioconférence.',
+  },
+  {
+    id: 'rennes-adresse',
+    question: 'Puis-je prendre une adresse à Rennes pour mieux apparaître sur Google Maps ?',
+    answer: 'Pas avec une boîte postale, une adresse de domiciliation ni un bureau virtuel où personne ne travaille : les règles de Google Business Profile ne l’autorisent pas, et vous risquez de perdre votre fiche. Indiquez votre situation réelle, avec une zone desservie si vous allez chez vos clients.',
   },
   {
     id: 'rennes-delais',
-    question: 'Combien de temps faut-il pour progresser sur les requêtes rennaises ?',
-    answer: 'À Rennes, il y a souvent plus d\'entreprises sur les mêmes recherches que dans les villes plus petites. Pour le pack local Google Maps (ex. : « architecte Rennes », « plombier Rennes »), de premiers résultats peuvent apparaître en 2 à 3 mois, selon le point de départ. Pour des positions organiques sur des requêtes génériques, comptez en général 4 à 6 mois de travail régulier. Aucune position ne peut être garantie.',
+    question: 'Combien de temps faut-il pour voir des résultats ?',
+    answer: 'Les corrections techniques et la réécriture de pages existantes portent souvent leurs premiers fruits entre 6 et 12 semaines. Sur les recherches très disputées, comptez plutôt 4 à 6 mois. Pour la fiche Google, cela va de quelques semaines à quelques mois selon votre point de départ. Personne ne peut garantir une position.',
   },
   {
     id: 'rennes-consultant-vs-agence',
-    question: 'Quelle est la différence entre un consultant indépendant et une agence rennaise ?',
-    answer: 'Un consultant indépendant suit personnellement chaque aspect de votre dossier : vous échangez directement avec la personne qui audite, rédige les recommandations techniques et mesure les résultats, avec une réactivité et une flexibilité maximales.',
+    question: 'Un consultant indépendant ou une agence rennaise ?',
+    answer: 'Avec moi, vous parlez à la personne qui regarde votre site, écrit les recommandations et suit les résultats. Une agence peut mieux convenir si vous cherchez aussi de la publicité, du graphisme ou une équipe de plusieurs personnes. Dans les deux cas, demandez qui fera le travail.',
+  },
+  {
+    id: 'rennes-budget',
+    question: 'Combien coûte un accompagnement ?',
+    answer: 'Cela dépend de votre site, de votre métier et de ce qu’il y a à corriger. L’appel découverte de 30 minutes est gratuit et sans engagement. Si je peux vous aider, je vous envoie ensuite sous 48 heures ouvrées une proposition chiffrée.',
   },
   {
     id: 'rennes-geo',
-    question: 'Comment travaillez-vous le GEO (Search IA) pour une entreprise rennaise ?',
-    answer: 'Je déclare précisément votre ancrage géographique rennais, vos zones de service exactes et vos qualifications au travers de balises Schema.org pour que les intelligences artificielles (Google AI Overviews, Perplexity) vous identifient comme un acteur légitime de la métropole.',
+    question: 'Et les réponses des assistants IA (le GEO) ?',
+    answer: 'Personne ne peut promettre qu’une réponse IA citera votre entreprise. Google précise que les données structurées ne sont pas obligatoires pour ses fonctionnalités IA : il faut d’abord que vos pages soient indexées et puissent s’afficher avec un extrait. Je commence donc par des pages claires, qui répondent aux vraies questions de vos clients, et des informations identiques partout.',
   },
 ];
 
@@ -49,7 +62,7 @@ const localBusinessSchema = {
   serviceType: 'Consultant SEO & GEO',
   provider: { '@id': `${SITE_URL}/#organization` },
   name: 'Ujjwal SEO — Consultant SEO & GEO à Rennes',
-  description: 'Consultant SEO & GEO indépendant à Rennes. Référencement naturel local, SEO technique, audit et visibilité dans les moteurs de recherche IA pour les entreprises rennaises.',
+  description: 'Accompagnement SEO et GEO pour les TPE et PME de Rennes et de sa métropole : Google Maps, audit, contenu et SEO technique.',
   url: `${SITE_URL}/zones-intervention/seo-rennes/`,
   areaServed: [
     { '@type': 'City', name: 'Rennes', sameAs: 'https://www.wikidata.org/wiki/Q647' },
@@ -60,10 +73,9 @@ const localBusinessSchema = {
 ---
 
 <BaseLayout
-  title={buildTitle('Consultant SEO & GEO à Rennes — Référencement naturel & Local')}
-  description="Consultant SEO & GEO indépendant à Rennes : améliorez durablement votre visibilité sur Google et les moteurs IA. SEO local, technique, audit et stratégie pour TPE/PME rennaises."
+  title={buildTitle('Consultant SEO & GEO à Rennes')}
+  description="SEO pour les TPE et PME de Rennes : Google Maps, distance, communes voisines, premières vérifications et méthode d’un consultant indépendant."
   canonicalPath="/zones-intervention/seo-rennes/"
-  robots="noindex, follow"
   schema={[localBusinessSchema]}
 >
   <Header />
@@ -71,95 +83,172 @@ const localBusinessSchema = {
   <main id="main-content">
     <PageHero
       visual="map"
-      eyebrow="Bassin rennais & métropole"
+      eyebrow="Rennes et sa métropole"
       title="Consultant SEO & GEO à Rennes"
-      description="Vous développez une activité à Rennes ou dans sa métropole et votre site peine à se démarquer ? J'accompagne les entreprises locales dans la conquête de positions durables sur Google et les espaces de recherche IA."
+      description="Vos clients vous cherchent sur Google, mais tombent d’abord sur d’autres ? Je vous aide à comprendre pourquoi et à corriger ce qui compte, dans l’ordre."
       primaryCTA={{ label: 'Parler de votre projet', href: '/contact/' }}
-      secondaryCTA={{ label: 'Découvrir l\'audit SEO', href: '/services/audit-seo/' }}
+      secondaryCTA={{ label: 'Découvrir l’audit SEO', href: '/services/audit-seo/' }}
       compact={true}
     />
 
     <Breadcrumbs items={breadcrumbs} />
 
-    <!-- ══ CONTEXTE DU MARCHÉ RENNAIS ══ -->
+    <!-- ══ CHIFFRES LOCAUX ══ -->
     <section class="section section--surface" aria-labelledby="rennes-context-heading">
       <div class="container">
         <div class="grid-2-asym">
-          <div>
-            <div class="prose-header">
-              <p class="eyebrow">Dynamique économique</p>
-              <h2 id="rennes-context-heading">Le SEO à Rennes : un marché dense et stimulant</h2>
-            </div>
-            <p class="lead" style="margin-top: var(--space-4)">
-              Capitale régionale de Bretagne et métropole dynamique, Rennes compte beaucoup d'entreprises dans le conseil, la santé, le bâtiment, l'immobilier et la tech. Selon votre secteur, la concurrence en ligne peut y être forte ; un audit permet de le mesurer.
+          <div class="prose-content">
+            <p class="eyebrow">Le terrain</p>
+            <h2 id="rennes-context-heading" style="margin-top: 0">« Rennes » ne veut pas dire la même chose pour tout le monde</h2>
+            <p>
+              Il y a la ville de Rennes et il y a Rennes Métropole, qui <a href="https://www.banatic.interieur.gouv.fr/intercommunalite/243500139">réunit 43 communes</a>. Votre client, lui, ne regarde pas les limites communales. Il cherche un service près de l’endroit où il se trouve, ou il ajoute un nom de ville à sa recherche.
             </p>
             <p>
-              Un simple site vitrine ne suffit souvent pas. Il faut un site rapide, des pages qui répondent clairement aux recherches des clients, et des signes de confiance locaux (mentions de votre ville, avis vérifiés, liens entre vos pages).
+              La ville rassemble un peu moins de la moitié des habitants de la métropole et environ la moitié de ses établissements actifs. L’autre moitié est autour. Si votre atelier est à Bruz ou votre cabinet à Saint-Grégoire, viser seulement « Rennes » peut vous faire oublier des clients tout proches.
+            </p>
+            <p>
+              Regardez aussi où les gens travaillent. Cesson-Sévigné et Saint-Grégoire comptent plus d’emplois que d’habitants. Une partie de vos clients possibles y passe la journée et peut chercher un restaurant, un kiné ou un prestataire depuis son bureau.
             </p>
           </div>
 
           <div class="rennes-stats-card">
-            <h3 class="rennes-stats-card__title">Écosystème rennais</h3>
+            <h3 class="rennes-stats-card__title">Quelques repères de l’Insee</h3>
             <ul class="rennes-stats-list">
-              <li><strong>Périmètre :</strong> Rennes Centre, Atalante Beaulieu, La Courrouze, Villejean, Cesson-Sévigné, Bruz, Saint-Grégoire, Chantepie.</li>
-              <li><strong>Typologie clients :</strong> TPE, PME, commerçants, professions réglementées, cabinets d'expertise et acteurs de l'innovation.</li>
-              <li><strong>Priorités :</strong> Pack local Google Maps, géociblage 35, autorité thématique régionale.</li>
+              <li><strong>Ville de Rennes :</strong> 230 890 habitants en 2023, 25 662 établissements actifs en 2024 (<a href={`${INSEE}COM-35238`}>dossier de la commune</a>).</li>
+              <li><strong>Rennes Métropole :</strong> 480 178 habitants en 2023, 50 260 établissements actifs en 2024 (<a href={`${INSEE}EPCI-243500139`}>dossier de la métropole</a>).</li>
+              <li><strong>Cesson-Sévigné :</strong> 18 761 habitants et 27 886 emplois en 2023 (<a href={`${INSEE}COM-35051`}>dossier</a>).</li>
+              <li><strong>Saint-Grégoire :</strong> 9 957 habitants et 11 864 emplois en 2023 (<a href={`${INSEE}COM-35278`}>dossier</a>).</li>
+              <li><strong>Champ des établissements :</strong> établissements non agricoles des activités marchandes, actifs dans l’année. Dossiers parus en août 2026.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══ PRESTATIONS POUR LES ENTREPRISES RENNAISES ══ -->
-    <section class="section" aria-labelledby="rennes-services-heading">
+    <!-- ══ GOOGLE MAPS ET DISTANCE ══ -->
+    <section class="section" aria-labelledby="rennes-maps-heading">
       <div class="container">
-        <div class="section-header--centered">
-          <p class="eyebrow">Accompagnement ciblé</p>
-          <h2 id="rennes-services-heading">Comment j'aide votre entreprise à Rennes</h2>
+        <div class="prose-content" style="margin-inline: auto">
+          <p class="eyebrow">Google Maps</p>
+          <h2 id="rennes-maps-heading" style="margin-top: 0">Ce que la distance change dans les résultats</h2>
+          <p>
+            Pour classer les fiches locales, Google explique regarder surtout <a href="https://support.google.com/business/answer/7091?hl=fr">trois choses</a> : la pertinence (votre fiche répond-elle à la demande ?), la distance entre vous et la personne qui cherche, et la popularité (avis, liens, notoriété).
+          </p>
+          <p>
+            Pensez à quelqu’un qui cherche une boulangerie : la meilleure à l’autre bout de la ville ne l’intéresse pas forcément. À Villejean et à La Courrouze, les mêmes mots peuvent donc afficher des entreprises différentes. Vérifier depuis son bureau ne suffit pas.
+          </p>
+
+          <h3>Votre entreprise est hors de Rennes ?</h3>
+          <p>
+            Sur la carte, vous pouvez apparaître pour une recherche avec « Rennes », mais vous partez souvent avec un handicap de distance face à une entreprise installée près de la personne qui cherche. Une fiche très complète, précise sur votre métier et soutenue par de vrais avis aide. Elle n’efface pas la distance.
+          </p>
+          <p>
+            Vous vous déplacez chez vos clients ? Vous pouvez déclarer une <a href="https://support.google.com/business/answer/9157481?hl=fr">zone desservie</a>. Elle indique où vous intervenez, sans vous garantir d’y être bien classé.
+          </p>
+          <p>
+            Sous la carte, les résultats classiques offrent une autre porte. Une page qui décrit vraiment votre travail à Rennes (le service, des exemples de chantiers ou de missions, les questions qu’on vous pose) peut s’y placer, même si votre adresse est ailleurs. Par contre, copier la même page pour chaque commune en changeant seulement le nom va à l’encontre des <a href="https://developers.google.com/search/docs/essentials/spam-policies?hl=fr">règles de Google contre le spam</a>.
+          </p>
+          <p>
+            Pour régler votre fiche pas à pas, suivez mon <a href="/comment-apparaitre-sur-google-maps/">guide pour apparaître sur Google Maps</a>.
+          </p>
         </div>
+      </div>
+    </section>
 
-        <div class="rennes-services-grid">
-          <div class="rennes-service-item">
-            <h4>SEO Local & Google Maps</h4>
-            <p>Optimisation complète de votre fiche Google Business Profile, avis clients, catégories professionnelles et ancrage dans le pack local rennais.</p>
-            <a href="/services/seo-local/">En savoir plus &rarr;</a>
+    <!-- ══ QUOI VÉRIFIER ══ -->
+    <section class="section section--surface" aria-labelledby="rennes-check-heading">
+      <div class="container">
+        <div class="grid-2-asym">
+          <div class="prose-content">
+            <p class="eyebrow">Par où commencer</p>
+            <h2 id="rennes-check-heading" style="margin-top: 0">Cinq choses à vérifier d’abord</h2>
+            <ol>
+              <li><strong>Vos recherches utiles.</strong> Notez cinq demandes qu’un client taperait, avec et sans nom de ville.</li>
+              <li><strong>Votre fiche Google.</strong> Vous appartient-elle ? La catégorie principale, les horaires et les services sont-ils justes ?</li>
+              <li><strong>Vos coordonnées.</strong> Le même nom et le même téléphone sur le site, la fiche et les annuaires. Si vous affichez une adresse, elle doit aussi être identique partout.</li>
+              <li><strong>Vos pages.</strong> Chaque service important a-t-il sa page, lisible sur un téléphone ?</li>
+              <li><strong>Google Search Console.</strong> Cet outil gratuit montre sur quelles recherches votre site s’affiche déjà et quelles pages Google n’indexe pas.</li>
+            </ol>
+            <p>
+              Pour aller plus loin, lisez mon <a href="/blog/guide-seo-local-bretagne/">guide du SEO local en Bretagne</a>.
+            </p>
           </div>
 
-          <div class="rennes-service-item">
-            <h4>Audit SEO de votre site</h4>
-            <p>Analyse des blocages techniques, de la vitesse sur mobile et de la structure de vos pages pour débloquer votre progression sur Google.</p>
-            <a href="/services/audit-seo/">En savoir plus &rarr;</a>
-          </div>
-
-          <div class="rennes-service-item">
-            <h4>SEO Contenu & Pages Locales</h4>
-            <p>Création de contenus qualifiés répondant précisément aux requêtes des acheteurs du bassin rennais sans tomber dans le duplicate content.</p>
-            <a href="/services/seo-contenu/">En savoir plus &rarr;</a>
-          </div>
-
-          <div class="rennes-service-item">
-            <h4>GEO & Visibilité dans l'IA</h4>
-            <p>Structuration de votre identité d'entreprise dans les graphes de connaissances pour être cité dans les réponses de Google AI et Perplexity.</p>
-            <a href="/services/geo/">En savoir plus &rarr;</a>
+          <div class="rennes-stats-card">
+            <h3 class="rennes-stats-card__title">Exemple concret (imaginé)</h3>
+            <div class="rennes-stats-list">
+              <p>Un électricien installé à Bruz veut plus de demandes venant de Rennes. Il n’accueille personne chez lui.</p>
+              <p>Sa fiche affiche son domicile et son site tient sur une seule page « Services ».</p>
+              <p>Dans l’ordre : il masque son adresse, déclare les communes où il se déplace et précise ses services. Il crée ensuite une page par service qu’il veut développer, avec des photos de chantiers réels.</p>
+              <p>Sur la carte, il vise d’abord Bruz et ses environs. Pour Rennes, il compte surtout sur ses pages, et il suit les appels reçus pour savoir si cela sert.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══ COMMUNES ALENTOURS ══ -->
-    <section class="section section--surface" aria-labelledby="neighboring-heading">
+    <!-- ══ DÉROULEMENT ══ -->
+    <section class="section" aria-labelledby="rennes-services-heading">
       <div class="container">
         <div class="section-header--centered">
-          <p class="eyebrow">Bassin d'intervention</p>
-          <h2 id="neighboring-heading">Intervention sur toute la métropole rennaise</h2>
-          <p class="lead" style="margin-top: var(--space-4)">
-            Rennes, Cesson-Sévigné, Bruz, Saint-Grégoire, Chantepie, Pacé, Betton, Saint-Jacques-de-la-Lande, Thorigné-Fouillard, Chartres-de-Bretagne.
-          </p>
-          <div style="margin-top: var(--space-6);">
-            <a href="/zones-intervention/" class="btn btn--secondary">
-              Voir toute la carte des zones d'intervention &rarr;
-            </a>
+          <p class="eyebrow">Ensemble</p>
+          <h2 id="rennes-services-heading">Comment se passe un accompagnement</h2>
+        </div>
+
+        <div class="prose-content" style="margin-inline: auto">
+          <ol>
+            <li>Un <a href="/reserver-un-appel/">appel gratuit de 30 minutes</a>&nbsp;: l’adresse de votre site et vos offres prioritaires suffisent.</li>
+            <li>Si je peux vous aider, une proposition chiffrée sous 48 heures ouvrées.</li>
+            <li>L’étude de votre site et de vos concurrents, puis les actions classées par priorité.</li>
+            <li>Les corrections, faites par moi ou avec la personne qui gère votre site.</li>
+            <li>Si nous continuons ensemble, chaque mois, un point sur les recherches, les clics et les demandes reçues.</li>
+          </ol>
+          <p>Chaque étape est détaillée dans <a href="/approche/">ma méthode</a>.</p>
+        </div>
+
+        <div class="rennes-services-grid">
+          <div class="rennes-service-item">
+            <h3>Fiche Google et SEO local</h3>
+            <p>Si vos clients sont proches et vous cherchent sur la carte.</p>
+            <a href="/services/seo-local/">Voir le SEO local &rarr;</a>
           </div>
+
+          <div class="rennes-service-item">
+            <h3>Audit SEO</h3>
+            <p>Si votre site existe mais n’apporte pas de demandes et que vous ne savez pas pourquoi.</p>
+            <a href="/services/audit-seo/">Voir l’audit SEO &rarr;</a>
+          </div>
+
+          <div class="rennes-service-item">
+            <h3>Contenu</h3>
+            <p>Si vos pages ne répondent pas aux questions de vos clients ou parlent votre jargon plutôt que les mots de vos clients.</p>
+            <a href="/services/seo-contenu/">Voir le SEO contenu &rarr;</a>
+          </div>
+
+          <div class="rennes-service-item">
+            <h3>GEO et assistants IA</h3>
+            <p>Le GEO, c’est le travail pour que les assistants IA comprennent bien votre activité. Les bases sont dans mon <a href="/blog/guide-geo-petite-entreprise/">guide GEO pour les petites entreprises</a>.</p>
+            <a href="/services/geo/">Voir le GEO &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CAS RÉEL ══ -->
+    <section class="section section--surface" aria-labelledby="rennes-case-heading">
+      <div class="container">
+        <div class="prose-content" style="margin-inline: auto">
+          <p class="eyebrow">Un cas réel</p>
+          <h2 id="rennes-case-heading" style="margin-top: 0">Soleya Reiki, à La Guerche-de-Bretagne</h2>
+          <p>
+            Ce n’est pas une entreprise rennaise : Soleya Reiki est un cabinet de Reiki à La Guerche-de-Bretagne, en Ille-et-Vilaine. J’ai fait la recherche de mots-clés, conçu le site, rédigé les textes, travaillé le référencement et créé la fiche Google Business Profile.
+          </p>
+          <p>
+            Les résultats sont en cours de mesure, je n’affiche donc aucun chiffre. <a href="/realisations/">Lire l’étude de cas</a>.
+          </p>
+          <p>
+            Votre activité dépasse la métropole ? Voyez ma page sur le <a href="/zones-intervention/bretagne/">SEO en Bretagne</a> ou toutes les <a href="/zones-intervention/">zones d’intervention</a>.
+          </p>
         </div>
       </div>
     </section>
@@ -169,9 +258,9 @@ const localBusinessSchema = {
 
     <!-- ══ CTA FINAL ══ -->
     <CTA
-      heading="Faisons progresser votre entreprise sur le marché rennais."
-      body="Échangeons lors d'un appel découverte de 30 minutes sur votre visibilité actuelle et vos objectifs à Rennes et en Ille-et-Vilaine."
-      primaryCTA={{ label: 'Parler de votre projet', href: '/contact/' }}
+      heading="Regardons ensemble votre visibilité à Rennes"
+      body="Pendant 30 minutes, nous regardons votre site, vos recherches importantes et ce qu’il faut corriger en premier. L’appel est gratuit et sans engagement."
+      primaryCTA={{ label: 'Réserver un appel', href: '/reserver-un-appel/' }}
       secondaryCTA={{ label: 'Consulter tous les services', href: '/services/' }}
       variant="navy"
     />
@@ -221,6 +310,11 @@ const localBusinessSchema = {
   line-height: var(--leading-relaxed);
 }
 
+.rennes-stats-card a {
+  color: var(--color-atlantic);
+  text-decoration: underline;
+}
+
 .rennes-services-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -243,7 +337,7 @@ const localBusinessSchema = {
   flex-direction: column;
 }
 
-.rennes-service-item h4 {
+.rennes-service-item h3 {
   font-size: var(--text-base);
   font-weight: var(--weight-bold);
   color: var(--color-navy);

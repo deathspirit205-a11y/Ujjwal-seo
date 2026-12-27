@@ -31,6 +31,7 @@
 - [Réalisations & étude de cas](https://ujjwal-seo.com/realisations/) : Étude de cas client Soleya Reiki (site créé avec un travail SEO pour une praticienne de Reiki à La Guerche-de-Bretagne), aperçu de livrable d'audit et scénarios d'intervention.
 - [Approche & Méthode A.R.C.](https://ujjwal-seo.com/approche/)
 - [Zones d'intervention (Grand Ouest & France)](https://ujjwal-seo.com/zones-intervention/)
+- [Consultant SEO & GEO à Rennes](https://ujjwal-seo.com/zones-intervention/seo-rennes/) : Repères Insee sur Rennes et sa métropole, effet de la distance sur Google Maps et premières vérifications pour une TPE ou une PME.
 - [Blog & Ressources SEO/GEO](https://ujjwal-seo.com/blog/)
 - [Guide GEO pour TPE et PME](https://ujjwal-seo.com/blog/guide-geo-petite-entreprise/) : Comment les assistants IA choisissent leurs sources, robots.txt et llms.txt, plan en 6 étapes et mesure de la visibilité.
 - [Réserver un appel découverte gratuit (30 min)](https://ujjwal-seo.com/reserver-un-appel/)
