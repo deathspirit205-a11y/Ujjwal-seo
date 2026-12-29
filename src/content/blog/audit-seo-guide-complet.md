@@ -89,4 +89,6 @@ Oui. Un audit est une photo à un instant T. Votre site évolue, vos concurrents
 
 L'audit SEO n'est pas une fin en soi, c'est un point de départ. Sans lui, les actions SEO sont souvent mal priorisées et peu efficaces. Avec lui, vous investissez votre temps et votre budget là où ça compte vraiment.
 
+Pour prévoir votre budget, lisez [combien coûte un audit SEO pour un petit site](/blog/prix-audit-seo-petit-site/).
+
 Vous voulez savoir ce qui freine votre référencement ? [Découvrez mon service d'audit SEO](/services/audit-seo/) ou [réservez un premier appel](/reserver-un-appel/) pour en discuter.
