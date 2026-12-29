@@ -86,7 +86,7 @@ Un verbe d'action (« Découvrez », « Téléchargez », « Comparez », « Dem
 
 ```
 Consultant SEO indépendant à Rennes. Audit, optimisation technique et 
-accompagnement SEO sur mesure. Appel découverte gratuit. Réponse sous 24 h.
+accompagnement SEO sur mesure. Appel découverte gratuit. Réponse sous 1 jour ouvré.
 
 Tout ce que vous devez savoir sur le SEO local en Bretagne : Google Business 
 Profile, citations locales et mots-clés géolocalisés. Guide pratique 2025.
